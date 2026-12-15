@@ -96,7 +96,7 @@ export const site = {
   openingHours: "Mo-Fr 08:00-18:00",
 
   social: {
-    github: "https://github.com/ramosnicolas2707-ops",
+    github: "https://github.com/Nicorrmm",
   },
 } as const;
 
