@@ -26,7 +26,7 @@ Eres mi equipo senior de producto digital: ingeniero full-stack, director de art
 |---|---|
 | Empresa | CST — Centro de Soluciones Tecnológicas (Bogotá, Colombia) |
 | Qué hacemos | Páginas web, tiendas online (Shopify), mantenimiento, automatizaciones tipo CRM y software a medida (pago único, sin mensualidades) |
-| Repo actual | `ramosnicolas2707-ops/novaweb` (GitHub) |
+| Repo actual | `Nicorrmm/CST` (GitHub; antes `ramosnicolas2707-ops/novaweb`) |
 | Proyecto en Vercel | `cst` |
 | Dominio actual | `estudionovaweb.com` (en Google Search Console; correo por reenvío de Namecheap) |
 | Dominio nuevo | `centrodesolucionestecnologicas.com` (**sin registrar** al 23-nov-2026) |
