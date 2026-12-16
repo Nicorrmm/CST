@@ -9,9 +9,9 @@ Todo dato o decisión que falta. Cada `[PENDIENTE: …]` del código debe estar 
 | 1 | Comprar el dominio nuevo. **Nico decidió esperar** (23-nov-2026): el sitio sigue en `estudionovaweb.com` y la Fase 1 queda en pausa | Fase 1 | 23-nov-2026 |
 | 3 | ¿Se conserva la versión en inglés (`/en`)? | Fase 4 | 23-nov-2026 |
 | 4 | ~~Logo~~ **Elegido el 10 · Suave** (23-nov-2026). Antes: Nico propuso **una sola línea continua que une C → S → T** (la C conecta abajo con la S, la S conecta arriba con la T), pensada para animarse dibujándose. Reemplaza al logo «Señal». Definir si la Fase 3B explora solo variaciones de esta idea | Fase 3 | 23-nov-2026 |
-| 7 | Borrar el logo «Señal» (`Logo.tsx`, `icon.svg`, `Marketing/cst/logo/`): se hace al reemplazarlo por el logo nuevo, no antes, porque el sitio lo usa | Fase 3C | 23-nov-2026 |
-| 8 | Favicon: propuesta «Suave compacto en cuadro» en `/lab/marca`. Confirmar | Fase 3C | 23-nov-2026 |
-| 9 | Elegir paleta (A Azul Señal, B Mandarina, C Verde resuelto) y letra (1 Bricolage + Instrument, 2 Unbounded + Instrument) en `/lab/marca` | Fase 3C → 4 | 23-nov-2026 |
+| 7 | Borrar lo que queda del logo «Señal»: la carpeta `Marketing/cst/logo/` y los colores viejos (`--color-azul`, `--color-amarillo`, `--color-niebla`) que solo usa `/lab`. El sitio ya no los usa (Fase 4). **Esperando OK de Nico para borrar** | Limpieza | 23-nov-2026 |
+| 8 | ~~Favicon~~ **Decidido** (16-dic-2026): «Suave compacto» en blanco sobre cuadro negro cálido. También es la foto de perfil (`Marketing/cst/logo-suave/cst-foto-perfil.svg`) | — | 23-nov-2026 |
+| 9 | ~~Paleta y letra~~ **Decidido** (16-dic-2026): logo negro cálido `#1C1A17`, fondo blanco total `#FFFFFF`, secciones `#F5F5F5`, texto secundario `#5F5F5F`, botones y enlaces negros, rojo `#D41F1F` solo para avisos. Letra opción 2: Unbounded + Instrument. Ya no hay paletas A/B/C | — | 23-nov-2026 |
 | 5 | Servicios definitivos: hoy el sitio tiene "Rediseño" y no tiene "Automatizaciones y CRM" ni "Software a medida" | Fase 4 | 23-nov-2026 |
 | 6 | Nombre del repo renombrado (propuesta `cst-web`) | Fase 2 | 23-nov-2026 |
 
