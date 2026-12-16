@@ -17,7 +17,7 @@ export default function Footer({
   const anio = new Date().getFullYear();
 
   return (
-    <footer className="bg-tinta text-blanco">
+    <footer className="sobre-oscuro bg-tinta text-blanco">
       <div className="contenedor py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -29,14 +29,14 @@ export default function Footer({
               href={whatsapp(t.waCotizar)}
               target="_blank"
               rel="noopener noreferrer"
-              className="barrido mt-7 inline-flex bg-azul px-6 py-3.5 text-[0.9375rem] font-bold tracking-tight text-blanco transition-colors duration-300 [--color-barrido:var(--color-blanco)] hover:text-tinta"
+              className="barrido mt-7 inline-flex bg-blanco px-6 py-3.5 text-[0.9375rem] font-bold tracking-tight text-tinta transition-colors duration-300 [--color-barrido:var(--color-gris-claro)]"
             >
               {t.escribemePorWhatsapp}
             </a>
           </div>
 
           <nav aria-label={t.queHago}>
-            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-azul-claro">
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-gris-claro">
               {t.queHago}
             </h2>
             <ul className="mt-5 space-y-3">
@@ -54,7 +54,7 @@ export default function Footer({
           </nav>
 
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-azul-claro">
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-gris-claro">
               {t.contacto}
             </h2>
             <ul className="mt-5 space-y-3 text-[0.9375rem] text-white/70">

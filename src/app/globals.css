@@ -1,29 +1,34 @@
 /* =============================================================================
-   SISTEMA VISUAL — CST · Ruta A «Señal»: azul, amarillo, tinta
+   SISTEMA VISUAL — CST · logo «Suave»: blanco, negro y un rojo para avisos
    =============================================================================
 
-   El brief completo vive en brief-cst.md y el logo en Marketing/cst/logo/.
+   La guía completa (con el porqué de cada decisión) es la «Guía de marca CST».
+   El logo vive en src/components/Logo.tsx.
 
-   COLOR. Blanco manda. Azul señala. Tinta sostiene. Amarillo enciende.
+   COLOR. Blanco y negro. Nada más compite con el contenido.
 
-   El blanco sigue siendo el 80% de la página. El azul aparece donde hay que
-   hacer clic o mirar, la tinta (un azul casi negro) carga el texto y los
-   bloques que frenan el scroll, y el amarillo es el punto del logo: poco y
-   solo donde algo se "enciende".
+   El blanco total es el fondo: se ve limpio y moderno. Las secciones que se
+   alternan van en un gris muy suave, apenas distinto, para separar sin
+   bordes. El negro cálido (no negro puro) carga el logo, los títulos, el
+   texto y los botones. El rojo aparece SOLO para avisos importantes; si se
+   usara en botones, competiría con lo que de verdad es una alerta.
 
-     --azul        #2F5BFF. Bloques, botones, líneas y también texto sobre
-                   fondo claro: 5.2:1 sobre blanco y 4.8:1 sobre niebla.
-     --azul-claro  #7B9AFF. SOLO sobre los bloques de tinta (texto y
-                   antetítulos), donde --azul se apaga (3.3:1). Este da 6.4:1.
-     --amarillo    #FFC21A. Nunca como texto sobre claro (1.6:1). Sobre tinta
-                   sí: 10.5:1.
+     --tinta       #1C1A17. Texto, logo, botones y bloques oscuros.
+                   17.4:1 sobre blanco y 15.9:1 sobre suave.
+     --gris        #5F5F5F. Texto secundario: 6.4:1 sobre blanco, 5.9:1 sobre
+                   suave. Nunca texto negro encima de él (2.7:1).
+     --gris-claro  #B3B3B3. SOLO texto sobre bloques de tinta (antetítulos):
+                   8.3:1.
+     --rojo        #D41F1F. Solo avisos: 5.2:1 sobre blanco, 4.8:1 sobre
+                   suave, y texto blanco encima 5.2:1.
 
-   Los botones azules llevan texto BLANCO: 5.2:1.
+   Los botones negros llevan texto BLANCO: 17.4:1. Al pasar el mouse entra el
+   gris (#5F5F5F) y el texto sigue blanco: 6.4:1.
 
    TIPOGRAFÍA. Dos familias que no se parecen.
 
-   UNBOUNDED para los títulos: ancha y geométrica, la misma del logo. Como es
-   tan ancha, los títulos van más chicos que con la letra anterior y se
+   UNBOUNDED para los títulos: ancha y geométrica, con el mismo carácter
+   redondeado del logo. Como es tan ancha, los títulos van más chicos y se
    permiten partir palabras largas en celular antes que salirse de la
    pantalla.
 
@@ -31,7 +36,7 @@
    los precios usan "tnum": números tabulares que se alinean en columna.
 
    RITMO. La separación entre secciones se hace con aire y con cambio de plano
-   (blanco → niebla → tinta). Casi nunca con borde, nunca con sombra.
+   (blanco → suave → tinta). Casi nunca con borde, nunca con sombra.
    ========================================================================== */
 
 @import "tailwindcss";
@@ -39,18 +44,24 @@
 @theme {
   /* --- Paleta ------------------------------------------------------------ */
   --color-blanco: #ffffff; /* fondo base */
-  --color-niebla: #f4f6ff; /* secciones alternas, superficies */
-  --color-tinta: #0b1b3f; /* texto y bloques oscuros */
-  --color-gris: #5b6680; /* texto secundario — 5.7:1 sobre blanco */
-  --color-azul: #2f5bff; /* bloques, botones y texto sobre claro — 5.2:1 con blanco */
-  --color-azul-claro: #7b9aff; /* texto azul sobre tinta — 6.4:1 */
-  --color-amarillo: #ffc21a; /* el punto del logo; nunca texto sobre claro */
+  --color-suave: #f5f5f5; /* secciones alternas, superficies */
+  --color-tinta: #1c1a17; /* negro cálido: logo, texto, botones, bloques oscuros */
+  --color-gris: #5f5f5f; /* texto secundario — 6.4:1 sobre blanco */
+  --color-gris-claro: #b3b3b3; /* texto secundario sobre tinta — 8.3:1 */
+  --color-rojo: #d41f1f; /* SOLO avisos importantes — 5.2:1 sobre blanco */
 
   /* Filetes derivados de tinta. No son colores nuevos: son tinta con alfa. */
-  --color-filete: rgb(11 27 63 / 0.1);
-  --color-filete-fuerte: rgb(11 27 63 / 0.22);
+  --color-filete: rgb(28 26 23 / 0.1);
+  --color-filete-fuerte: rgb(28 26 23 / 0.22);
   /* Y su equivalente sobre fondo oscuro. */
   --color-filete-claro: rgb(255 255 255 / 0.16);
+
+  /* Colores de la marca anterior («Señal»). Solo los usan las páginas de
+     prueba de /lab, que comparan opciones. No usarlos en el sitio: se borran
+     junto con /lab. */
+  --color-niebla: #f4f6ff;
+  --color-azul: #2f5bff;
+  --color-amarillo: #ffc21a;
 
   /* --- Tipografía -------------------------------------------------------- */
   --font-sans: var(--fuente), ui-sans-serif, system-ui, sans-serif;
@@ -108,11 +119,17 @@
     letter-spacing: -0.02em;
   }
 
-  /* Foco visible y del color de la marca, sin matar el estilo del navegador. */
+  /* Foco visible y del color de la marca, sin matar el estilo del navegador.
+     Sobre los bloques oscuros (.sobre-oscuro) el contorno pasa a blanco,
+     porque negro sobre negro no se vería. */
   :focus-visible {
-    outline: 2px solid var(--color-azul);
+    outline: 2px solid var(--color-tinta);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+
+  .sobre-oscuro :focus-visible {
+    outline-color: var(--color-blanco);
   }
 
   /* Quien pidió menos movimiento no lo recibe. */
@@ -240,7 +257,7 @@
     transform: scaleY(1);
   }
 
-  /* La tarjeta se levanta, se ilumina y le entra una línea azul por
+  /* La tarjeta se levanta, se ilumina y le entra una línea negra por
      arriba. Para las cuadrículas de "qué incluye" y las tarjetas de plan,
      donde un simple cambio de color no alcanzaba para llamar la atención.
 
@@ -259,7 +276,7 @@
     inset-inline: 0;
     top: 0;
     height: 3px;
-    background: var(--color-azul);
+    background: var(--color-tinta);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 420ms var(--curva);
@@ -268,7 +285,7 @@
   .realza:hover,
   .realza:focus-within {
     transform: translateY(-6px);
-    box-shadow: 0 22px 44px -22px rgb(11 27 63 / 0.34);
+    box-shadow: 0 22px 44px -22px rgb(28 26 23 / 0.3);
     z-index: 2;
   }
 
@@ -288,7 +305,7 @@
     inset-inline: 0;
     bottom: -0.4rem;
     height: 2px;
-    background: var(--color-azul);
+    background: var(--color-tinta);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 320ms var(--curva);

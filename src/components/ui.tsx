@@ -11,8 +11,8 @@ import type { ReactNode } from "react";
 type BotonProps = {
   href: string;
   children: ReactNode;
-  /** "azul" es el botón principal. Solo uno por pantalla. */
-  tono?: "azul" | "negro" | "linea";
+  /** "principal" es el botón negro. Solo uno por pantalla. */
+  tono?: "principal" | "linea";
   /** Los enlaces a WhatsApp salen en pestaña nueva. */
   externo?: boolean;
   className?: string;
@@ -23,14 +23,12 @@ type BotonProps = {
  * .barrido en globals.css). El color del texto cambia con él porque tiene que
  * hacerlo para seguir siendo legible, no porque el color sea el efecto.
  *
- * --color-barrido es lo que entra. El texto va BLANCO todo el tiempo: da
- * 5.2:1 sobre el azul y 16.9:1 sobre la tinta que entra barriendo.
+ * --color-barrido es lo que entra. En el principal el texto va BLANCO todo el
+ * tiempo: da 17.4:1 sobre la tinta y 6.4:1 sobre el gris que entra barriendo.
  */
 const tonos = {
-  azul:
-    "barrido bg-azul text-blanco [--color-barrido:var(--color-tinta)]",
-  negro:
-    "barrido bg-tinta text-blanco [--color-barrido:var(--color-azul)]",
+  principal:
+    "barrido bg-tinta text-blanco [--color-barrido:var(--color-gris)]",
   linea:
     "barrido border border-filete-fuerte text-tinta [--color-barrido:var(--color-tinta)] hover:border-tinta hover:text-blanco",
 } as const;
@@ -38,7 +36,7 @@ const tonos = {
 export function Boton({
   href,
   children,
-  tono = "azul",
+  tono = "principal",
   externo = false,
   className = "",
 }: BotonProps) {
@@ -77,7 +75,7 @@ export function Antetitulo({
   return (
     <p
       className={`mb-4 text-xs font-bold uppercase tracking-[0.18em] ${
-        sobreOscuro ? "text-azul-claro" : "text-azul"
+        sobreOscuro ? "text-gris-claro" : "text-gris"
       }`}
     >
       {children}
@@ -118,7 +116,7 @@ export function TituloSeccion({
 
 /* ─────────────────────────────────────────────────────────────── Listas ── */
 
-/** Lista con viñeta azul. Para lo que sí está incluido. */
+/** Lista con viñeta negra. Para lo que sí está incluido. */
 export function ListaSi({ items }: { items: readonly string[] }) {
   return (
     <ul className="space-y-3">
@@ -126,7 +124,7 @@ export function ListaSi({ items }: { items: readonly string[] }) {
         <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed">
           <span
             aria-hidden="true"
-            className="mt-[0.4rem] h-2 w-2 shrink-0 bg-azul"
+            className="mt-[0.4rem] h-2 w-2 shrink-0 bg-tinta"
           />
           <span>{item}</span>
         </li>

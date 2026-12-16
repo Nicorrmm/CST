@@ -71,7 +71,7 @@ export default async function Home({
       <Hero t={t} />
 
       {/* Qué vendo */}
-      <section className="seccion bg-niebla">
+      <section className="seccion bg-suave">
         <div className="contenedor">
           <Revelar>
             <TituloSeccion
@@ -91,7 +91,7 @@ export default async function Home({
                   href={`/${lang}/servicios/${s.slug}`}
                   className="panel-sube group flex h-full flex-col bg-blanco p-8 transition-colors duration-500 hover:text-blanco md:p-10"
                 >
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-azul">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-gris group-hover:text-gris-claro">
                     {t.servicio} {String(i + 1).padStart(2, "0")}
                   </p>
 
@@ -108,7 +108,7 @@ export default async function Home({
                     </span>
                     <span
                       aria-hidden="true"
-                      className="text-azul transition-transform group-hover:translate-x-1"
+                      className="transition-transform group-hover:translate-x-1"
                     >
                       →
                     </span>

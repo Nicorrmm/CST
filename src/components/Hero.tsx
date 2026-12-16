@@ -13,7 +13,7 @@ export default function Hero({ t }: { t: Textos }) {
     <section className="relative overflow-hidden pt-30 pb-16 md:pt-40 md:pb-24">
       <div className="contenedor">
         <div className="max-w-4xl">
-            <p className="mb-6 inline-flex items-center bg-niebla px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-gris">
+            <p className="mb-6 inline-flex items-center bg-suave px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-gris">
               {t.heroBadge}
             </p>
 

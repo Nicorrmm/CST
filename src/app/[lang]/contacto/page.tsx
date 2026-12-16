@@ -72,7 +72,7 @@ export default async function Page({ params }: Props) {
                     href={`https://wa.me/${site.contact.whatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-azul"
+                    className="hover:text-gris"
                   >
                     {site.contact.whatsappDisplay}
                   </a>
@@ -86,7 +86,7 @@ export default async function Page({ params }: Props) {
                   <dd className="mt-2 font-bold break-all">
                     <a
                       href={`mailto:${site.contact.email}`}
-                      className="hover:text-azul"
+                      className="hover:text-gris"
                     >
                       {site.contact.email}
                     </a>
@@ -116,7 +116,7 @@ export default async function Page({ params }: Props) {
           </div>
 
           {/* Condiciones comerciales, a la vista y no en letra chica. */}
-          <aside className="h-fit bg-niebla p-8 md:p-10">
+          <aside className="h-fit bg-suave p-8 md:p-10">
             <h2 className="text-2xl">{t.comoTrabajo}</h2>
             <dl className="mt-8 space-y-7">
               {condiciones[lang].map((c) => (
@@ -124,7 +124,7 @@ export default async function Page({ params }: Props) {
                   <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
                     {c.label}
                   </dt>
-                  <dd className="cifra mt-1.5 text-2xl font-extrabold tracking-tight text-azul">
+                  <dd className="cifra mt-1.5 text-2xl font-extrabold tracking-tight text-tinta">
                     {c.value}
                   </dd>
                   <dd className="mt-2 leading-relaxed text-gris">
