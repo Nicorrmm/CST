@@ -36,6 +36,8 @@ export default function Escalones({
           const suyo = el.dataset.paso ?? el.dataset.panel;
           if (suyo === indice) el.dataset.on = "";
           else delete el.dataset.on;
+          if (Number(suyo) < Number(indice)) el.dataset.pasado = "";
+          else delete el.dataset.pasado;
         });
     };
 

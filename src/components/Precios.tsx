@@ -105,7 +105,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                           >
                             <span
                               aria-hidden="true"
-                              className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 bg-tinta"
+                              className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-tinta"
                             />
                             <span>{item}</span>
                           </li>

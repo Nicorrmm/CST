@@ -469,6 +469,10 @@
 
 /* ── Hero: se despide al bajar ─────────────────────────────────────────── */
 
+:root[data-mov] .indicador-bajar {
+  opacity: calc(1 - var(--p, 0) * 4);
+}
+
 :root[data-mov] .hero-sale {
   transform-origin: 50% 30%;
   transform: translateY(calc(var(--p, 0) * -6vh))
@@ -515,7 +519,7 @@
   }
 
   :root[data-mov] .paso-servicio {
-    min-height: 68vh;
+    min-height: 56vh;
     opacity: 0.32;
     transform: scale(0.95);
     transform-origin: left center;
@@ -543,6 +547,12 @@
   transform: none;
 }
 
+/* Los que ya pasaron se van hacia arriba; los que vienen esperan abajo. Así
+   el número "rueda" en la dirección del scroll, como un contador. */
+.numero-panel[data-pasado] {
+  transform: translateY(-45%);
+}
+
 .barra-panel {
   background: var(--color-filete);
   transition: background-color 0.4s ease;
@@ -550,6 +560,10 @@
 
 .barra-panel[data-on] {
   background: var(--color-tinta);
+}
+
+.barra-panel[data-pasado] {
+  background: var(--color-gris-claro);
 }
 
 /* ── Marcos de imagen: esquinas redondas y un filete por dentro ────────── */

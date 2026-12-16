@@ -126,7 +126,7 @@ export function ListaSi({ items }: { items: readonly string[] }) {
         <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed">
           <span
             aria-hidden="true"
-            className="mt-[0.4rem] h-2 w-2 shrink-0 bg-tinta"
+            className="mt-[0.4rem] h-2 w-2 shrink-0 rounded-full bg-tinta"
           />
           <span>{item}</span>
         </li>
