@@ -44,7 +44,7 @@ export default function Hero({ t }: { t: Textos }) {
           />
         </svg>
 
-        <p className="aparece mt-10 rounded-full bg-suave px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-gris [--retraso:0.5s]">
+        <p className="aparece mt-10 rounded-full bg-suave px-4 py-2 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-gris [--retraso:0.5s] sm:text-xs sm:tracking-[0.14em]">
           {t.heroBadge}
         </p>
 

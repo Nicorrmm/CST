@@ -21,7 +21,9 @@ export default function Manifiesto({ t }: { t: Textos }) {
       como="section"
       modo="fijo"
       modoMovil="paso"
-      hasta={0.15}
+      // En celular la última palabra se enciende cuando la frase va por el
+      // tercio de arriba de la pantalla, no apenas asoma.
+      hasta={-0.2}
       className="escena-fija"
       aria-labelledby="manifiesto"
     >
