@@ -133,10 +133,15 @@ export default async function LayoutIdioma({
           Aplica la moneda guardada ANTES de pintar. Sin esto, quien eligió
           dólares vería los pesos durante un cuadro y luego el salto. Va
           inline y sin diferir a propósito: tiene que correr antes que nada.
+
+          También pone data-mov si la persona NO pidió menos movimiento. Las
+          animaciones de globals.css solo existen con ese atributo, así que
+          quien lo pidió (o quien no tiene JavaScript) ve la página quieta y
+          completa desde el primer cuadro.
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var m=localStorage.getItem("moneda");if(m==="usd"||m==="cop"){document.documentElement.dataset.precios=m}}catch(e){}`,
+            __html: `try{var m=localStorage.getItem("moneda");if(m==="usd"||m==="cop"){document.documentElement.dataset.precios=m}}catch(e){}try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.mov=""}}catch(e){}`,
           }}
         />
       </head>
