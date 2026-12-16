@@ -1,11 +1,16 @@
 import { site, whatsapp } from "@/data/site";
 import type { Textos } from "@/i18n/textos";
+import Progreso from "./movimiento/Progreso";
+import Revelar from "./Revelar";
 
 /**
  * Cierre. Bloque negro, una pregunta y un botón.
  *
  * El negro a pantalla completa frena el scroll: después de haber pasado por
  * blanco todo el camino, este bloque se siente como el final de algo.
+ *
+ * Entra como una tarjeta negra con las esquinas redondas y, mientras bajas,
+ * crece hasta ocupar todo el ancho. El cierre no aparece: se acerca.
  */
 export default function CtaFinal({
   t,
@@ -19,16 +24,21 @@ export default function CtaFinal({
   mensaje?: string;
 }) {
   return (
-    <section className="sobre-oscuro bg-tinta text-blanco">
-      <div className="contenedor py-20 md:py-28">
-        <div className="max-w-2xl">
+    <Progreso
+      como="section"
+      modo="paso"
+      hasta={0.5}
+      className="cta-crece sobre-oscuro bg-tinta text-blanco"
+    >
+      <div className="contenedor py-24 md:py-36">
+        <Revelar className="max-w-3xl">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-gris-claro">
             {t.siguientePaso}
           </p>
-          <h2 className="text-[clamp(1.875rem,5vw,3rem)]">
+          <h2 className="text-[clamp(2.25rem,6vw,4.75rem)] leading-[1.04] tracking-[-0.035em]">
             {titulo ?? t.ctaTitulo}
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-white/70">
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/70 md:text-xl">
             {bajada ?? t.ctaBajada}
           </p>
 
@@ -37,7 +47,7 @@ export default function CtaFinal({
               href={whatsapp(mensaje ?? t.waCotizar)}
               target="_blank"
               rel="noopener noreferrer"
-              className="barrido inline-flex bg-blanco px-7 py-4 font-bold tracking-tight text-tinta transition-colors duration-300 [--color-barrido:var(--color-gris-claro)]"
+              className="barrido inline-flex rounded-full bg-blanco px-7 py-4 font-bold tracking-tight text-tinta transition-colors duration-300 [--color-barrido:var(--color-gris-claro)]"
             >
               {t.escribemePorWhatsapp}
             </a>
@@ -59,8 +69,8 @@ export default function CtaFinal({
             <p>{t.horarioBogota}</p>
             <p>{t.horarioEstadosUnidos}</p>
           </div>
-        </div>
+        </Revelar>
       </div>
-    </section>
+    </Progreso>
   );
 }

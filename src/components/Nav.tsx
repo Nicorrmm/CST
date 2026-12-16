@@ -121,7 +121,7 @@ export default function Nav({
               href={whatsapp(t.waGeneral)}
               target="_blank"
               rel="noopener noreferrer"
-              className="barrido ml-1 hidden bg-tinta [--color-barrido:var(--color-gris)] px-5 py-2.5 text-[0.9375rem] font-bold tracking-tight text-blanco transition-colors duration-300 sm:inline-flex"
+              className="barrido ml-1 hidden rounded-full bg-tinta [--color-barrido:var(--color-gris)] px-5 py-2.5 text-[0.9375rem] font-bold tracking-tight text-blanco transition-colors duration-300 sm:inline-flex"
             >
               {t.escribeme}
             </a>
@@ -185,7 +185,7 @@ export default function Nav({
               href={whatsapp(t.waGeneral)}
               target="_blank"
               rel="noopener noreferrer"
-              className="barrido mt-8 flex items-center justify-center bg-tinta [--color-barrido:var(--color-gris)] px-6 py-4 text-base font-bold text-blanco transition-colors duration-300"
+              className="barrido mt-8 flex items-center justify-center rounded-full bg-tinta [--color-barrido:var(--color-gris)] px-6 py-4 text-base font-bold text-blanco transition-colors duration-300"
             >
               {t.escribemePorWhatsapp}
             </a>

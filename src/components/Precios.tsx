@@ -37,8 +37,10 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
           {servicios.map((s, i) => (
             <Revelar key={s.slug} retraso={i * 60}>
               <div>
-                <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-2 border-tinta pb-4">
-                  <h3 className="text-2xl md:text-3xl">{s.card}</h3>
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <h3 className="text-[clamp(1.5rem,2.6vw,2.25rem)] tracking-[-0.03em]">
+                    {s.card}
+                  </h3>
                   <Link
                     href={`/${lang}/servicios/${s.slug}`}
                     className="text-[0.9375rem] font-bold tracking-tight text-tinta underline decoration-2 underline-offset-4 hover:text-gris"
@@ -51,14 +53,14 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                     lg:grid-cols-3 fijo, un servicio de dos planes dejaba una
                     celda gris vacía a la derecha. */}
                 <div
-                  className={`grid gap-px bg-filete sm:grid-cols-2 ${
+                  className={`mt-6 grid gap-4 sm:grid-cols-2 ${
                     s.planes.length > 2 ? "lg:grid-cols-3" : ""
                   }`}
                 >
                   {s.planes.map((p) => (
                     <div
                       key={p.name}
-                      className={`realza flex flex-col bg-blanco p-7 ${
+                      className={`realza flex flex-col overflow-hidden rounded-[1.75rem] bg-blanco p-7 md:p-8 ${
                         p.destacado ? "ring-2 ring-inset ring-tinta" : ""
                       }`}
                     >
@@ -67,7 +69,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                           {p.name}
                         </h4>
                         {p.destacado && (
-                          <span className="shrink-0 bg-tinta px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-blanco">
+                          <span className="shrink-0 rounded-full bg-tinta px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-blanco">
                             {t.elMasPedido}
                           </span>
                         )}
@@ -87,10 +89,10 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                         </span>
                       </p>
 
-                      <p className="mt-3.5 inline-flex w-fit items-center gap-2 bg-suave px-3 py-1.5 text-sm font-bold">
+                      <p className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full bg-suave px-3 py-1.5 text-sm font-bold">
                         <span
                           aria-hidden="true"
-                          className="h-2 w-2 bg-tinta"
+                          className="h-2 w-2 rounded-full bg-tinta"
                         />
                         {p.entrega}
                       </p>
@@ -116,7 +118,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`barrido mt-7 inline-flex items-center justify-center px-5 py-3 text-[0.9375rem] font-bold tracking-tight transition-colors duration-300 hover:text-blanco ${
+                        className={`barrido mt-7 inline-flex rounded-full items-center justify-center px-5 py-3 text-[0.9375rem] font-bold tracking-tight transition-colors duration-300 hover:text-blanco ${
                           p.destacado
                             ? "bg-tinta text-blanco [--color-barrido:var(--color-gris)]"
                             : "border border-filete-fuerte"

@@ -40,7 +40,7 @@ export function Boton({
   externo = false,
   className = "",
 }: BotonProps) {
-  const clases = `inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[0.9375rem] font-bold tracking-tight transition-colors duration-300 ${tonos[tono]} ${className}`;
+  const clases = `inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[0.9375rem] font-bold tracking-tight transition-colors duration-300 ${tonos[tono]} ${className}`;
 
   if (externo) {
     return (
@@ -96,14 +96,16 @@ export function TituloSeccion({
   sobreOscuro?: boolean;
 }) {
   return (
-    <header className="max-w-2xl">
+    <header className="max-w-3xl">
       {antetitulo && (
         <Antetitulo sobreOscuro={sobreOscuro}>{antetitulo}</Antetitulo>
       )}
-      <h2 className="text-[clamp(1.625rem,4.2vw,2.5rem)]">{titulo}</h2>
+      <h2 className="text-[clamp(1.875rem,4.6vw,3.75rem)] leading-[1.05] tracking-[-0.03em]">
+        {titulo}
+      </h2>
       {bajada && (
         <p
-          className={`mt-5 text-lg leading-relaxed ${
+          className={`mt-6 max-w-2xl text-lg leading-relaxed md:text-xl ${
             sobreOscuro ? "text-white/70" : "text-gris"
           }`}
         >

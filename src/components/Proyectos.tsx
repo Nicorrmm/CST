@@ -5,6 +5,7 @@ import type { Idioma } from "@/i18n/idiomas";
 import type { Textos } from "@/i18n/textos";
 import { TituloSeccion } from "./ui";
 import Revelar from "./Revelar";
+import Progreso from "./movimiento/Progreso";
 
 /**
  * Trabajo real.
@@ -34,7 +35,7 @@ function Ficha({
             {String(indice + 1).padStart(2, "0")} · {p.servicioLabel}
           </p>
 
-          <h3 className="mt-4 text-[clamp(1.5rem,3vw,2rem)]">
+          <h3 className="mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] tracking-[-0.03em]">
             {p.nombre}
           </h3>
 
@@ -76,7 +77,7 @@ function Ficha({
             {p.stack.map((tec) => (
               <span
                 key={tec}
-                className="bg-suave px-3 py-1.5 text-xs font-semibold text-gris"
+                className="rounded-full bg-suave px-3 py-1.5 text-xs font-semibold text-gris"
               >
                 {tec}
               </span>
@@ -99,16 +100,21 @@ function Ficha({
         {/* Capturas */}
         <div className="space-y-4">
           <figure>
-            <Image
-              src={principal.src}
-              alt={principal.alt}
-              width={1568}
-              height={746}
-              // Es lo primero que se ve del proyecto: vale la pena la prioridad.
-              priority={indice === 0}
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              className="w-full border border-filete"
-            />
+            {/* La captura grande se "abre": entra recortada y un poco
+                ampliada, y mientras bajas el marco se agranda hasta mostrarla
+                entera. Es como acercarse a una vitrina. */}
+            <Progreso modo="paso" hasta={0.45} className="marco recorte">
+              <Image
+                src={principal.src}
+                alt={principal.alt}
+                width={1568}
+                height={746}
+                // Es lo primero que se ve del proyecto: vale la pena la prioridad.
+                priority={indice === 0}
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                className="w-full"
+              />
+            </Progreso>
             <figcaption className="mt-3 text-sm text-gris">
               {principal.pie}
             </figcaption>
@@ -118,15 +124,17 @@ function Ficha({
             <div className="grid gap-4 sm:grid-cols-2">
               {resto.map((c) => (
                 <figure key={c.src}>
-                  <Image
-                    src={c.src}
-                    alt={c.alt}
-                    width={1568}
-                    height={746}
-                    loading="lazy"
-                    sizes="(min-width: 640px) 30vw, 100vw"
-                    className="w-full border border-filete"
-                  />
+                  <div className="marco">
+                    <Image
+                      src={c.src}
+                      alt={c.alt}
+                      width={1568}
+                      height={746}
+                      loading="lazy"
+                      sizes="(min-width: 640px) 30vw, 100vw"
+                      className="w-full"
+                    />
+                  </div>
                   <figcaption className="mt-2.5 text-sm text-gris">
                     {c.pie}
                   </figcaption>

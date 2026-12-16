@@ -29,7 +29,7 @@ export default function Footer({
               href={whatsapp(t.waCotizar)}
               target="_blank"
               rel="noopener noreferrer"
-              className="barrido mt-7 inline-flex bg-blanco px-6 py-3.5 text-[0.9375rem] font-bold tracking-tight text-tinta transition-colors duration-300 [--color-barrido:var(--color-gris-claro)]"
+              className="barrido mt-7 inline-flex rounded-full bg-blanco px-6 py-3.5 text-[0.9375rem] font-bold tracking-tight text-tinta transition-colors duration-300 [--color-barrido:var(--color-gris-claro)]"
             >
               {t.escribemePorWhatsapp}
             </a>
