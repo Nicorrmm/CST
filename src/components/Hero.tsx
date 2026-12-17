@@ -25,8 +25,15 @@ export default function Hero({ t }: { t: Textos }) {
     <Progreso
       como="section"
       modo="salida"
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden pt-28 pb-24"
+      className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden pt-28 pb-24"
     >
+      {/* Brillo de colores detrás de todo (ver .aurora en globals.css). */}
+      <div aria-hidden="true" className="aurora">
+        <span />
+        <span />
+        <span />
+      </div>
+
       <div className="hero-sale contenedor flex flex-col items-center text-center">
         <svg
           viewBox={LOGO.viewBox}
@@ -44,11 +51,11 @@ export default function Hero({ t }: { t: Textos }) {
           />
         </svg>
 
-        <p className="aparece mt-10 rounded-full bg-suave px-4 py-2 text-[0.625rem] font-bold uppercase tracking-[0.1em] text-gris [--retraso:0.5s] sm:text-xs sm:tracking-[0.14em]">
+        <p className="aparece mt-10 rounded-full bg-blanco/70 px-4 py-2 ring-1 ring-filete backdrop-blur text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-gris [--retraso:0.5s] sm:text-xs sm:tracking-[0.14em]">
           {t.heroBadge}
         </p>
 
-        <h1 className="mt-8 max-w-[15ch] text-[clamp(2.25rem,6.6vw,5.75rem)] leading-[1.04] tracking-[-0.035em]">
+        <h1 className="mt-8 max-w-[15ch] text-[clamp(2.125rem,5.8vw,5rem)] leading-[1.06] tracking-[-0.04em]">
           <Palabras texto={t.heroPromesa} efecto="sube" />
         </h1>
 

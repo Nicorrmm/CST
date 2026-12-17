@@ -31,7 +31,7 @@ function Ficha({
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         {/* Ficha del proyecto */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-gris">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gris">
             {String(indice + 1).padStart(2, "0")} · {p.servicioLabel}
           </p>
 
@@ -47,13 +47,13 @@ function Ficha({
 
           <div className="mt-8 space-y-6">
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                 {t.elProblema}
               </h4>
               <p className="mt-2 leading-relaxed text-gris">{p.problema}</p>
             </div>
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                 {t.queLeHice}
               </h4>
               <p className="mt-2 leading-relaxed">{p.solucion}</p>
@@ -63,10 +63,10 @@ function Ficha({
           <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-filete pt-6">
             {p.datos.map((d) => (
               <div key={d.label}>
-                <dt className="text-[0.6875rem] font-bold uppercase leading-tight tracking-[0.1em] text-gris">
+                <dt className="text-[0.6875rem] font-semibold uppercase leading-tight tracking-[0.1em] text-gris">
                   {d.label}
                 </dt>
-                <dd className="cifra mt-1.5 font-extrabold tracking-tight">
+                <dd className="cifra mt-1.5 font-semibold tracking-tight">
                   {d.value}
                 </dd>
               </div>
@@ -89,7 +89,7 @@ function Ficha({
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 font-bold tracking-tight text-tinta underline decoration-2 underline-offset-4 hover:text-gris"
+              className="mt-8 inline-flex items-center gap-2 font-semibold tracking-tight text-acento underline decoration-acento/30 decoration-2 underline-offset-4 transition-colors hover:text-acento-hondo hover:decoration-acento-hondo"
             >
               {t.verSitioEnVivo}
               <span aria-hidden="true">→</span>

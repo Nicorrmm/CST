@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 type BotonProps = {
   href: string;
   children: ReactNode;
-  /** "principal" es el botón negro. Solo uno por pantalla. */
+  /** "principal" es el botón azul relleno. Solo uno por pantalla. */
   tono?: "principal" | "linea";
   /** Los enlaces a WhatsApp salen en pestaña nueva. */
   externo?: boolean;
@@ -24,13 +24,15 @@ type BotonProps = {
  * hacerlo para seguir siendo legible, no porque el color sea el efecto.
  *
  * --color-barrido es lo que entra. En el principal el texto va BLANCO todo el
- * tiempo: da 17.4:1 sobre la tinta y 6.4:1 sobre el gris que entra barriendo.
+ * tiempo: da 5.4:1 sobre el acento y 7.7:1 sobre el azul hondo que entra
+ * barriendo. El de línea es el mismo azul por fuera; al pasar el mouse se
+ * llena de azul y el texto pasa a blanco.
  */
 const tonos = {
   principal:
-    "barrido bg-tinta text-blanco [--color-barrido:var(--color-gris)]",
+    "barrido bg-acento text-blanco [--color-barrido:var(--color-acento-hondo)]",
   linea:
-    "barrido border border-filete-fuerte text-tinta [--color-barrido:var(--color-tinta)] hover:border-tinta hover:text-blanco",
+    "barrido border border-acento text-acento [--color-barrido:var(--color-acento)] hover:text-blanco",
 } as const;
 
 export function Boton({
@@ -40,7 +42,7 @@ export function Boton({
   externo = false,
   className = "",
 }: BotonProps) {
-  const clases = `inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[0.9375rem] font-bold tracking-tight transition-colors duration-300 ${tonos[tono]} ${className}`;
+  const clases = `inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[0.9375rem] font-semibold tracking-tight transition-colors duration-300 ${tonos[tono]} ${className}`;
 
   if (externo) {
     return (
@@ -74,7 +76,7 @@ export function Antetitulo({
 }) {
   return (
     <p
-      className={`mb-4 text-xs font-bold uppercase tracking-[0.18em] ${
+      className={`mb-4 text-xs font-semibold uppercase tracking-[0.18em] ${
         sobreOscuro ? "text-gris-claro" : "text-gris"
       }`}
     >

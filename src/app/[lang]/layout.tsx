@@ -152,7 +152,7 @@ export default async function LayoutIdioma({
         {/* Primer tabulador de la página: saltar el menú e ir al contenido. */}
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-tinta focus:px-5 focus:py-3 focus:font-bold focus:text-blanco"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-tinta focus:px-5 focus:py-3 focus:font-semibold focus:text-blanco"
         >
           {t.saltarAlContenido}
         </a>

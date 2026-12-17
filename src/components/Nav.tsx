@@ -121,7 +121,7 @@ export default function Nav({
               href={whatsapp(t.waGeneral)}
               target="_blank"
               rel="noopener noreferrer"
-              className="barrido ml-1 hidden rounded-full bg-tinta [--color-barrido:var(--color-gris)] px-5 py-2.5 text-[0.9375rem] font-bold tracking-tight text-blanco transition-colors duration-300 sm:inline-flex"
+              className="barrido ml-1 hidden rounded-full bg-acento [--color-barrido:var(--color-acento-hondo)] px-5 py-2.5 text-[0.9375rem] font-semibold tracking-tight text-blanco transition-colors duration-300 sm:inline-flex"
             >
               {t.escribeme}
             </a>
@@ -170,7 +170,7 @@ export default function Nav({
               <Link
                 key={item.href}
                 href={`/${lang}${item.href}`}
-                className="block border-b border-filete py-5 text-2xl font-extrabold tracking-tight"
+                className="block border-b border-filete py-5 text-2xl font-semibold tracking-tight"
               >
                 {item.label}
               </Link>
@@ -185,7 +185,7 @@ export default function Nav({
               href={whatsapp(t.waGeneral)}
               target="_blank"
               rel="noopener noreferrer"
-              className="barrido mt-8 flex items-center justify-center rounded-full bg-tinta [--color-barrido:var(--color-gris)] px-6 py-4 text-base font-bold text-blanco transition-colors duration-300"
+              className="barrido mt-8 flex items-center justify-center rounded-full bg-acento [--color-barrido:var(--color-acento-hondo)] px-6 py-4 text-base font-semibold text-blanco transition-colors duration-300"
             >
               {t.escribemePorWhatsapp}
             </a>

@@ -78,22 +78,22 @@ export default function PaginaServicio({
               debajo de su contenido a menos que uno se lo diga, así que sin
               eso cualquier cifra larga que venga después repite el problema. */}
           <dl className="grid h-fit gap-px bg-filete sm:grid-cols-2 lg:grid-cols-1">
-            <div className="min-w-0 bg-blanco p-6 lg:border-l-2 lg:border-tinta">
-              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+            <div className="min-w-0 bg-blanco p-6 lg:border-l lg:border-filete-fuerte">
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                 {t.desde}
               </dt>
               <dd className="mt-2">
                 <Precio
                   valor={desde(s)}
-                  className="cifra text-3xl font-extrabold tracking-tight"
+                  className="cifra text-3xl font-semibold tracking-tight"
                 />
               </dd>
             </div>
-            <div className="min-w-0 bg-blanco p-6 lg:border-l-2 lg:border-tinta">
-              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+            <div className="min-w-0 bg-blanco p-6 lg:border-l lg:border-filete-fuerte">
+              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                 {t.entrega}
               </dt>
-              <dd className="mt-2 font-bold leading-snug">{s.entrega}</dd>
+              <dd className="mt-2 font-semibold leading-snug">{s.entrega}</dd>
             </div>
           </dl>
         </div>
@@ -134,7 +134,7 @@ export default function PaginaServicio({
                           {" "}
                           <Link
                             href={`/${lang}${item.ir.href}`}
-                            className="font-bold whitespace-nowrap text-tinta underline decoration-2 underline-offset-4 hover:text-gris"
+                            className="font-semibold whitespace-nowrap text-acento underline decoration-acento/30 decoration-2 underline-offset-4 transition-colors hover:text-acento-hondo hover:decoration-acento-hondo"
                           >
                             {item.ir.label} →
                           </Link>
@@ -213,13 +213,13 @@ export default function PaginaServicio({
                     segundo que pregunta todo el mundo. */}
                 <div
                   className={`realza flex h-full flex-col bg-blanco p-8 ${
-                    p.destacado ? "ring-2 ring-inset ring-tinta" : ""
+                    p.destacado ? "ring-2 ring-inset ring-acento" : ""
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="text-xl">{p.name}</h3>
                     {p.destacado && (
-                      <span className="shrink-0 bg-tinta px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-blanco">
+                      <span className="shrink-0 rounded-full bg-acento px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-blanco">
                         {t.elMasPedido}
                       </span>
                     )}
@@ -232,15 +232,15 @@ export default function PaginaServicio({
                   <p className="mt-7 flex flex-wrap items-baseline gap-x-2">
                     <Precio
                       valor={p.price}
-                      className="cifra text-[2.5rem] font-extrabold leading-none"
+                      className="cifra text-[2.5rem] font-semibold leading-none"
                     />
                     <span className="text-sm text-gris">
                       {p.billing === "mes" ? t.alMes : t.pagoUnico}
                     </span>
                   </p>
 
-                  <p className="mt-4 inline-flex w-fit items-center gap-2 bg-suave px-3 py-1.5 text-sm font-bold">
-                    <span aria-hidden="true" className="h-2 w-2 bg-tinta" />
+                  <p className="mt-4 inline-flex w-fit items-center gap-2 bg-suave px-3 py-1.5 text-sm font-semibold">
+                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-menta" />
                     {p.entrega}
                   </p>
 
@@ -263,7 +263,7 @@ export default function PaginaServicio({
 
           {/* Extras y la letra que no es chica */}
           <Revelar>
-            <div className="mt-12 grid gap-10 border-t-2 border-tinta pt-10 md:grid-cols-[1fr_1.2fr]">
+            <div className="mt-12 grid gap-10 border-t border-filete-fuerte pt-10 md:grid-cols-[1fr_1.2fr]">
               <div>
                 <h3 className="mb-5 text-lg">{t.siNecesitasMas}</h3>
                 <dl className="space-y-3">
@@ -273,14 +273,14 @@ export default function PaginaServicio({
                       className="flex items-baseline justify-between gap-4 border-b border-filete pb-3"
                     >
                       <dt className="text-[0.9375rem]">{e.label}</dt>
-                      <dd className="cifra shrink-0 font-bold">{e.value}</dd>
+                      <dd className="cifra shrink-0 font-semibold">{e.value}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
               {s.nota && (
-                <div className="border-l-2 border-tinta pl-6">
+                <div className="border-l-2 border-acento pl-6">
                   <h3 className="mb-3 text-lg">{t.ojoConEsto}</h3>
                   <p className="leading-relaxed text-gris">{s.nota}</p>
                 </div>

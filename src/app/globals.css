@@ -50,6 +50,21 @@
   --color-gris-claro: #b3b3b3; /* texto secundario sobre tinta — 8.3:1 */
   --color-rojo: #d41f1f; /* SOLO avisos importantes — 5.2:1 sobre blanco */
 
+  /* Acento: botones y enlaces. Azul porque se lee como "aquí se toca" sin
+     pelear con el rojo de los avisos. Texto blanco encima: 5.4:1. Como
+     texto sobre blanco 5.4:1 y sobre suave 5:1. */
+  --color-acento: #155eef;
+  --color-acento-hondo: #0d47c7; /* hover del acento — 7.7:1 con blanco */
+
+  /* Colores de adorno. Solo para manchas de color, degradados y números
+     grandes decorativos: NUNCA para texto que haya que leer. Uno por
+     servicio, para que cada uno tenga su cara. Ninguno es rojo ni rosado,
+     para que no se confundan con un aviso. */
+  --color-cielo: #4f8dff;
+  --color-menta: #1fc79b;
+  --color-mandarina: #ff9440;
+  --color-lila: #9b7bff;
+
   /* Filetes derivados de tinta. No son colores nuevos: son tinta con alfa. */
   --color-filete: rgb(28 26 23 / 0.1);
   --color-filete-fuerte: rgb(28 26 23 / 0.22);
@@ -93,14 +108,16 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Titulares en Unbounded: anchos y pesados, con un poco menos de aire
-     entre letras. Una palabra larga en un celular angosto se parte con guion
+  /* Titulares en Unbounded, pero en peso normal (400) y no en negrita:
+     Unbounded ya es ancha, y ancha + gruesa se veía "letra gorda". Con el
+     trazo fino la letra sigue siendo de la marca y la página respira.
+     Un poco menos de aire entre letras. Una palabra larga en un celular angosto se parte con guion
      antes que empujar la página hacia los lados. */
   h1,
   h2,
   h3 {
     font-family: var(--font-titulo);
-    font-weight: 700;
+    font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.1;
     text-wrap: balance;
@@ -123,7 +140,7 @@
      Sobre los bloques oscuros (.sobre-oscuro) el contorno pasa a blanco,
      porque negro sobre negro no se vería. */
   :focus-visible {
-    outline: 2px solid var(--color-tinta);
+    outline: 2px solid var(--color-acento);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -257,7 +274,7 @@
     transform: scaleY(1);
   }
 
-  /* La tarjeta se levanta, se ilumina y le entra una línea negra por
+  /* La tarjeta se levanta, se ilumina y le entra una línea azul por
      arriba. Para las cuadrículas de "qué incluye" y las tarjetas de plan,
      donde un simple cambio de color no alcanzaba para llamar la atención.
 
@@ -276,7 +293,7 @@
     inset-inline: 0;
     top: 0;
     height: 3px;
-    background: var(--color-tinta);
+    background: var(--color-acento);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 420ms var(--curva);
@@ -285,7 +302,7 @@
   .realza:hover,
   .realza:focus-within {
     transform: translateY(-6px);
-    box-shadow: 0 22px 44px -22px rgb(28 26 23 / 0.3);
+    box-shadow: 0 22px 44px -22px rgb(28 26 23 / 0.22);
     z-index: 2;
   }
 
@@ -559,7 +576,7 @@
 }
 
 .barra-panel[data-on] {
-  background: var(--color-tinta);
+  background: var(--tono, var(--color-tinta));
 }
 
 .barra-panel[data-pasado] {
@@ -605,4 +622,130 @@
   clip-path: inset(
     0 calc((1 - var(--p, 1)) * 5vw) round calc((1 - var(--p, 1)) * 3rem)
   );
+}
+
+/* ==========================================================================
+   COLOR DE ADORNO
+   Las únicas partes con más de un color. Son manchas y degradados que no
+   llevan texto que haya que leer encima: el texto sigue en tinta o gris.
+   ========================================================================== */
+
+/* La mancha de color de cada tarjeta de servicio. Usa --tono y --tono-2,
+   que pone Servicios.tsx según el servicio. */
+.mancha {
+  position: absolute;
+  z-index: -1;
+  top: -5rem;
+  right: -5rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--tono-2, var(--color-cielo)) 0%,
+    var(--tono, var(--color-acento)) 45%,
+    transparent 70%
+  );
+  opacity: 0.55;
+  filter: blur(14px);
+  transition:
+    transform 700ms var(--curva),
+    opacity 700ms var(--curva);
+}
+
+.tarjeta-color {
+  transition: transform 500ms var(--curva), box-shadow 500ms var(--curva);
+}
+
+.tarjeta-color:hover,
+.tarjeta-color:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -28px rgb(28 26 23 / 0.25);
+}
+
+.tarjeta-color:hover .mancha,
+.tarjeta-color:focus-visible .mancha {
+  transform: scale(1.25);
+  opacity: 0.8;
+}
+
+@media (min-width: 768px) {
+  .mancha {
+    top: -6rem;
+    right: -6rem;
+    width: 22rem;
+    height: 22rem;
+  }
+}
+
+/* El número grande de los servicios, pintado con el degradado del servicio. */
+.numero-color {
+  background-image: linear-gradient(
+    140deg,
+    var(--tono-2, var(--color-cielo)),
+    var(--tono, var(--color-acento))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Un brillo suave de colores detrás del inicio. No es una imagen: son tres
+   degradados redondos, muy borrosos. Con movimiento, se mecen despacio. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora span {
+  position: absolute;
+  width: 42vmax;
+  height: 42vmax;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.22;
+}
+
+.aurora span:nth-child(1) {
+  left: 50%;
+  top: 30%;
+  translate: -95% -50%;
+  background: var(--color-cielo);
+}
+
+.aurora span:nth-child(2) {
+  left: 50%;
+  top: 40%;
+  translate: -20% -40%;
+  background: var(--color-lila);
+}
+
+.aurora span:nth-child(3) {
+  left: 50%;
+  top: 70%;
+  translate: -55% -40%;
+  background: var(--color-menta);
+  opacity: 0.16;
+}
+
+:root[data-mov] .aurora span {
+  animation: mov-mece 18s ease-in-out infinite alternate;
+}
+
+:root[data-mov] .aurora span:nth-child(2) {
+  animation-duration: 22s;
+  animation-direction: alternate-reverse;
+}
+
+:root[data-mov] .aurora span:nth-child(3) {
+  animation-duration: 26s;
+}
+
+@keyframes mov-mece {
+  to {
+    transform: translate3d(6vmax, -4vmax, 0) scale(1.12);
+  }
 }

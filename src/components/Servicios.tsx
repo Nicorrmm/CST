@@ -17,7 +17,24 @@ import Escalones from "./movimiento/Escalones";
  *
  * En celular, y para quien pidió menos movimiento: las cuatro tarjetas una
  * debajo de otra, sin número pegado. Se lee igual, solo que sin coreografía.
+ *
+ * Cada servicio tiene su par de colores (ver TONOS). Es la única parte del
+ * sitio con más de un color: una mancha de color en la esquina de la
+ * tarjeta y el número grande. Son adorno, así que nunca llevan texto encima.
  */
+
+/** Dos colores por servicio, en el mismo orden que la lista de servicios. */
+const TONOS = [
+  ["var(--color-cielo)", "var(--color-acento)"],
+  ["var(--color-menta)", "#9be15d"],
+  ["var(--color-mandarina)", "#ffd24a"],
+  ["var(--color-lila)", "#e08cff"],
+] as const;
+
+function tono(i: number) {
+  const [a, b] = TONOS[i % TONOS.length];
+  return { "--tono": a, "--tono-2": b } as CSSProperties;
+}
 export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
   const lista = obtenerServicios(lang);
   const total = String(lista.length).padStart(2, "0");
@@ -40,13 +57,14 @@ export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
                   <span
                     key={s.slug}
                     data-panel={i}
-                    className="numero-panel cifra absolute inset-0 font-titulo text-[11rem] leading-none font-bold tracking-[-0.06em]"
+                    style={tono(i)}
+                    className="numero-panel numero-color cifra absolute inset-0 font-titulo text-[11rem] leading-none font-light tracking-[-0.06em]"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 ))}
               </div>
-              <p className="mt-4 text-sm font-bold text-gris">
+              <p className="mt-4 text-sm font-semibold text-gris">
                 / {total}
               </p>
               <div className="mt-6 flex max-w-[12rem] gap-1.5">
@@ -54,6 +72,7 @@ export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
                   <span
                     key={s.slug}
                     data-panel={i}
+                    style={tono(i)}
                     className="barra-panel h-1 flex-1 rounded-full"
                   />
                 ))}
@@ -67,14 +86,17 @@ export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
                 key={s.slug}
                 data-paso={i}
                 className="paso-servicio"
-                style={{ "--i": i } as CSSProperties}
+                style={{ "--i": i, ...tono(i) } as CSSProperties}
               >
                 <Revelar retraso={(i % 2) * 80} className="h-full">
                   <Link
                     href={`/${lang}/servicios/${s.slug}`}
-                    className="panel-sube group flex h-full flex-col overflow-hidden rounded-[2rem] bg-suave p-8 transition-colors duration-500 hover:text-blanco md:p-12"
+                    className="tarjeta-color group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] bg-suave p-8 md:p-12"
                   >
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-gris group-hover:text-gris-claro">
+                    {/* La mancha de color. Crece un poco al pasar el mouse. */}
+                    <span aria-hidden="true" className="mancha" />
+
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gris">
                       {t.servicio} {String(i + 1).padStart(2, "0")}
                     </p>
 
@@ -82,23 +104,23 @@ export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
                       {s.card}
                     </h3>
 
-                    <p className="mt-4 max-w-md text-lg leading-relaxed text-gris group-hover:text-white/70 md:text-xl">
+                    <p className="mt-4 max-w-md text-lg leading-relaxed text-gris md:text-xl">
                       {s.cardLine}
                     </p>
 
                     <p className="mt-auto flex items-end justify-between gap-4 pt-12">
                       <span>
-                        <span className="block text-sm text-gris group-hover:text-white/70">
+                        <span className="block text-sm text-gris">
                           {t.desde}
                         </span>
                         <Precio
                           valor={desde(s)}
-                          className="cifra text-2xl font-extrabold tracking-tight md:text-3xl"
+                          className="cifra text-2xl font-semibold tracking-tight md:text-3xl"
                         />
                       </span>
                       <span
                         aria-hidden="true"
-                        className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-tinta text-xl text-blanco transition-transform duration-500 group-hover:translate-x-1 group-hover:bg-blanco group-hover:text-tinta"
+                        className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-acento text-xl text-blanco transition-[transform,background-color] duration-500 group-hover:translate-x-1 group-hover:bg-acento-hondo"
                       >
                         →
                       </span>

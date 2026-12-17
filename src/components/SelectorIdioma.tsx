@@ -47,7 +47,7 @@ export default function SelectorIdioma({
             hrefLang={l}
             aria-current={activo ? "true" : undefined}
             title={NOMBRE_IDIOMA[l]}
-            className={`px-2 py-1 text-xs font-bold uppercase tracking-wider transition-colors ${
+            className={`px-2 py-1 text-xs font-semibold uppercase tracking-wider transition-colors ${
               activo ? "bg-tinta text-blanco" : "text-gris hover:text-tinta"
             }`}
           >

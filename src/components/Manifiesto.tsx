@@ -29,12 +29,12 @@ export default function Manifiesto({ t }: { t: Textos }) {
     >
       <div className="escena-pegada">
         <div className="contenedor py-24 md:py-32">
-          <p className="mb-8 text-xs font-bold uppercase tracking-[0.18em] text-gris">
+          <p className="mb-8 text-xs font-semibold uppercase tracking-[0.18em] text-gris">
             {t.queHago}
           </p>
           <p
             id="manifiesto"
-            className="max-w-[22ch] font-titulo text-[clamp(2rem,5.6vw,4.75rem)] leading-[1.08] font-bold tracking-[-0.03em]"
+            className="max-w-[22ch] font-titulo text-[clamp(1.75rem,4.6vw,3.875rem)] leading-[1.12] font-normal tracking-[-0.03em]"
           >
             <Palabras texto={t.queHagoBajada} efecto="aclara" />
           </p>

@@ -62,12 +62,12 @@ export default async function Page({ params }: Props) {
               </Boton>
             </div>
 
-            <dl className="mt-14 grid gap-8 border-t-2 border-tinta pt-8 sm:grid-cols-2">
+            <dl className="mt-14 grid gap-8 border-t border-filete-fuerte pt-8 sm:grid-cols-2">
               <div>
-                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                   WhatsApp
                 </dt>
-                <dd className="cifra mt-2 text-lg font-bold">
+                <dd className="cifra mt-2 text-lg font-semibold">
                   <a
                     href={`https://wa.me/${site.contact.whatsapp}`}
                     target="_blank"
@@ -80,10 +80,10 @@ export default async function Page({ params }: Props) {
               </div>
               {site.contact.email && (
                 <div>
-                  <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                     {t.correo}
                   </dt>
-                  <dd className="mt-2 font-bold break-all">
+                  <dd className="mt-2 font-semibold break-all">
                     <a
                       href={`mailto:${site.contact.email}`}
                       className="hover:text-gris"
@@ -94,18 +94,18 @@ export default async function Page({ params }: Props) {
                 </div>
               )}
               <div>
-                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                   {t.dondeEstoy}
                 </dt>
-                <dd className="mt-2 font-bold">
+                <dd className="mt-2 font-semibold">
                   {site.address.city}, {site.address.country}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                   {t.horario}
                 </dt>
-                <dd className="mt-2 space-y-1 font-bold leading-snug">
+                <dd className="mt-2 space-y-1 font-semibold leading-snug">
                   <span className="block">{t.horarioBogota}</span>
                   <span className="block text-sm font-normal text-gris">
                     {t.horarioEstadosUnidos}
@@ -121,10 +121,10 @@ export default async function Page({ params }: Props) {
             <dl className="mt-8 space-y-7">
               {condiciones[lang].map((c) => (
                 <div key={c.label}>
-                  <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                     {c.label}
                   </dt>
-                  <dd className="cifra mt-1.5 text-2xl font-extrabold tracking-tight text-tinta">
+                  <dd className="cifra mt-1.5 text-2xl font-semibold tracking-tight text-tinta">
                     {c.value}
                   </dd>
                   <dd className="mt-2 leading-relaxed text-gris">

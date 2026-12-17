@@ -52,7 +52,7 @@ export default function SelectorMoneda({
             type="button"
             onClick={() => cambiar(m)}
             aria-pressed={activa}
-            className={`px-2 py-1 text-xs font-bold uppercase tracking-wider transition-colors ${
+            className={`px-2 py-1 text-xs font-semibold uppercase tracking-wider transition-colors ${
               activa
                 ? "bg-tinta text-blanco"
                 : "text-gris hover:text-tinta"

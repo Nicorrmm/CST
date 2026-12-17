@@ -23,7 +23,7 @@ export default function Faq({
     <div className="border-t border-filete">
       {preguntas.map((f) => (
         <details key={f.q} className="group border-b border-filete">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-bold tracking-tight [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-lg font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
             {f.q}
             <span
               aria-hidden="true"
@@ -39,7 +39,7 @@ export default function Faq({
             {f.ir && (
               <Link
                 href={`/${lang}${f.ir.href}`}
-                className="mt-4 inline-flex items-center gap-2 font-bold tracking-tight text-tinta underline decoration-2 underline-offset-4 transition-colors hover:text-gris"
+                className="mt-4 inline-flex items-center gap-2 font-semibold tracking-tight text-acento underline decoration-acento/30 decoration-2 underline-offset-4 transition-colors hover:text-acento-hondo hover:decoration-acento-hondo"
               >
                 {f.ir.label}
                 <span aria-hidden="true">→</span>

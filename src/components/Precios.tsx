@@ -43,7 +43,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                   </h3>
                   <Link
                     href={`/${lang}/servicios/${s.slug}`}
-                    className="text-[0.9375rem] font-bold tracking-tight text-tinta underline decoration-2 underline-offset-4 hover:text-gris"
+                    className="text-[0.9375rem] font-semibold tracking-tight text-acento underline decoration-acento/30 decoration-2 underline-offset-4 transition-colors hover:text-acento-hondo hover:decoration-acento-hondo"
                   >
                     {t.verElDetalle} →
                   </Link>
@@ -61,15 +61,15 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                     <div
                       key={p.name}
                       className={`realza flex flex-col overflow-hidden rounded-[1.75rem] bg-blanco p-7 md:p-8 ${
-                        p.destacado ? "ring-2 ring-inset ring-tinta" : ""
+                        p.destacado ? "ring-2 ring-inset ring-acento" : ""
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <h4 className="text-lg font-extrabold tracking-tight">
+                        <h4 className="text-lg font-semibold tracking-tight">
                           {p.name}
                         </h4>
                         {p.destacado && (
-                          <span className="shrink-0 rounded-full bg-tinta px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-blanco">
+                          <span className="shrink-0 rounded-full bg-acento px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-blanco">
                             {t.elMasPedido}
                           </span>
                         )}
@@ -82,17 +82,17 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                       <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
                         <Precio
                           valor={p.price}
-                          className="cifra text-[2.25rem] font-extrabold leading-none"
+                          className="cifra text-[2.25rem] font-semibold leading-none"
                         />
                         <span className="text-sm text-gris">
                           {p.billing === "mes" ? t.alMes : t.pagoUnico}
                         </span>
                       </p>
 
-                      <p className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full bg-suave px-3 py-1.5 text-sm font-bold">
+                      <p className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full bg-suave px-3 py-1.5 text-sm font-semibold">
                         <span
                           aria-hidden="true"
-                          className="h-2 w-2 rounded-full bg-tinta"
+                          className="h-2 w-2 rounded-full bg-menta"
                         />
                         {p.entrega}
                       </p>
@@ -118,10 +118,10 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`barrido mt-7 inline-flex rounded-full items-center justify-center px-5 py-3 text-[0.9375rem] font-bold tracking-tight transition-colors duration-300 hover:text-blanco ${
+                        className={`barrido mt-7 inline-flex rounded-full items-center justify-center px-5 py-3 text-[0.9375rem] font-semibold tracking-tight transition-colors duration-300 hover:text-blanco ${
                           p.destacado
-                            ? "bg-tinta text-blanco [--color-barrido:var(--color-gris)]"
-                            : "border border-filete-fuerte"
+                            ? "bg-acento text-blanco [--color-barrido:var(--color-acento-hondo)]"
+                            : "border border-acento text-acento [--color-barrido:var(--color-acento)]"
                         }`}
                       >
                         {t.preguntarPorEste}
@@ -132,7 +132,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
 
                 <p className="mt-4 flex flex-wrap items-center gap-x-1.5 text-sm text-gris">
                   <span>{t.desde}</span>
-                  <Precio valor={desde(s)} className="cifra font-bold" />
+                  <Precio valor={desde(s)} className="cifra font-semibold" />
                   <span>· {s.entrega}</span>
                 </p>
               </div>
@@ -144,13 +144,13 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
         <Revelar>
           {/* Sin divisorias: con gap-px las columnas 2 y 3 quedaban con el
               texto pegado a la línea. Aquí separa el aire, no un filete. */}
-          <dl className="mt-16 grid gap-10 border-t-2 border-tinta pt-8 sm:grid-cols-3">
+          <dl className="mt-16 grid gap-10 border-t border-filete-fuerte pt-8 sm:grid-cols-3">
             {condiciones[lang].map((c) => (
               <div key={c.label}>
-                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-gris">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
                   {c.label}
                 </dt>
-                <dd className="cifra mt-2 text-2xl font-extrabold tracking-tight">
+                <dd className="cifra mt-2 text-2xl font-semibold tracking-tight">
                   {c.value}
                 </dd>
                 <dd className="mt-2 text-sm leading-relaxed text-gris">
