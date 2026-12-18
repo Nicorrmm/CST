@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Servicio } from "@/data/tipos";
 import { whatsapp } from "@/data/site";
 import { desde } from "@/data/contenido";
-import { precio } from "@/lib/format";
+import { precioDePlan } from "@/lib/format";
 import { servicioJsonLd, faqJsonLd, migasJsonLd } from "@/lib/seo";
 import type { Idioma } from "@/i18n/idiomas";
 import type { Textos } from "@/i18n/textos";
@@ -12,15 +12,15 @@ import Faq from "./Faq";
 import JsonLd from "./JsonLd";
 import CtaFinal from "./CtaFinal";
 import Revelar from "./Revelar";
-import Precio from "./Precio";
+import Precio, { PrecioPlan } from "./Precio";
 
 /**
- * Una sola plantilla para los cuatro servicios, en los dos idiomas.
+ * Una sola plantilla para los cinco servicios, en los dos idiomas.
  *
  * Cada página de servicio es un archivo de diez líneas que le pasa su objeto
- * de datos a este componente. Así las ocho páginas (4 servicios × 2 idiomas)
+ * de datos a este componente. Así las diez páginas (5 servicios × 2 idiomas)
  * se mantienen idénticas en estructura, y arreglar algo aquí lo arregla en
- * las ocho.
+ * las diez.
  *
  * El orden responde, en este orden, a lo que el visitante se pregunta:
  * qué es esto → es lo que necesito? → qué me llevo → qué NO me llevo →
@@ -89,12 +89,14 @@ export default function PaginaServicio({
                 />
               </dd>
             </div>
-            <div className="min-w-0 bg-blanco p-6 lg:border-l lg:border-filete-fuerte">
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
-                {t.entrega}
-              </dt>
-              <dd className="mt-2 font-semibold leading-snug">{s.entrega}</dd>
-            </div>
+            {s.entrega && (
+              <div className="min-w-0 bg-blanco p-6 lg:border-l lg:border-filete-fuerte">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
+                  {t.entrega}
+                </dt>
+                <dd className="mt-2 font-semibold leading-snug">{s.entrega}</dd>
+              </div>
+            )}
           </dl>
         </div>
       </section>
@@ -199,9 +201,15 @@ export default function PaginaServicio({
 
           {/* Igual que en el home: las columnas siguen a cuántos planes hay,
               para no dejar una celda vacía en los servicios de dos planes. */}
+          {/* Con un solo plan (tienda, renovación, mantenimiento) va una
+              sola columna: en dos, la celda vacía quedaba como un bloque gris. */}
           <div
-            className={`mt-12 grid gap-px bg-filete sm:grid-cols-2 ${
-              s.planes.length > 2 ? "lg:grid-cols-3" : ""
+            className={`mt-12 grid gap-px bg-filete ${
+              s.planes.length === 1
+                ? "max-w-2xl"
+                : s.planes.length > 2
+                  ? "sm:grid-cols-2 lg:grid-cols-3"
+                  : "sm:grid-cols-2"
             }`}
           >
             {s.planes.map((p, i) => (
@@ -220,7 +228,7 @@ export default function PaginaServicio({
                     <h3 className="text-xl">{p.name}</h3>
                     {p.destacado && (
                       <span className="shrink-0 rounded-full bg-acento px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-blanco">
-                        {t.elMasPedido}
+                        {t.elMasCompleto}
                       </span>
                     )}
                   </div>
@@ -230,26 +238,31 @@ export default function PaginaServicio({
                   </p>
 
                   <p className="mt-7 flex flex-wrap items-baseline gap-x-2">
-                    <Precio
-                      valor={p.price}
-                      className="cifra text-[2.5rem] font-semibold leading-none"
+                    <PrecioPlan
+                      plan={p}
+                      conector={t.rangoA}
+                      className={`cifra font-semibold leading-none ${
+                        p.hasta ? "text-[2rem]" : "text-[2.5rem]"
+                      }`}
                     />
                     <span className="text-sm text-gris">
-                      {p.billing === "mes" ? t.alMes : t.pagoUnico}
+                      {p.billing === "cada" ? t.cadaUno : t.pagoUnico}
                     </span>
                   </p>
 
-                  <p className="mt-4 inline-flex w-fit items-center gap-2 bg-suave px-3 py-1.5 text-sm font-semibold">
-                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-menta" />
-                    {p.entrega}
-                  </p>
+                  {p.entrega && (
+                    <p className="mt-4 inline-flex w-fit items-center gap-2 bg-suave px-3 py-1.5 text-sm font-semibold">
+                      <span aria-hidden="true" className="h-2 w-2 rounded-full bg-menta" />
+                      {p.entrega}
+                    </p>
+                  )}
 
                   <div className="mt-7 flex-1 border-t border-filete pt-7">
                     <ListaSi items={p.incluye} />
                   </div>
 
                   <Boton
-                    href={whatsapp(t.waPlan(p.name, s.card, precio(p.price)))}
+                    href={whatsapp(t.waPlan(p.name, s.card, precioDePlan(p, t.rangoA)))}
                     externo
                     tono={p.destacado ? "principal" : "linea"}
                     className="mt-8 w-full"

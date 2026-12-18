@@ -34,3 +34,29 @@ export default async function Precio({
     </span>
   );
 }
+
+/**
+ * El precio de un plan: una cifra, o un rango si el precio depende del
+ * proyecto («de $1.590.000 a $2.590.000»). Las dos cifras con el mismo
+ * tamaño y la palabra del medio pequeña y gris, para que el rango se lea de
+ * un vistazo sin parecer dos precios distintos.
+ */
+export async function PrecioPlan({
+  plan,
+  conector,
+  className = "",
+}: {
+  plan: { price: number; hasta?: number };
+  /** "a" en español, "to" en inglés. */
+  conector: string;
+  className?: string;
+}) {
+  if (!plan.hasta) return <Precio valor={plan.price} className={className} />;
+  return (
+    <>
+      <Precio valor={plan.price} className={className} />
+      <span className="text-sm text-gris">{conector}</span>
+      <Precio valor={plan.hasta} className={className} />
+    </>
+  );
+}

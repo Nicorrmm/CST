@@ -38,3 +38,13 @@ export const precioPlano = (valor: number) => String(valor);
  * salía "pago único" debajo de "USD 1,401" en la versión en inglés. Ahora vive
  * en /src/i18n/textos.ts, que es donde va todo lo que se traduce.
  */
+
+/**
+ * El precio de un plan en texto, con su rango si lo tiene.
+ * 1590000 hasta 2590000 → "$1.590.000 a $2.590.000". Para el mensaje de
+ * WhatsApp, que no puede llevar las dos monedas como la página.
+ */
+export const precioDePlan = (
+  p: { price: number; hasta?: number },
+  conector: string,
+) => (p.hasta ? `${precio(p.price)} ${conector} ${precio(p.hasta)}` : precio(p.price));

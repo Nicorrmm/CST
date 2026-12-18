@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { servicios as obtenerServicios, desde } from "@/data/contenido";
 import { condiciones, whatsapp } from "@/data/site";
-import { precio } from "@/lib/format";
+import { precioDePlan } from "@/lib/format";
 import type { Idioma } from "@/i18n/idiomas";
 import type { Textos } from "@/i18n/textos";
 import { TituloSeccion } from "./ui";
 import Revelar from "./Revelar";
-import Precio from "./Precio";
+import Precio, { PrecioPlan } from "./Precio";
 
 /**
  * Precios en el home.
  *
- * Todos los planes de los cuatro servicios, con el precio a la vista en las
+ * Todos los planes de los cinco servicios, con el precio a la vista en las
  * dos monedas. Filtra: quien no puede pagarlo no escribe, y quien sí llega a
  * la conversación sabiendo cuánto cuesta.
  *
@@ -30,6 +30,9 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
               parte del argumento. Con el mismo peso que el título competía. */}
           <p className="mt-6 max-w-xl text-[0.9375rem] leading-relaxed text-gris">
             {t.monedasNota}
+          </p>
+          <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-gris">
+            {t.noIncluyenNota}
           </p>
         </Revelar>
 
@@ -70,7 +73,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                         </h4>
                         {p.destacado && (
                           <span className="shrink-0 rounded-full bg-acento px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-blanco">
-                            {t.elMasPedido}
+                            {t.elMasCompleto}
                           </span>
                         )}
                       </div>
@@ -80,22 +83,27 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                       </p>
 
                       <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                        <Precio
-                          valor={p.price}
-                          className="cifra text-[2.25rem] font-semibold leading-none"
+                        <PrecioPlan
+                          plan={p}
+                          conector={t.rangoA}
+                          className={`cifra font-semibold leading-none ${
+                            p.hasta ? "text-[1.75rem]" : "text-[2.25rem]"
+                          }`}
                         />
                         <span className="text-sm text-gris">
-                          {p.billing === "mes" ? t.alMes : t.pagoUnico}
+                          {p.billing === "cada" ? t.cadaUno : t.pagoUnico}
                         </span>
                       </p>
 
-                      <p className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full bg-suave px-3 py-1.5 text-sm font-semibold">
-                        <span
-                          aria-hidden="true"
-                          className="h-2 w-2 rounded-full bg-menta"
-                        />
-                        {p.entrega}
-                      </p>
+                      {p.entrega && (
+                        <p className="mt-3.5 inline-flex w-fit items-center gap-2 rounded-full bg-suave px-3 py-1.5 text-sm font-semibold">
+                          <span
+                            aria-hidden="true"
+                            className="h-2 w-2 rounded-full bg-menta"
+                          />
+                          {p.entrega}
+                        </p>
+                      )}
 
                       <ul className="mt-6 flex-1 space-y-2.5 border-t border-filete pt-6">
                         {p.incluye.map((item) => (
@@ -114,7 +122,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
 
                       <a
                         href={whatsapp(
-                          t.waPlan(p.name, s.card, precio(p.price)),
+                          t.waPlan(p.name, s.card, precioDePlan(p, t.rangoA)),
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -133,7 +141,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                 <p className="mt-4 flex flex-wrap items-center gap-x-1.5 text-sm text-gris">
                   <span>{t.desde}</span>
                   <Precio valor={desde(s)} className="cifra font-semibold" />
-                  <span>· {s.entrega}</span>
+                  {s.entrega && <span>· {s.entrega}</span>}
                 </p>
               </div>
             </Revelar>
@@ -144,7 +152,7 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
         <Revelar>
           {/* Sin divisorias: con gap-px las columnas 2 y 3 quedaban con el
               texto pegado a la línea. Aquí separa el aire, no un filete. */}
-          <dl className="mt-16 grid gap-10 border-t border-filete-fuerte pt-8 sm:grid-cols-3">
+          <dl className="mt-16 grid gap-10 border-t border-filete-fuerte pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {condiciones[lang].map((c) => (
               <div key={c.label}>
                 <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
