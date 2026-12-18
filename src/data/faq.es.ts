@@ -19,17 +19,18 @@ import type { Faq } from "./tipos";
 export const faqHome: Faq[] = [
   {
     q: "¿Cuánto cuesta una página web en Colombia?",
-    a: "Una landing de una sola página cuesta $900.000 y un sitio completo de hasta seis páginas, $2.200.000. Los dos son pago único, no mensualidad. Una tienda online arranca en $2.800.000 porque lleva pasarela de pago, carrito e inventario. Los precios están publicados en este sitio: no hace falta escribir para que te pasen una cotización.",
+    a: "Una Web Esencial, la página informativa básica, cuesta $1.890.000, y una Web Profesional completa, $3.989.000. Las dos son pago único, no mensualidad. Una tienda online cuesta $4.879.000 porque lleva catálogo, carrito y pedidos por WhatsApp o pasarela de pagos. Ningún precio incluye dominio ni hosting. Los precios están publicados en este sitio: no hace falta escribir para que te pasen una cotización.",
     ir: { href: "/servicios/paginas-web", label: "Ver qué incluye cada plan" },
   },
   {
-    q: "¿Cuánto se demora en estar lista?",
-    a: "Una landing está lista en una semana y un sitio completo en cuatro. Una tienda online toma entre tres y nueve semanas según el tamaño del catálogo. El plazo empieza a correr cuando tenemos los textos y las fotos, no cuando se firma: esa es la parte que más suele demorar y conviene saberlo antes.",
+    q: "¿Necesito una página web o una tienda online?",
+    a: "Si quieres que te encuentren y te escriban, es una página web. Si quieres que te compren sin hablar contigo —de noche, un domingo, sin preguntarte el precio—, es una tienda online. La diferencia no es el diseño sino la venta: la tienda lleva catálogo, carrito y pedidos, y por eso cuesta más.",
+    ir: { href: "/servicios/tiendas-online", label: "Ver tiendas online" },
   },
   {
-    q: "¿Necesito una página web o una tienda online?",
-    a: "Si quieres que te encuentren y te escriban, es una página web. Si quieres que te compren sin hablar contigo —de noche, un domingo, sin preguntarte el precio—, es una tienda online. La diferencia no es el diseño sino el cobro: la tienda lleva pasarela de pago, carrito e inventario, y por eso cuesta más y toma más tiempo.",
-    ir: { href: "/servicios/tiendas-online", label: "Ver tiendas online" },
+    q: "¿Hacen software a medida?",
+    a: "Sí. Un software 100% personalizado, hecho para la forma en que trabaja tu empresa, cuesta $4.999.000. Y CST Pro lo junta con una página web profesional o una tienda online por $7.879.000, más barato que comprarlos por separado.",
+    ir: { href: "/servicios/software-a-medida", label: "Ver software a medida" },
   },
   {
     q: "¿Mi página va a salir en Google?",
@@ -41,13 +42,13 @@ export const faqHome: Faq[] = [
   },
   {
     q: "¿Puedo cambiar cosas yo mismo después?",
-    a: "Sí. En una tienda online administras tú los productos, los precios y las promociones desde un panel, sin llamarnos. En una página web los cambios de texto o de fotos los hacemos nosotros, y para eso está el mantenimiento desde $95.000 al mes, que además incluye hosting, copias de seguridad y monitoreo. No tiene permanencia.",
+    a: "Si lo prefieres, te dejamos un panel para actualizar tu página; eso se define según lo que necesite tu negocio. Si no, nos lo pides: cada cambio puntual es un mantenimiento de $129.000, sin mensualidad, y todos los planes traen al menos uno incluido.",
     ir: { href: "/servicios/mantenimiento", label: "Ver mantenimiento" },
   },
   {
     q: "Ya tengo página pero está vieja, ¿la boto y hago una nueva?",
-    a: "No hace falta, y casi siempre es mala idea. Un sitio nuevo arranca de cero en buscadores y pierde lo que el viejo ya tenía ganado. Un rediseño conserva ese historial y arregla lo que estorba: la velocidad, el celular y el diseño. Cuesta desde $950.000.",
-    ir: { href: "/servicios/rediseno", label: "Ver rediseño" },
+    a: "No hace falta, y casi siempre es mala idea. Un sitio nuevo arranca de cero en buscadores y pierde lo que el viejo ya tenía ganado. Una renovación conserva ese historial y arregla lo que estorba: la velocidad, el celular y el diseño. Cuesta entre $1.590.000 y $2.590.000, según la página.",
+    ir: { href: "/servicios/rediseno", label: "Ver renovación web" },
   },
   {
     q: "¿Trabajan con negocios fuera de Colombia?",
@@ -55,6 +56,6 @@ export const faqHome: Faq[] = [
   },
   {
     q: "¿Cómo se paga?",
-    a: "El 50% para arrancar y el resto contra entrega. No cobramos mensualidad por el sitio: la página es tuya. Lo único mensual, y solo si lo quieres, es el mantenimiento.",
+    a: "El 50% para arrancar y el resto contra entrega. No cobramos mensualidad: el proyecto es tuyo, y los mantenimientos se pagan solo cuando los pides.",
   },
 ];

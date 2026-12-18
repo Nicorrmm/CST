@@ -19,6 +19,6 @@ export default async function Image({
   return imagenOg({
     titulo: t.heroPromesa,
     etiqueta: lang === "es" ? "Desarrollo web" : "Web development",
-    precio: lang === "es" ? "desde $900.000" : "from COP $900,000",
+    precio: lang === "es" ? "desde $1.590.000" : "from COP $1,590,000",
   });
 }

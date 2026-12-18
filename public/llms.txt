@@ -1,12 +1,13 @@
 # CST – Centro de Soluciones Tecnológicas
 
 > Estudio de desarrollo web en Bogotá, Colombia. Páginas web, tiendas online,
-> rediseños y mantenimiento para negocios de Colombia, Latinoamérica y
-> Estados Unidos. Los precios están publicados en el sitio.
+> software a medida, renovaciones y mantenimiento para negocios de Colombia,
+> Latinoamérica y Estados Unidos. Los precios están publicados en el sitio.
 
 > Web development studio in Bogotá, Colombia. Websites, online stores,
-> redesigns and maintenance for businesses in Colombia, Latin America and the
-> United States. Prices are published on the site.
+> custom software, website refreshes and maintenance for businesses in
+> Colombia, Latin America and the United States. Prices are published on the
+> site.
 
 NOTA: este archivo no se genera solo desde los datos del sitio. Si cambia
 el nombre, el dominio o los precios, hay que actualizarlo a mano.
@@ -31,17 +32,22 @@ either one can be invoiced.
 
 ## Qué hace / What it does
 
-- **Páginas web / Websites** — desde $900.000 COP la landing page, $2.200.000 el sitio completo. Entrega de 1 a 4 semanas.
-- **Tiendas online / Online stores** — desde $2.800.000 COP hasta 50 productos, $4.400.000 con variantes, $7.000.000 catálogo sin límite. Entrega de 3 a 9 semanas.
-- **Rediseño / Redesign** — desde $950.000 COP, conservando el posicionamiento en Google. Entrega de 1 a 3 semanas.
-- **Mantenimiento / Maintenance** — desde $95.000 COP al mes ($120.000 el plan intermedio, $199.000 el prioritario). Hosting, copias de seguridad, monitoreo y horas de cambios incluidas. Sin permanencia.
+Todos los precios son pago único y no incluyen dominio ni hosting.
+All prices are one-off payments and include neither domain nor hosting.
+
+- **Páginas web / Websites** — Web Esencial $1.890.000 COP (una página informativa); Web Profesional $3.989.000 COP (sitio completo). Cada una trae 1 mantenimiento incluido.
+- **Tiendas online / Online stores** — Tienda Online $4.879.000 COP: catálogo, carrito y pedidos por WhatsApp o pasarela de pagos. Trae 2 mantenimientos incluidos.
+- **Software a medida / Custom software** — Software a Medida $4.999.000 COP (2 mantenimientos incluidos). CST Pro $7.879.000 COP: software más Web Profesional o software más Tienda Online, con 3 mantenimientos incluidos.
+- **Renovación web / Website refresh** — de $1.590.000 a $2.590.000 COP según el tamaño del sitio, conservando el posicionamiento en Google. Trae 1 mantenimiento incluido.
+- **Mantenimiento / Maintenance** — $129.000 COP cada cambio o mejora puntual, solo cuando el cliente lo pide. Sin mensualidad.
 
 ## Condiciones / Terms
 
 - 50% para arrancar, 50% contra entrega antes de publicar.
-- Dos rondas de cambios incluidas. Las adicionales, $60.000 COP la hora.
+- Dos rondas de ajustes sobre el diseño, antes de programar.
 - Se puede pagar en pesos colombianos o en dólares.
-- Las comisiones de las pasarelas de pago (2,5% a 4% por transacción) las cobra la pasarela, no el estudio.
+- Si hay pasarela de pagos, su comisión la cobra la pasarela, no el estudio.
+- El cliente recibe acceso al repositorio con el código: el proyecto es suyo y puede irse cuando quiera.
 
 ## Trabajo publicado / Published work
 
@@ -59,6 +65,7 @@ either one can be invoiced.
 - /es · /en — inicio / home
 - /es/servicios/paginas-web · /en/servicios/paginas-web
 - /es/servicios/tiendas-online · /en/servicios/tiendas-online
+- /es/servicios/software-a-medida · /en/servicios/software-a-medida
 - /es/servicios/rediseno · /en/servicios/rediseno
 - /es/servicios/mantenimiento · /en/servicios/mantenimiento
 - /es/proyectos · /en/proyectos

@@ -28,8 +28,8 @@ export async function generateMetadata({
     lang,
     title:
       lang === "es"
-        ? "CST · Páginas web y tiendas online en Colombia"
-        : "CST · Websites and online stores, built in Colombia",
+        ? "CST · Páginas web, tiendas online y software a medida en Colombia"
+        : "CST · Websites, online stores and custom software, built in Colombia",
     description: claim[lang],
     path: "/",
   });
@@ -72,7 +72,7 @@ export default async function Home({
 
       <Hero t={t} />
 
-      {/* Qué hacemos: primero lo que NO, en grande, y después los cuatro
+      {/* Qué hacemos: primero lo que NO, en grande, y después los cinco
           servicios de a uno. */}
       <Manifiesto t={t} />
       <Servicios lang={lang} t={t} />
