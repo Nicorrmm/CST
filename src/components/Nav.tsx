@@ -87,7 +87,7 @@ export default function Nav({
 
           <nav
             aria-label={t.navPrincipal}
-            className="hidden items-center gap-6 xl:flex"
+            className="hidden items-center gap-5 xl:flex"
           >
             {enlaces.map((item) => {
               const activo = ruta.startsWith(`/${lang}${item.href}`);
@@ -96,7 +96,7 @@ export default function Nav({
                   key={item.href}
                   href={`/${lang}${item.href}`}
                   aria-current={activo ? "page" : undefined}
-                  className={`subraya text-[0.9375rem] font-semibold transition-colors ${
+                  className={`subraya whitespace-nowrap text-[0.9375rem] font-semibold transition-colors ${
                     activo
                       ? "text-tinta"
                       : "text-gris hover:text-tinta"

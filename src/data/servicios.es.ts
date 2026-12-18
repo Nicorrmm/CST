@@ -291,7 +291,7 @@ export const servicios: Servicio[] = [
   // ───────────────────────────────────────────────────── SOFTWARE A MEDIDA ──
   {
     slug: "software-a-medida",
-    nav: "Software a medida",
+    nav: "Software",
     card: "Software a medida",
     cardLine: "Hecho alrededor de cómo trabaja tu empresa.",
     h1: "Software a medida para tu empresa",
@@ -430,7 +430,7 @@ export const servicios: Servicio[] = [
   // Google ya tiene. Solo cambia el nombre que se muestra.
   {
     slug: "rediseno",
-    nav: "Renovación web",
+    nav: "Renovación",
     card: "Renovación web",
     cardLine: "Ya tienes página. Está vieja.",
     h1: "Renovación de páginas que ya existen",

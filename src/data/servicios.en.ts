@@ -282,7 +282,7 @@ export const servicios: Servicio[] = [
   // ───────────────────────────────────────────────────── CUSTOM SOFTWARE ──
   {
     slug: "software-a-medida",
-    nav: "Custom software",
+    nav: "Software",
     card: "Custom software",
     cardLine: "Built around the way your company works.",
     h1: "Custom software for your company",
@@ -421,7 +421,7 @@ export const servicios: Servicio[] = [
   // already has. Only the displayed name changes.
   {
     slug: "rediseno",
-    nav: "Website refresh",
+    nav: "Refresh",
     card: "Website refresh",
     cardLine: "You already have a site. It looks old.",
     h1: "Refreshing sites that already exist",
