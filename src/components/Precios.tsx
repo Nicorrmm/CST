@@ -34,6 +34,9 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
           <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-gris">
             {t.noIncluyenNota}
           </p>
+          <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-gris">
+            {t.entregaNota}
+          </p>
         </Revelar>
 
         <div className="mt-14 space-y-14 md:mt-20 md:space-y-16">

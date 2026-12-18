@@ -37,6 +37,10 @@ export const faqHome: Faq[] = [
     a: "Knowing what you sell and who you sell it to is enough to start talking. To build, we need your copy, your photos and your logo if you have one. If you don't have copy, we write it from a call; if you don't have photos, we tell you which ones you need before you spend money on a photographer.",
   },
   {
+    q: "How long does it take?",
+    a: "We agree on the delivery time with you in our first meeting, based on your project. We don't publish a fixed timeline because it depends on how big the job is and on when we have your copy and photos; we'd rather give you a real date.",
+  },
+  {
     q: "Can I change things myself afterwards?",
     a: "If you'd rather, we leave you a panel to update your site; that depends on what your business needs. Otherwise, you ask us: each one-off change is a maintenance at COP $129,000, with no monthly fee, and every plan includes at least one.",
     ir: { href: "/servicios/mantenimiento", label: "See maintenance" },

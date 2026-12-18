@@ -37,7 +37,8 @@ const es = {
   /* ── Home ──────────────────────────────────────────────────────────── */
   queHago: "Qué hacemos",
   queHagoTitulo: "Cinco cosas, bien hechas",
-  queHagoBajada: "No hacemos apps, ni logos, ni redes sociales. Hacemos esto.",
+  queHagoBajada:
+    "No hacemos apps para celular, ni logos, ni manejo de redes sociales. Hacemos esto.",
   servicio: "Servicio",
   desde: "desde",
 
@@ -64,12 +65,14 @@ const es = {
     "Manejamos precios en pesos colombianos y en dólares. Si tu proyecto tiene una estructura complicada, te lo decimos antes de facturar.",
   noIncluyenNota:
     "Ningún precio incluye dominio ni hosting. Te ayudamos a elegirlos y configurarlos.",
+  entregaNota:
+    "El tiempo de entrega lo acordamos contigo en la reunión, según tu proyecto.",
   verElDetalle: "Ver el detalle",
   elMasCompleto: "El más completo",
   preguntarPorEste: "Preguntar por este",
   losPlanes: "Los planes",
   planesBajada:
-    "El 50% para arrancar, el resto contra entrega. Puedes ver los precios en pesos o en dólares.",
+    "El 50% para arrancar, el resto contra entrega. El tiempo de entrega lo acordamos contigo en la reunión, según tu proyecto. Puedes ver los precios en pesos o en dólares.",
   pagoUnico: "pago único",
   cadaUno: "cada uno",
   rangoA: "a",
@@ -166,7 +169,8 @@ const en: Textos = {
   /* ── Home ──────────────────────────────────────────────────────────── */
   queHago: "What we do",
   queHagoTitulo: "Five things, done properly",
-  queHagoBajada: "No apps, no logos, no social media. This is what we do.",
+  queHagoBajada:
+    "No phone apps, no logos, no social media management. This is what we do.",
   servicio: "Service",
   desde: "from",
 
@@ -193,12 +197,14 @@ const en: Textos = {
     "Prices are shown in Colombian pesos and US dollars. If your project has a complicated structure, we'll tell you before we invoice.",
   noIncluyenNota:
     "No price includes the domain or hosting. We help you choose and set them up.",
+  entregaNota:
+    "We agree on the delivery time with you in our first meeting, based on your project.",
   verElDetalle: "See the details",
   elMasCompleto: "Most complete",
   preguntarPorEste: "Ask about this one",
   losPlanes: "The plans",
   planesBajada:
-    "50% to start, the rest on delivery. You can see prices in pesos or in dollars.",
+    "50% to start, the rest on delivery. We agree on the delivery time with you in our first meeting, based on your project. You can see prices in pesos or in dollars.",
   pagoUnico: "one-off payment",
   cadaUno: "each",
   rangoA: "to",
