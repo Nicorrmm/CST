@@ -1,11 +1,13 @@
 import type { Servicio } from "./tipos";
 
 /**
- * The four services, in English. The Spanish original lives in servicios.es.ts.
+ * The five services, in English. The Spanish original lives in servicios.es.ts.
  *
- * Prices are the same numbers: they are always stored in Colombian pesos and
- * converted to dollars at render time (see Precio.tsx). Prose keeps COP so it
- * never goes stale — the exchange rate lives in one place only.
+ * Prices, plans and what each one includes come from the «CST · Planes y
+ * precios 2027» sheet (approved by Nico on 18 Dec 2026). Prices are the same
+ * numbers: they are always stored in Colombian pesos and converted to dollars
+ * at render time (see Precio.tsx). Prose keeps COP so it never goes stale —
+ * the exchange rate lives in one place only.
  *
  * Internal links have no language prefix here. The component adds /es or /en.
  */
@@ -18,12 +20,11 @@ export const servicios: Servicio[] = [
     cardLine: "So people find you and write to you.",
     h1: "Websites that actually bring in clients",
     resumen:
-      "CST builds custom websites from COP $900,000 for a landing page and COP $2,200,000 for a full site, delivered in 1 to 4 weeks.",
+      "CST builds custom websites for COP $1,890,000 (Essential Website) and COP $3,989,000 (Professional Website), as a one-off payment with one maintenance included.",
     intro: [
       "A website has two jobs: getting you found on Google, and getting people to write to you. Everything we build points at those two.",
-      "You get a fast site that looks right on a phone and has the WhatsApp button where it belongs. No recycled templates and no plugins that break in six months.",
+      "You get a site that looks right on a phone and has the WhatsApp button where it belongs. No recycled templates and no plugins that break in six months.",
     ],
-    entrega: "1 to 4 weeks, depending on the plan.",
     siEsParaTi: [
       "You have a running business and you want it to look online the way it looks in person.",
       "You want to show up on Google when someone searches for what you sell.",
@@ -31,12 +32,12 @@ export const servicios: Servicio[] = [
     ],
     otraCosa: [
       {
-        texto: "You're going to sell products with a cart and online payment.",
+        texto: "You're going to sell products online with a cart.",
         ir: { href: "/servicios/tiendas-online", label: "See Online stores" },
       },
       {
         texto: "You already have a site and you want to bring it up to date.",
-        ir: { href: "/servicios/rediseno", label: "See Redesign" },
+        ir: { href: "/servicios/rediseno", label: "See Website refresh" },
       },
       {
         texto:
@@ -46,96 +47,99 @@ export const servicios: Servicio[] = [
     incluyeSiempre: [
       {
         title: "It looks right on a phone",
-        detail:
-          "Designed for the phone first, because that's where 80% of your visitors will come from.",
-      },
-      {
-        title: "Loads in under two seconds",
-        detail:
-          "A static site: no database to query, no server to wake up. It opens and it's there.",
+        detail: "Your site looks and works right on a phone, a tablet and a computer.",
       },
       {
         title: "Ready for Google",
         detail:
-          "Every page with its own title and description written by hand, a sitemap and structured data. It isn't a plugin: it's built into the code.",
+          "A clear title and description on every page, tidy structure, a sitemap sent to Google, optimised images and fast loading.",
       },
       {
-        title: "A WhatsApp button that works",
+        title: "Protected from day one",
         detail:
-          "The message is already written based on the section they clicked from. You know what they're asking about before you read it.",
+          "A secure connection (the padlock in the browser), forms protected against spam and admin access only for the people who need it.",
       },
       {
-        title: "The code is yours",
+        title: "A WhatsApp button",
         detail:
-          "We hand over the repository. If tomorrow you want to work with someone else, you don't have to ask our permission.",
+          "One tap and they're writing to you. That's where the sale closes, so it goes where people see it.",
       },
       {
-        title: "We show you how to use it",
+        title: "One maintenance included",
         detail:
-          "When we hand it over we record a short video showing you where everything is. It's yours to keep, for when you forget.",
+          "One one-off change or improvement, free, whenever you ask for it. It isn't a monthly fee.",
+      },
+      {
+        title: "Your project is yours",
+        detail:
+          "You get access to the repository, where all the code lives. If tomorrow you want to work with someone else, you take it without asking us.",
       },
     ],
     noIncluye: [
-      "Long-form writing like blog posts (headlines and section copy are included)",
+      "Domain: your site's name (for example, yourbusiness.com). It's paid every year to the provider, and we help you choose and set it up",
+      "Hosting: the space on the internet where your site lives. We help you choose and set it up",
+      "Extra maintenance, after you've used the included one",
+      "Writing long blog-style copy",
       "Photo or video shoots",
       "A logo or brand identity from scratch",
-      "Google or social media advertising",
+      "Google or social media ads",
     ],
     planes: [
       {
-        name: "Landing page",
-        price: 900000,
+        name: "Essential Website",
+        price: 1890000,
         billing: "unico",
-        paraQuien: "One service or product you want to push.",
-        entrega: "Ready in 1 week",
+        paraQuien:
+          "The simplest way to be on the internet: people know who you are, what you offer and how to reach you.",
         incluye: [
-          "One page, up to 6 sections",
-          "Custom design, not a template",
-          "WhatsApp button with the message pre-written",
-          "Contact form",
-          "Google Analytics connected",
+          "One page with the essentials of your business: who you are, services and contact",
+          "Direct WhatsApp button and links to your social media",
+          "Phone-friendly design",
+          "Technical SEO and basic security",
+          "1 maintenance included (worth COP $129,000)",
         ],
       },
       {
-        name: "Full site",
-        price: 2200000,
+        name: "Professional Website",
+        price: 3989000,
         billing: "unico",
-        paraQuien: "A business with several services to explain.",
-        entrega: "Ready in 4 weeks",
+        paraQuien:
+          "A complete website, to make a good impression and bring in clients online.",
         destacado: true,
         incluye: [
-          "Up to 6 pages (home, services, about, contact…)",
-          "Custom design, page by page",
-          "Everything from the landing page, on every page",
-          "SEO worked page by page",
-          "An editable blog, if you want one",
+          "Home page plus secondary pages (about, services, contact…)",
+          "Animations that make browsing more engaging",
+          "Contact forms and direct WhatsApp buttons",
+          "Design made for your brand, phone-friendly",
+          "Technical SEO and basic security",
+          "Google Analytics set up: how many visit and what they look at",
+          "Google Search Console: which searches find you",
+          "Database always on, if your site stores information",
+          "Automatic alert if your site goes down",
+          "Short handover video to revisit how it works",
+          "1 maintenance included (worth COP $129,000)",
         ],
       },
     ],
     extras: [
-      { label: "Extra page", value: "COP $300,000" },
-      { label: "Additional language", value: "COP $450,000" },
-      { label: "Editable blog", value: "COP $600,000" },
+      { label: "Extra maintenance", value: "COP $129,000 each" },
+      { label: "Panel to make changes yourself", value: "depends on your business" },
     ],
     faq: [
       {
         q: "How much does a website cost in Colombia?",
-        a: "Here, from COP $900,000 for a landing page and COP $2,200,000 for a full site, with no surprises afterwards. Around the market you'll see anything from COP $300,000 (a template thrown together in an afternoon) to over COP $10,000,000 (a large agency with a team). We sit in the middle: custom work, without a big agency's cost structure.",
-      },
-      {
-        q: "How long does it take?",
-        a: "One week for a landing page, four for a full site, counting from the moment you send us the copy and the photos. The clock starts when we have the material, not when you pay the deposit. If the material is late, delivery is late.",
+        a: "Here, COP $1,890,000 for the Essential Website, a basic information site, and COP $3,989,000 for the Professional Website, a complete site with its secondary pages. Both are one-off payments and include one maintenance. Neither includes the domain or hosting. Around the market you'll see anything from COP $300,000 (a template thrown together in an afternoon) to over COP $10,000,000 (a large agency with a team). We sit in the middle: custom work, without a big agency's cost structure.",
       },
       {
         q: "Are hosting and the domain included?",
-        a: "Hosting yes: the site is published on Vercel, which costs nothing for a static site. You buy the domain yourself (around COP $60,000 a year for a .com, COP $80,000 for a .co) and it stays in your name, not ours. We connect it.",
+        a: "No. No price includes the domain or hosting. The domain is your site's name (for example, yourbusiness.com) and it's paid every year to the provider; hosting is the space on the internet where your site lives. We help you choose both and set them up.",
       },
       {
         q: "Can I change the copy myself afterwards?",
-        a: "If you take the editable blog, yes: you change it from a panel, no code needed. Without it, you ask us and the changes go inside the two included rounds. After those, they're billed by the hour at COP $60,000, or covered by a monthly plan.",
+        a: "If you'd rather, we leave you a panel to update your site; that depends on what your business needs. Otherwise, you ask us: each one-off change is a maintenance at COP $129,000, and your plan already includes one. It isn't a monthly fee.",
         ir: {
           href: "/servicios/mantenimiento",
-          label: "If you want to see the maintenance plans, look here",
+          label: "See how maintenance works",
         },
       },
       {
@@ -144,139 +148,112 @@ export const servicios: Servicio[] = [
       },
     ],
     meta: {
-      title: "Websites from COP $900,000, built in Colombia",
+      title: "Websites from COP $1,890,000, built in Colombia",
       description:
-        "Custom websites from COP $900,000 for a landing page and COP $2,200,000 for a full site. Fast, ready for Google and wired to WhatsApp. Based in Bogotá.",
+        "Custom websites: Essential Website for COP $1,890,000 and Professional Website for COP $3,989,000, one-off payment. Ready for Google and WhatsApp. Bogotá, for LATAM and the US.",
     },
   },
 
-  // ──────────────────────────────────────────────────────── ONLINE STORES ──
+  // ─────────────────────────────────────────────────────── ONLINE STORES ──
   {
     slug: "tiendas-online",
     nav: "Online stores",
     card: "Online stores",
-    cardLine: "So people buy without writing to you.",
+    cardLine: "So people buy without having to message you.",
     h1: "Online stores that sell on their own",
     resumen:
-      "CST builds online stores from COP $2,800,000, with a payment gateway, instalments and WhatsApp checkout, delivered in 3 to 9 weeks.",
+      "CST builds online stores for COP $4,879,000, with a catalogue, a cart and orders via WhatsApp or a payment gateway, plus two maintenances included.",
     intro: [
-      "If you sell on WhatsApp, every sale costs you a conversation. An online store takes money while you sleep.",
-      "We set up the store with a real catalogue, a payment gateway, instalment payments and the WhatsApp button left exactly where it is for the people who still want to be walked through it. Both doors open.",
+      "If you sell on WhatsApp, every sale costs you a conversation. An online store sells while you sleep.",
+      "We set up your store with a catalogue, a cart and orders via WhatsApp or a payment gateway, whichever your business needs. And the WhatsApp button stays close at hand for people who'd rather be advised.",
     ],
-    entrega: "3 to 9 weeks, depending on the size of the catalogue.",
     siEsParaTi: [
-      "You already sell and WhatsApp is starting to be too small for it.",
+      "You already sell and WhatsApp is no longer enough.",
       "You have photos of your products, or you can get them.",
-      "There's someone who can answer orders and ship them.",
+      "Someone can answer orders and ship them.",
     ],
     otraCosa: [
       {
         texto:
-          "What you need is to be found and written to, not a shopping cart.",
+          "What you need is to be found and written to, not a cart.",
         ir: { href: "/servicios/paginas-web", label: "See Websites" },
       },
       {
-        texto:
-          "You don't have a product or a supplier yet. That comes first: an empty store sells nothing.",
+        texto: "Besides the store, you want your own software for your company.",
+        ir: { href: "/servicios/software-a-medida", label: "See CST Pro" },
       },
       {
         texto:
-          "You want a marketplace with several sellers. That's a different, bigger project — write to us and let's talk it through.",
+          "You don't have a product or a supplier yet. That comes first: an empty store doesn't sell.",
       },
     ],
     incluyeSiempre: [
       {
-        title: "It actually takes money",
+        title: "A tidy catalogue",
         detail:
-          "The gateway is connected and tested with a real purchase before we hand it over. Wompi, Mercado Pago, or whichever one you use.",
+          "Your products organised into categories, with photos, descriptions and prices.",
       },
       {
-        title: "Instalment payments",
+        title: "Cart and orders",
         detail:
-          "Addi or Sistecrédito connected. In Colombia that raises the average order and lowers cart abandonment.",
+          "A shopping cart, and orders via WhatsApp or a payment gateway, whichever your business needs.",
       },
       {
-        title: "A catalogue people can search",
+        title: "WhatsApp buttons",
         detail:
-          "Combinable filters and a search box that survives a misspelled brand name.",
+          "For people who want to ask before they buy. Both doors open.",
       },
       {
-        title: "WhatsApp checkout",
+        title: "It looks like your brand",
         detail:
-          "A button that builds the message with the whole cart: products, sizes, colours and total. You stop retyping orders by hand.",
+          "Design made for your brand and for the phone, which is where people buy.",
       },
       {
-        title: "You run the inventory",
+        title: "Ready for Google and protected",
         detail:
-          "A panel to add products, change prices and mark things out of stock. Without calling us.",
+          "Technical SEO so Google understands it, a secure connection and forms protected against spam.",
       },
       {
-        title: "We show you how to run it",
+        title: "Your store is yours",
         detail:
-          "A short video on delivery: how to add a product, change a price and mark something sold out. It stays recorded, to watch again when you need it.",
+          "You get access to the repository, where all the code lives. If tomorrow you want to work with someone else, you take it with you, no problem.",
       },
     ],
     noIncluye: [
+      "Domain and hosting (we help you choose and set them up)",
+      "Extra maintenance, after you've used the two included",
       "Product photography",
-      "Bulk loading of the initial catalogue (quoted separately, depending on how many products)",
-      "Accounting, electronic invoicing or DIAN integration",
-      "Logistics or courier agreements",
+      "Bulk upload of the initial catalogue (quoted separately depending on how many products there are)",
+      "Accounting, e-invoicing or integration with the DIAN (Colombia's tax authority)",
+      "Logistics or deals with couriers",
     ],
     planes: [
       {
-        name: "Essential",
-        price: 2800000,
+        name: "Online Store",
+        price: 4879000,
         billing: "unico",
-        paraQuien: "A small catalogue, up to 50 products.",
-        entrega: "Ready in 3 weeks",
+        paraQuien: "Your e-commerce site, ready to sell online.",
         incluye: [
-          "Up to 50 products",
-          "Payment gateway connected",
-          "Cart and checkout",
-          "WhatsApp checkout",
-          "Inventory panel",
-        ],
-      },
-      {
-        name: "Professional",
-        price: 4400000,
-        billing: "unico",
-        paraQuien: "A mid-sized catalogue with sizes, colours or formats.",
-        entrega: "Ready in 6 weeks",
-        destacado: true,
-        incluye: [
-          "Up to 300 products",
-          "Variants (size, colour, format) with their own stock",
-          "Combinable filters and typo-tolerant search",
-          "Instalment payments (Addi or Sistecrédito)",
-          "Coupons and discounts",
-        ],
-      },
-      {
-        name: "Elite",
-        price: 7000000,
-        billing: "unico",
-        paraQuien: "A large catalogue, or something out of the ordinary.",
-        entrega: "Ready in 9 weeks",
-        incluye: [
-          "Unlimited products",
-          "Everything in Professional",
-          "Shoppable sections: tap the photo and buy",
-          "Customer reviews",
-          "Integration with your own system, if you have one",
+          "Catalogue by category, with photos, descriptions and prices",
+          "Shopping cart",
+          "Orders via WhatsApp or a connected payment gateway",
+          "Direct WhatsApp buttons",
+          "Design made for your brand, phone-friendly",
+          "If you need it, a panel to add or change products yourself (defined per project)",
+          "Technical SEO and basic security",
+          "2 maintenances included (worth COP $258,000)",
         ],
       },
     ],
     extras: [
-      { label: "Catalogue loading", value: "from COP $400,000" },
-      { label: "Additional gateway", value: "COP $350,000" },
-      { label: "Subscriptions", value: "from COP $900,000" },
+      { label: "Extra maintenance", value: "COP $129,000 each" },
+      { label: "Panel to add or change products", value: "depends on your project" },
     ],
-    nota: "Payment gateways charge their own commission per transaction (between 2.5% and 4%, depending on which one). That's charged by the gateway, not by us.",
+    nota: "If you use a payment gateway, it charges its own commission on every sale. That goes to the gateway, not to us.",
     faq: [
       {
         q: "How much does an online store cost in Colombia?",
-        a: "From COP $2,800,000 for a store with up to 50 products, and COP $4,400,000 for one with size and colour variants. On top of that sits whatever the payment gateway charges per sale, between 2.5% and 4%, which goes to them.",
+        a: "Here, COP $4,879,000, one-off payment. It includes a catalogue, a cart, orders via WhatsApp or a payment gateway, and two maintenances. It doesn't include the domain or hosting, and if you use a gateway, it charges its commission on every sale.",
       },
       {
         q: "Shopify or custom-built?",
@@ -284,38 +261,176 @@ export const servicios: Servicio[] = [
       },
       {
         q: "Can I sell without a gateway, on WhatsApp only?",
-        a: "Yes, and plenty of people start that way. The cart assembles the full order and sends it to the chat. You connect the gateway later whenever you want: nothing has to be rebuilt.",
+        a: "Yes, and plenty of people start that way. The customer builds the order in the store and it reaches you on WhatsApp. The payment gateway gets connected if your business needs it.",
       },
       {
         q: "Who uploads the products?",
-        a: "You do, from the panel, and we teach you how. If there are a lot of them and you'd rather we did it, that's quoted separately from COP $400,000 depending on the quantity and the format your information is in.",
-      },
-      {
-        q: "What about instalment payments?",
-        a: "Addi and Sistecrédito connect like any other gateway. You open the account with them, we connect it. In Colombia it moves the needle: people buy more expensive things when they see it split into three.",
+        a: "If you need it, we leave you a panel so you can add or change products yourself; that's defined per project. Otherwise, you ask us: adding products counts as a maintenance, and the store includes two.",
+        ir: {
+          href: "/servicios/mantenimiento",
+          label: "See how maintenance works",
+        },
       },
     ],
     meta: {
-      title: "Online stores from COP $2,800,000 in Colombia",
+      title: "Online stores for COP $4,879,000, built in Colombia",
       description:
-        "Online stores with a payment gateway, Addi instalments and WhatsApp checkout. From COP $2,800,000. Shopify or custom, whichever suits you.",
+        "Online stores with a catalogue, a cart and orders via WhatsApp or a payment gateway. COP $4,879,000, one-off payment, with two maintenances included.",
     },
   },
 
-  // ──────────────────────────────────────────────────────────── REDESIGN ──
+  // ───────────────────────────────────────────────────── CUSTOM SOFTWARE ──
+  {
+    slug: "software-a-medida",
+    nav: "Custom software",
+    card: "Custom software",
+    cardLine: "Built around the way your company works.",
+    h1: "Custom software for your company",
+    resumen:
+      "CST builds custom software for COP $4,999,000, and CST Pro, the software together with a professional website or an online store, for COP $7,879,000.",
+    intro: [
+      "Software that's 100% tailored, made for the way your company works. It isn't off-the-shelf: it's built around your processes.",
+      "And if you also want a strong presence online, CST Pro pairs the software with a professional website or an online store, for less than buying them separately.",
+    ],
+    siEsParaTi: [
+      "You want to organise your company's operations with software of your own.",
+      "Off-the-shelf programs don't fit the way you work.",
+      "Besides the software, you want a website or an online store: that's what CST Pro is for.",
+    ],
+    otraCosa: [
+      {
+        texto: "What you need is to be found online and written to.",
+        ir: { href: "/servicios/paginas-web", label: "See Websites" },
+      },
+      {
+        texto: "What you want is to sell your products online.",
+        ir: { href: "/servicios/tiendas-online", label: "See Online stores" },
+      },
+      {
+        texto:
+          "You need software, a website and an online store all together. We talk it through and draw up a separate contract, made to fit your project.",
+      },
+    ],
+    incluyeSiempre: [
+      {
+        title: "We start by understanding your processes",
+        detail:
+          "A first meeting to understand how your company works and what you need to solve.",
+      },
+      {
+        title: "Made to measure and tested",
+        detail:
+          "We design the solution for your company, build it and test it before handing it over.",
+      },
+      {
+        title: "We show you how to use it",
+        detail:
+          "On delivery we explain how to use it, and leave you a short recorded video to revisit whenever you want.",
+      },
+      {
+        title: "Watched and always awake",
+        detail:
+          "Google Analytics to see how it's used, an automatic task that keeps the database active and an alert that tells us if the system stops responding.",
+      },
+      {
+        title: "Protected and ready for Google",
+        detail:
+          "A secure connection, access only for those who need it and technical SEO, like every plan.",
+      },
+      {
+        title: "Your software is yours",
+        detail:
+          "You get access to the repository, where all the code lives. If tomorrow you want to work with someone else, you take it with you, no problem.",
+      },
+    ],
+    noIncluye: [
+      "Domain and hosting (we help you choose and set them up)",
+      "Extra maintenance, after you've used the ones included in your plan",
+      "Software, website and online store all three together: that goes in a separate contract",
+    ],
+    planes: [
+      {
+        name: "Custom Software",
+        price: 4999000,
+        billing: "unico",
+        paraQuien: "Just the software for your company.",
+        incluye: [
+          "First meeting to understand your processes",
+          "Solution designed for your company",
+          "Built and tested before delivery",
+          "Explanation of how to use it and a short recorded video",
+          "Google Analytics set up",
+          "Database always on",
+          "Automatic alert if your system goes down",
+          "Technical SEO and basic security",
+          "2 maintenances included (worth COP $258,000)",
+        ],
+      },
+      {
+        name: "CST Pro",
+        price: 7879000,
+        billing: "unico",
+        paraQuien:
+          "Custom software plus a Professional Website, or custom software plus an Online Store. You choose.",
+        destacado: true,
+        incluye: [
+          "Everything in the Custom Software plan",
+          "Everything in the Professional Website or the Online Store, whichever you choose",
+          "Tracking across the whole project: Analytics, Search Console, database always on and an alert if it goes down",
+          "Only in CST Pro: we help you improve your Google business profile (Maps and search) and leave you a link and a QR code so customers can leave reviews",
+          "3 maintenances included (worth COP $387,000)",
+        ],
+      },
+    ],
+    extras: [
+      { label: "Extra maintenance", value: "COP $129,000 each" },
+      { label: "Software + website + store together", value: "separate contract" },
+    ],
+    nota: "CST Pro saves you money compared with buying separately: software plus a Professional Website would cost COP $8,988,000 (you save COP $1,109,000), and software plus an Online Store, COP $9,878,000 (you save COP $1,999,000).",
+    faq: [
+      {
+        q: "How much does custom software cost?",
+        a: "Here, COP $4,999,000 for the Custom Software plan, one-off payment with two maintenances included. If you also need a website or an online store, CST Pro costs COP $7,879,000 and saves you COP $1,109,000 or COP $1,999,000 compared with buying them separately. No price includes the domain or hosting.",
+      },
+      {
+        q: "What is CST Pro?",
+        a: "Our most complete plan: custom software together with a Professional Website or an Online Store, you choose. It comes with tracking tools across the whole project and three maintenances included. And only in this plan, we help you improve your business profile on Google (the one that shows up on Google Maps and in search) and leave you a link and a QR code so your customers can leave reviews.",
+      },
+      {
+        q: "What if I need software, a website and an online store together?",
+        a: "We talk it through and draw up a separate contract, made to fit your project.",
+      },
+      {
+        q: "Is the software mine?",
+        a: "Yes, your project is yours. On delivery we give you access to the repository, the place online where all the code is stored. If one day you'd rather work with another person or company, you take your project with you, no problem.",
+      },
+      {
+        q: "Why does it matter that the database is always on?",
+        a: "Some services pause the database after a while without use, and the system stops responding. We set up an automatic task that keeps it awake, plus an alert that tells us if the system goes down.",
+      },
+    ],
+    meta: {
+      title: "Custom software from COP $4,999,000, built in Colombia",
+      description:
+        "Software 100% tailored to your company for COP $4,999,000, or CST Pro with a website or online store for COP $7,879,000. One-off payment, with maintenance included.",
+    },
+  },
+
+  // ──────────────────────────────────────────────────────── WEBSITE REFRESH ──
+  // The slug stays "rediseno": changing it would break the links Google
+  // already has. Only the displayed name changes.
   {
     slug: "rediseno",
-    nav: "Redesign",
-    card: "Redesign",
+    nav: "Website refresh",
+    card: "Website refresh",
     cardLine: "You already have a site. It looks old.",
-    h1: "Redesigning sites that already exist",
+    h1: "Refreshing sites that already exist",
     resumen:
-      "CST redesigns existing websites from COP $950,000, keeping the Google ranking the site already has.",
+      "CST refreshes existing websites for between COP $1,590,000 and COP $2,590,000, depending on the size of the site, keeping the Google ranking it already has.",
     intro: [
-      "Your site works, but it looks like 2016, it loads slowly and it falls apart on a phone. You don't have to throw it away.",
-      "We redesign what you already have without losing what you already earned on Google. That's the whole point: a brand-new site starts from zero in search, and a redesign done properly does not.",
+      "Your site works, but it looks dated, it doesn't behave on a phone or it doesn't bring you clients. You don't have to throw it away.",
+      "We renew the design and structure of what you already have without losing what you already earned on Google. That's the whole point: a brand-new site starts from zero in search, and a refresh done properly does not.",
     ],
-    entrega: "1 to 3 weeks.",
     siEsParaTi: [
       "Your site is more than three years old and it shows.",
       "On a phone it breaks, or you have to zoom in to read it.",
@@ -325,11 +440,11 @@ export const servicios: Servicio[] = [
     otraCosa: [
       {
         texto:
-          "You don't have a site yet. That's starting from scratch, not redesigning.",
+          "You don't have a site yet. That's starting from scratch, not refreshing.",
         ir: { href: "/servicios/paginas-web", label: "See Websites" },
       },
       {
-        texto: "Your site is a store with hundreds of products and variants.",
+        texto: "Your site is a store with hundreds of products.",
         ir: { href: "/servicios/tiendas-online", label: "See Online stores" },
       },
       {
@@ -370,212 +485,168 @@ export const servicios: Servicio[] = [
       },
     ],
     noIncluye: [
-      "Rewriting the content (the copy you have is reordered and adjusted)",
+      "Domain and hosting (we help you choose and set them up)",
+      "Extra maintenance, after you've used the included one",
+      "Rewriting the content (what you already have gets reordered and adjusted)",
       "New photos",
-      "Migrating off a very closed platform (checked first)",
-      "Recovering rankings you had already lost before calling us",
+      "Moving platforms if your site is on something very closed (we check first)",
+      "Recovering rankings you'd already lost before calling us",
     ],
     planes: [
       {
-        name: "Facelift",
-        price: 950000,
+        name: "Website Refresh",
+        price: 1590000,
+        hasta: 2590000,
         billing: "unico",
-        paraQuien: "The content works. What's wrong is how it looks.",
-        entrega: "Ready in 1 week",
+        paraQuien:
+          "Your site already exists, but it looks dated, doesn't work well on a phone or doesn't bring you clients.",
         incluye: [
-          "Up to 4 pages",
-          "New design using your current content",
-          "The phone version fixed",
-          "Speed optimisation",
-          "Addresses and redirects handled carefully",
-        ],
-      },
-      {
-        name: "Full redesign",
-        price: 2100000,
-        billing: "unico",
-        paraQuien: "The site needs rethinking: what it says and in what order.",
-        entrega: "Ready in 3 weeks",
-        destacado: true,
-        incluye: [
-          "Up to 8 pages",
-          "Structure rethought from scratch",
-          "New design and reordered copy",
-          "SEO reviewed page by page",
-          "Everything in the facelift",
+          "Review of your current site",
+          "Phone-friendly redesign",
+          "Technical SEO and basic security",
+          "1 maintenance included (worth COP $129,000)",
         ],
       },
     ],
     extras: [
-      { label: "Extra page", value: "COP $250,000" },
-      { label: "SEO review beforehand", value: "COP $350,000" },
-      { label: "Platform migration", value: "quoted" },
+      { label: "Extra maintenance", value: "COP $129,000 each" },
+      { label: "Moving platforms", value: "quoted separately" },
     ],
-    nota: "Before we quote you we look at your site and tell you whether you actually need a redesign. Sometimes fixing three things is enough, and we'll say so even when it costs us the job.",
+    nota: "The price depends on the site: its size, how many sections it has and how much needs to change. We look at your site and give you the exact figure before we start.",
     faq: [
       {
         q: "Will I lose my Google ranking?",
         a: "Not if it's done properly. Every page keeps the same address, and anything that has to change gets redirected to the new one. Google understands a well-made redirect and carries the ranking across. What does happen is that the numbers move around a little in the first week while Google re-crawls everything: that's normal and it settles.",
       },
       {
-        q: "How much does a website redesign cost?",
-        a: "From COP $950,000 if the content works and only the design needs rebuilding, and COP $2,100,000 if what the site says and in what order also needs rethinking. It's almost always cheaper than starting again, because the content and the ranking are already there.",
+        q: "How much does a website refresh cost?",
+        a: "Between COP $1,590,000 and COP $2,590,000, depending on the size of the site, how many sections it has and how much needs to change. We look at your site and give you the exact figure before we start. It's almost always cheaper than starting again, because the content and the ranking are already there.",
       },
       {
         q: "My site is on WordPress. Do I have to move?",
-        a: "Not necessarily. If WordPress works for you and you know how to use it, we redesign there. If what's making it slow is a mountain of plugins, we'll propose moving it to a static site and explain what you gain and what you lose. You decide.",
+        a: "Not necessarily. If WordPress works for you and you know how to use it, we refresh it there. If what's making it slow is a mountain of plugins, we'll propose moving it to a static site and explain what you gain and what you lose. You decide.",
       },
       {
-        q: "How do I know if I need a redesign?",
+        q: "How do I know if I need a refresh?",
         a: "Open it on your phone right now. If you have to zoom in to read, if something spills off the edge, or if it takes more than three seconds to appear, you already have your answer. Send it to us anyway and we'll tell you what we see, at no cost.",
       },
     ],
     meta: {
-      title: "Website redesign from COP $950,000",
+      title: "Website refresh from COP $1,590,000",
       description:
-        "We redesign your site without losing what you already have on Google. From COP $950,000. The phone version, the speed and the design, all fixed.",
+        "We refresh your site without losing what you already have on Google. Between COP $1,590,000 and COP $2,590,000 depending on the site. The phone version, the speed and the design get fixed.",
     },
   },
 
-  // ──────────────────────────────────────────────────────── MAINTENANCE ──
+  // ───────────────────────────────────────────────────────── MAINTENANCE ──
   {
     slug: "mantenimiento",
     nav: "Maintenance",
     card: "Maintenance",
-    cardLine: "So it doesn't go down and nobody notices.",
-    h1: "Monthly maintenance",
+    cardLine: "One-off changes, only when you ask.",
+    h1: "Maintenance, only when you ask for it",
     resumen:
-      "CST offers monthly website maintenance from COP $95,000 a month, with hosting, backups, monitoring and hours of changes included.",
+      "At CST each maintenance, a one-off change or improvement to your site, costs COP $129,000 and is requested only when you need it, with no monthly fee.",
     intro: [
-      "A published site doesn't look after itself. It goes down, it goes stale, someone changes a price and nobody puts it up.",
-      "The monthly plan exists so you don't have to think about that. Changes are requested on WhatsApp and they get done.",
+      "A maintenance is a one-off change or improvement to your site: changing or adding a section, or adding products to your online store.",
+      "It isn't a monthly fee. When you need it, you write to us and we do it. Every plan includes some maintenance; once you've used it, each extra one costs COP $129,000.",
     ],
-    entrega: "Starts the same day you sign up.",
     siEsParaTi: [
-      "You change prices, promotions or photos often.",
-      "You don't want to learn to edit the site and there's nobody to hand that task to.",
-      "You'd rather hear from us that the site went down than from a customer.",
+      "Your site or store needs a one-off change: a new section, a different photo, new products.",
+      "You don't want to pay a monthly fee for changes you make now and then.",
+      "You've already used the maintenance that came with your plan.",
     ],
     otraCosa: [
       {
         texto:
-          "Your site never changes and you're not worried about it being down for a while. Then don't take this: it won't be worth it to you.",
+          "You'd rather make the changes yourself. Some clients prefer a panel to update their site; that depends on what each business needs.",
       },
       {
         texto:
-          "You already have someone in IT who handles it. Perfect, that's what they're there for.",
-      },
-      {
-        texto: "What you want is to rebuild the site, not maintain it.",
-        ir: { href: "/servicios/rediseno", label: "See Redesign" },
+          "What you want is to remodel the whole site. That's a big job and it's quoted separately.",
+        ir: { href: "/servicios/rediseno", label: "See Website refresh" },
       },
     ],
     incluyeSiempre: [
       {
-        title: "Hosting included",
-        detail: "The site published and the security certificate kept current.",
+        title: "Only when you ask",
+        detail:
+          "It isn't a monthly fee. If you don't need anything one month, you don't pay anything.",
       },
       {
-        title: "Backups",
+        title: "One specific change",
         detail:
-          "Automatic. If something breaks, it goes back to how it was.",
+          "Changing or adding a section of your site, or adding products to your online store.",
       },
       {
-        title: "Monitoring",
+        title: "You write, we do it",
         detail:
-          "The site is checked every 5 minutes. If it goes down, we find out first.",
+          "When you need it, you write to us and we do it. No tickets, no forms.",
       },
       {
-        title: "Changes by WhatsApp",
+        title: "A fixed price",
         detail:
-          "You send us the change and it's done. No tickets, no forms, no emails.",
+          "COP $129,000 per maintenance. You know what it costs before you ask.",
       },
       {
-        title: "A report of what happened",
+        title: "Your plan already has some",
         detail:
-          "Each month you get a few lines: what changed, how long the site was up, and what's coming. No jargon.",
+          "One in Essential Website, Professional Website and Website Refresh; two in Online Store and Custom Software; three in CST Pro.",
       },
       {
         title: "No lock-in",
         detail:
-          "Cancel whenever you like by telling us before the monthly cut-off. The site stays yours and we'll help you move it anywhere.",
+          "Your project is yours: you have access to the repository. If you'd rather work with another person or company, you take it with you, no problem.",
       },
     ],
     noIncluye: [
-      "New pages or sections (that's a separate project)",
-      "Redesign",
-      "Social media management or advertising",
-      "Writing content",
+      "Very big jobs, like remodelling the whole site (quoted separately)",
+      "Domain and hosting (we help you choose and set them up)",
     ],
     planes: [
       {
-        name: "Basic",
-        price: 95000,
-        billing: "mes",
-        paraQuien: "The site barely changes. Just keep it from going down.",
-        entrega: "We answer within 48 h",
+        name: "Maintenance",
+        price: 129000,
+        billing: "cada",
+        paraQuien: "One change or improvement to your site, whenever you ask.",
         incluye: [
-          "Hosting and security certificate",
-          "Weekly backups",
-          "Monitoring every 5 minutes",
-          "1 hour of changes a month",
-        ],
-      },
-      {
-        name: "Active",
-        price: 120000,
-        billing: "mes",
-        paraQuien: "You change prices or promotions every month.",
-        entrega: "We answer within 24 h",
-        destacado: true,
-        incluye: [
-          "Everything in Basic",
-          "Daily backups",
-          "3 hours of changes a month",
-          "Monthly traffic report",
-        ],
-      },
-      {
-        name: "Priority",
-        price: 199000,
-        billing: "mes",
-        paraQuien: "The site is your sales channel and it can't fail.",
-        entrega: "We answer within 4 h",
-        incluye: [
-          "Everything in Active",
-          "8 hours of changes a month",
-          "Speed and SEO tuning every quarter",
-          "Direct WhatsApp with the team",
+          "Changing or adding a section of your site",
+          "Adding products to your online store",
+          "No monthly fee: you only pay for the ones you ask for",
         ],
       },
     ],
     extras: [
-      { label: "Additional hour", value: "COP $60,000" },
-      { label: "Out-of-hours emergency", value: "COP $120,000 per hour" },
+      { label: "Very big jobs", value: "quoted separately" },
+      { label: "Panel to make changes yourself", value: "depends on your business" },
     ],
-    nota: "Hours don't roll over from one month to the next. If you don't use them they're lost; if you go over, they're billed at COP $60,000 an hour and we tell you first.",
+    nota: "The maintenance included in your plan is free. Once you've used it all, each extra maintenance costs COP $129,000.",
     faq: [
       {
-        q: "Do I need the maintenance plan?",
-        a: "It isn't compulsory. If your site never changes, don't take it. It makes sense if you change things often, or if the site brings you clients and you can't afford it going down without anyone noticing.",
+        q: "How much does website maintenance cost?",
+        a: "COP $129,000 per maintenance, which is a one-off change or improvement to your site. It isn't a monthly fee: you only pay for the ones you ask for. Very big jobs, like remodelling the whole site, are quoted separately.",
       },
       {
-        q: "What counts as an hour of changes?",
-        a: "Changing copy, prices, photos, adding products, adjusting a section. What doesn't count is a new page or a redesign: that's quoted separately and we tell you before touching anything.",
+        q: "Do I have to pay a monthly fee?",
+        a: "No. When you need a change, you write to us and we do it. If you don't need anything one month, you don't pay anything.",
       },
       {
-        q: "Can I cancel whenever I want?",
-        a: "Yes, no lock-in and no penalty. You tell us before the monthly cut-off and that's it. The site stays yours and we'll help you move it wherever you want.",
+        q: "How much maintenance does my plan include?",
+        a: "One in Essential Website, Professional Website and Website Refresh; two in Online Store and Custom Software; three in CST Pro. The included ones are free.",
       },
       {
-        q: "Do you only maintain sites you built?",
-        a: "No, but we look at it first. If it's built on something that's going to fall over on its own, we'll tell you and propose a redesign instead of selling you a plan that won't be enough.",
+        q: "Does maintenance include hosting?",
+        a: "No. No price includes hosting or the domain. We help you choose them and set them up.",
+      },
+      {
+        q: "Can I make the changes myself?",
+        a: "Yes, if you'd rather. Some clients prefer having a panel to update their site. That depends on what each business needs.",
       },
     ],
     meta: {
-      title: "Website maintenance from COP $95,000 a month",
+      title: "Website maintenance for COP $129,000, no monthly fee",
       description:
-        "Hosting, backups, monitoring and hours of changes included. From COP $95,000 a month, no lock-in. Changes requested on WhatsApp.",
+        "One-off changes or improvements to your site for COP $129,000 each, only when you ask. No monthly fee. Every plan includes some maintenance.",
     },
   },
 ];

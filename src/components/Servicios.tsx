@@ -8,14 +8,14 @@ import Revelar from "./Revelar";
 import Escalones from "./movimiento/Escalones";
 
 /**
- * Los cuatro servicios, uno por pantalla.
+ * Los cinco servicios, uno por pantalla.
  *
  * En computador: a la izquierda un número gigante (01, 02…) que se queda
  * pegado, y a la derecha pasan los servicios. El que está en el centro se
  * enciende y el número cambia con él. Es la idea de "una cosa a la vez": no
- * cuatro tarjetas peleando por la atención, sino cuatro momentos.
+ * cinco tarjetas peleando por la atención, sino cinco momentos.
  *
- * En celular, y para quien pidió menos movimiento: las cuatro tarjetas una
+ * En celular, y para quien pidió menos movimiento: las cinco tarjetas una
  * debajo de otra, sin número pegado. Se lee igual, solo que sin coreografía.
  *
  * Cada servicio tiene su par de colores (ver TONOS). Es la única parte del
@@ -23,16 +23,21 @@ import Escalones from "./movimiento/Escalones";
  * tarjeta y el número grande. Son adorno, así que nunca llevan texto encima.
  */
 
-/** Dos colores por servicio, en el mismo orden que la lista de servicios. */
-const TONOS = [
-  ["var(--color-cielo)", "var(--color-acento)"],
-  ["var(--color-menta)", "#9be15d"],
-  ["var(--color-mandarina)", "#ffd24a"],
-  ["var(--color-lila)", "#e08cff"],
-] as const;
+/**
+ * Dos colores por servicio. Van por slug y no por posición: así, si se agrega
+ * o se reordena un servicio, ninguno cambia de color (la Guía de marca dice
+ * qué color es de quién).
+ */
+const TONOS: Record<string, readonly [string, string]> = {
+  "paginas-web": ["var(--color-cielo)", "var(--color-acento)"],
+  "tiendas-online": ["var(--color-menta)", "#9be15d"],
+  rediseno: ["var(--color-mandarina)", "#ffd24a"],
+  mantenimiento: ["var(--color-lila)", "#e08cff"],
+  "software-a-medida": ["var(--color-turquesa)", "#b6f05a"],
+};
 
-function tono(i: number) {
-  const [a, b] = TONOS[i % TONOS.length];
+function tono(slug: string) {
+  const [a, b] = TONOS[slug] ?? TONOS["paginas-web"];
   return { "--tono": a, "--tono-2": b } as CSSProperties;
 }
 export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
@@ -57,7 +62,7 @@ export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
                   <span
                     key={s.slug}
                     data-panel={i}
-                    style={tono(i)}
+                    style={tono(s.slug)}
                     className="numero-panel numero-color cifra absolute inset-0 font-titulo text-[11rem] leading-none font-light tracking-[-0.06em]"
                   >
                     {String(i + 1).padStart(2, "0")}
@@ -72,7 +77,7 @@ export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
                   <span
                     key={s.slug}
                     data-panel={i}
-                    style={tono(i)}
+                    style={tono(s.slug)}
                     className="barra-panel h-1 flex-1 rounded-full"
                   />
                 ))}
@@ -86,7 +91,7 @@ export default function Servicios({ lang, t }: { lang: Idioma; t: Textos }) {
                 key={s.slug}
                 data-paso={i}
                 className="paso-servicio"
-                style={{ "--i": i, ...tono(i) } as CSSProperties}
+                style={{ "--i": i, ...tono(s.slug) } as CSSProperties}
               >
                 <Revelar retraso={(i % 2) * 80} className="h-full">
                   <Link

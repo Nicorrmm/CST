@@ -1,6 +1,14 @@
 import type { Servicio } from "./tipos";
 
-/** Los cuatro servicios, en español. La traducción vive en servicios.en.ts. */
+/**
+ * Los cinco servicios, en español. La traducción vive en servicios.en.ts.
+ *
+ * Precios, planes y lo que incluye cada uno salen de la hoja «CST · Planes y
+ * precios 2027» (aprobada por Nico el 18-dic-2026). Si cambia la hoja, se
+ * cambia aquí: ningún precio del sitio se escribe en otro lado.
+ *
+ * Ningún precio incluye dominio, hosting ni mantenimientos adicionales.
+ */
 export const servicios: Servicio[] = [
   // ───────────────────────────────────────────────────────── PÁGINAS WEB ──
   {
@@ -10,12 +18,11 @@ export const servicios: Servicio[] = [
     cardLine: "Para que te encuentren y te escriban.",
     h1: "Páginas web que sí traen clientes",
     resumen:
-      "CST hace páginas web a medida desde $900.000 la landing page y $2.200.000 el sitio completo, con entrega entre 1 y 4 semanas.",
+      "CST hace páginas web a medida por $1.890.000 la Web Esencial y $3.989.000 la Web Profesional, en pago único y con un mantenimiento incluido.",
     intro: [
       "Una página web tiene dos trabajos: que te encuentren en Google y que te escriban. Todo lo que hacemos apunta a esos dos.",
-      "Te hacemos un sitio rápido, que se vea bien en el celular y que tenga el botón de WhatsApp donde toca. Sin plantillas recicladas y sin extensiones que se rompan en seis meses.",
+      "Te hacemos un sitio que se vea bien en el celular y que tenga el botón de WhatsApp donde toca. Sin plantillas recicladas y sin extensiones que se rompan en seis meses.",
     ],
-    entrega: "Entre 1 y 4 semanas, según el plan.",
     siEsParaTi: [
       "Tienes un negocio andando y quieres que en internet se vea como se ve en persona.",
       "Quieres aparecer en Google cuando alguien busca lo que vendes.",
@@ -23,12 +30,12 @@ export const servicios: Servicio[] = [
     ],
     otraCosa: [
       {
-        texto: "Vas a vender productos con carrito y pago en línea.",
+        texto: "Vas a vender productos con carrito por internet.",
         ir: { href: "/servicios/tiendas-online", label: "Mira Tiendas online" },
       },
       {
         texto: "Ya tienes página y lo que quieres es ponerla al día.",
-        ir: { href: "/servicios/rediseno", label: "Mira Rediseño" },
+        ir: { href: "/servicios/rediseno", label: "Mira Renovación web" },
       },
       {
         texto:
@@ -39,95 +46,102 @@ export const servicios: Servicio[] = [
       {
         title: "Se ve bien en el celular",
         detail:
-          "Diseñado primero para celular, que es por donde te va a entrar el 80% de la gente.",
-      },
-      {
-        title: "Carga en menos de dos segundos",
-        detail:
-          "Sitio estático: no hay base de datos que consultar ni servidor que despertar. Abre y ya.",
+          "Tu sitio se ve y funciona bien en celular, tablet y computador.",
       },
       {
         title: "Listo para Google",
         detail:
-          "Cada página con su título y su descripción escritos a mano, mapa del sitio y datos estructurados. No es un plugin: viene armado desde el código.",
+          "Títulos y descripciones claras en cada página, contenido ordenado, mapa del sitio enviado a Google, imágenes optimizadas y carga rápida.",
       },
       {
-        title: "Botón de WhatsApp que funciona",
+        title: "Protegido desde el primer día",
         detail:
-          "Con el mensaje ya escrito según la sección desde donde te escriben. Sabes de qué te están hablando antes de leer.",
+          "Conexión segura (el candado en el navegador), formularios protegidos contra spam y accesos de administración solo para quien debe entrar.",
       },
       {
-        title: "El código es tuyo",
+        title: "Botón de WhatsApp",
         detail:
-          "Te entregamos el repositorio. Si mañana quieres trabajar con otro, no tienes que pedirnos permiso.",
+          "Un toque y te escriben. Es por donde se cierra la venta, así que va donde se ve.",
       },
       {
-        title: "Te enseñamos a usarla",
+        title: "Un mantenimiento incluido",
         detail:
-          "Al entregarte grabamos un video corto mostrándote dónde está cada cosa. Queda tuyo, para cuando se te olvide.",
+          "Un cambio o mejora puntual, sin costo, cuando lo pidas. No es una mensualidad.",
+      },
+      {
+        title: "Tu proyecto es tuyo",
+        detail:
+          "Te damos acceso al repositorio, donde queda todo el código. Si mañana quieres trabajar con otro, te lo llevas sin pedirnos permiso.",
       },
     ],
     noIncluye: [
-      "Redacción de textos largos tipo blog (los títulos y textos de las secciones sí van incluidos)",
+      "Dominio: el nombre de tu página (por ejemplo, tunegocio.com). Se paga cada año al proveedor, y te ayudamos a elegirlo y configurarlo",
+      "Hosting: el espacio en internet donde vive tu página. Te ayudamos a elegirlo y configurarlo",
+      "Mantenimientos adicionales, después de usar el incluido",
+      "Redacción de textos largos tipo blog",
       "Sesión de fotos o video",
       "Logo o identidad de marca desde cero",
       "Pauta en Google o redes sociales",
     ],
     planes: [
       {
-        name: "Landing page",
-        price: 900000,
+        name: "Web Esencial",
+        price: 1890000,
         billing: "unico",
-        paraQuien: "Un solo servicio o producto que quieres empujar.",
-        entrega: "Lista en 1 semana",
+        paraQuien:
+          "La forma más sencilla de tener presencia en internet: que sepan quién eres, qué ofreces y cómo contactarte.",
         incluye: [
-          "Una página, hasta 6 secciones",
-          "Diseño a medida, no plantilla",
-          "Botón de WhatsApp con mensaje armado",
-          "Formulario de contacto",
-          "Google Analytics conectado",
+          "Una página con lo principal de tu negocio: quiénes son, servicios y contacto",
+          "Botón directo a WhatsApp y enlaces a tus redes sociales",
+          "Diseño adaptado a celular",
+          "SEO técnico y seguridad básica",
+          "1 mantenimiento incluido (valor de $129.000)",
         ],
       },
       {
-        name: "Sitio completo",
-        price: 2200000,
+        name: "Web Profesional",
+        price: 3989000,
         billing: "unico",
-        paraQuien: "Un negocio con varios servicios que explicar.",
-        entrega: "Listo en 4 semanas",
+        paraQuien:
+          "Una página completa, para causar buena impresión y recibir clientes por internet.",
         destacado: true,
         incluye: [
-          "Hasta 6 páginas (inicio, servicios, nosotros, contacto…)",
-          "Diseño a medida página por página",
-          "Todo lo de la landing, en todas las páginas",
-          "SEO trabajado página por página",
-          "Blog editable, si lo quieres",
+          "Página principal y sus páginas secundarias (nosotros, servicios, contacto…)",
+          "Animaciones que hacen la navegación más atractiva",
+          "Formularios de contacto y botones directos a WhatsApp",
+          "Diseño a la medida de tu marca, adaptado a celular",
+          "SEO técnico y seguridad básica",
+          "Google Analytics configurado: cuántos te visitan y qué miran",
+          "Google Search Console: con qué búsquedas te encuentran",
+          "Base de datos siempre activa, si tu página guarda información",
+          "Aviso automático si tu página se cae",
+          "Video corto de entrega para repasar cómo funciona",
+          "1 mantenimiento incluido (valor de $129.000)",
         ],
       },
     ],
     extras: [
-      { label: "Página extra", value: "$300.000" },
-      { label: "Idioma adicional", value: "$450.000" },
-      { label: "Blog editable", value: "$600.000" },
+      { label: "Mantenimiento adicional", value: "$129.000 cada uno" },
+      {
+        label: "Panel para hacer tú mismo los cambios",
+        value: "según tu negocio",
+      },
     ],
     faq: [
       {
         q: "¿Cuánto cuesta una página web en Colombia?",
-        a: "Aquí, desde $900.000 una landing page y $2.200.000 un sitio completo, en pesos colombianos y sin sorpresas después. En el mercado vas a ver desde $300.000 (plantilla armada en una tarde) hasta más de $10.000.000 (agencia grande con equipo). Nosotros estamos en el medio: trabajo a medida, sin la estructura de costos de una agencia grande.",
-      },
-      {
-        q: "¿En cuánto tiempo la tienen lista?",
-        a: "Una semana la landing, cuatro el sitio completo, contando desde que nos pasas los textos y las fotos. El reloj arranca cuando tenemos el material, no cuando pagas el anticipo. Si el material demora, la entrega demora.",
+        a: "Aquí, $1.890.000 la Web Esencial, una página informativa básica, y $3.989.000 la Web Profesional, una página completa con sus páginas secundarias. Los dos son pago único y traen un mantenimiento incluido. No incluyen dominio ni hosting. En el mercado vas a ver desde $300.000 (plantilla armada en una tarde) hasta más de $10.000.000 (agencia grande con equipo). Nosotros estamos en el medio: trabajo a medida, sin la estructura de costos de una agencia grande.",
       },
       {
         q: "¿El hosting y el dominio están incluidos?",
-        a: "El hosting sí: el sitio queda publicado en Vercel, que para un sitio estático no cuesta nada. El dominio lo compras tú (unos $60.000 al año un .com, $80.000 un .co) y queda a tu nombre, no al nuestro. Nosotros lo conectamos.",
+        a: "No. Ningún precio incluye dominio ni hosting. El dominio es el nombre de tu página (por ejemplo, tunegocio.com) y se paga cada año al proveedor; el hosting es el espacio en internet donde vive tu página. Te ayudamos a elegir los dos y a configurarlos.",
       },
       {
         q: "¿Puedo cambiar los textos yo mismo después?",
-        a: "Si contratas el blog editable, sí: los cambias desde un panel, sin saber de código. Sin él, nos los pides y van dentro de las dos rondas incluidas. Pasadas esas, se cobran por hora a $60.000, o quedan cubiertos con un plan mensual.",
+        a: "Si lo prefieres, te dejamos un panel para actualizar tu página; eso se define según lo que necesite tu negocio. Si no, nos lo pides: cada cambio puntual es un mantenimiento de $129.000, y tu plan ya trae uno incluido. No es una mensualidad.",
         ir: {
           href: "/servicios/mantenimiento",
-          label: "Si quieres conocer los planes de mantenimiento, mira aquí",
+          label: "Mira cómo funcionan los mantenimientos",
         },
       },
       {
@@ -136,9 +150,9 @@ export const servicios: Servicio[] = [
       },
     ],
     meta: {
-      title: "Páginas web desde $900.000 en Colombia",
+      title: "Páginas web desde $1.890.000 en Colombia",
       description:
-        "Páginas web a medida desde $900.000 la landing y $2.200.000 el sitio completo. Rápidas, listas para Google y WhatsApp. Bogotá, para LATAM y Estados Unidos.",
+        "Páginas web a medida: Web Esencial por $1.890.000 y Web Profesional por $3.989.000, pago único. Listas para Google y WhatsApp. Bogotá, para LATAM y Estados Unidos.",
     },
   },
 
@@ -150,12 +164,11 @@ export const servicios: Servicio[] = [
     cardLine: "Para que te compren sin escribirte.",
     h1: "Tiendas online que venden solas",
     resumen:
-      "CST desarrolla tiendas online desde $2.800.000, con pasarela de pago, cuotas y cierre por WhatsApp, entregadas entre 3 y 9 semanas.",
+      "CST desarrolla tiendas online por $4.879.000, con catálogo, carrito y pedidos por WhatsApp o pasarela de pagos, y dos mantenimientos incluidos.",
     intro: [
-      "Si vendes por WhatsApp, cada venta te cuesta una conversación. Una tienda online cobra mientras duermes.",
-      "Montamos la tienda con catálogo real, pasarela de pago, pago en cuotas y el botón de WhatsApp intacto para quien igual prefiere que lo asesoren. Las dos puertas abiertas.",
+      "Si vendes por WhatsApp, cada venta te cuesta una conversación. Una tienda online vende mientras duermes.",
+      "Montamos tu tienda con catálogo, carrito y pedidos por WhatsApp o con pasarela de pagos, según lo que necesite tu negocio. Y el botón de WhatsApp sigue a la mano para quien prefiere que lo asesoren.",
     ],
-    entrega: "Entre 3 y 9 semanas, según el tamaño del catálogo.",
     siEsParaTi: [
       "Ya vendes y el WhatsApp se te está quedando corto.",
       "Tienes fotos de tus productos, o puedes conseguirlas.",
@@ -169,46 +182,52 @@ export const servicios: Servicio[] = [
       },
       {
         texto:
-          "Todavía no tienes producto ni proveedor. Primero eso: una tienda vacía no vende.",
+          "Además de la tienda, quieres un software propio para tu empresa.",
+        ir: {
+          href: "/servicios/software-a-medida",
+          label: "Mira CST Pro",
+        },
       },
       {
         texto:
-          "Quieres un marketplace con varios vendedores. Eso es otro proyecto y es más grande — escríbenos y lo hablamos con calma.",
+          "Todavía no tienes producto ni proveedor. Primero eso: una tienda vacía no vende.",
       },
     ],
     incluyeSiempre: [
       {
-        title: "Cobra de verdad",
+        title: "Catálogo ordenado",
         detail:
-          "Pasarela conectada y probada con una compra real antes de entregarte. Wompi, Mercado Pago o la que uses.",
+          "Tus productos organizados por categorías, con fotos, descripciones y precios.",
       },
       {
-        title: "Pago en cuotas",
+        title: "Carrito y pedidos",
         detail:
-          "Addi o Sistecrédito conectados. En Colombia sube el ticket promedio y baja el carrito abandonado.",
+          "Carrito de compras, y pedidos por WhatsApp o con pasarela de pagos, según lo que necesite tu negocio.",
       },
       {
-        title: "Catálogo que se busca",
+        title: "Botones a WhatsApp",
         detail:
-          "Filtros combinables y buscador que aguanta que escriban mal la marca.",
+          "Para quien quiere preguntar antes de comprar. Las dos puertas abiertas.",
       },
       {
-        title: "Cierre por WhatsApp",
+        title: "Con la cara de tu marca",
         detail:
-          "Botón que arma el mensaje con el carrito completo: productos, tallas, colores y total. Dejas de transcribir pedidos a mano.",
+          "Diseño a la medida de tu marca, adaptado a celular, que es por donde te compran.",
       },
       {
-        title: "Tú manejas el inventario",
+        title: "Lista para Google y protegida",
         detail:
-          "Panel para subir productos, cambiar precios y marcar agotados. Sin llamarnos.",
+          "SEO técnico para que Google la entienda, conexión segura y formularios protegidos contra spam.",
       },
       {
-        title: "Te enseñamos a manejarla",
+        title: "Tu tienda es tuya",
         detail:
-          "Video corto al entregar: cómo subir un producto, cambiar un precio y marcar un agotado. Queda grabado para volver a verlo cuando toque.",
+          "Te damos acceso al repositorio, donde queda todo el código. Si mañana quieres trabajar con otro, te la llevas sin problema.",
       },
     ],
     noIncluye: [
+      "Dominio y hosting (te ayudamos a elegirlos y configurarlos)",
+      "Mantenimientos adicionales, después de usar los dos incluidos",
       "Fotografía de producto",
       "Carga masiva del catálogo inicial (se cotiza aparte según cuántos productos sean)",
       "Contabilidad, facturación electrónica o integración con la DIAN",
@@ -216,59 +235,34 @@ export const servicios: Servicio[] = [
     ],
     planes: [
       {
-        name: "Esencial",
-        price: 2800000,
+        name: "Tienda Online",
+        price: 4879000,
         billing: "unico",
-        paraQuien: "Catálogo chico, hasta 50 productos.",
-        entrega: "Lista en 3 semanas",
+        paraQuien: "Tu e-commerce listo para vender por internet.",
         incluye: [
-          "Hasta 50 productos",
-          "Pasarela de pago conectada",
-          "Carrito y checkout",
-          "Cierre por WhatsApp",
-          "Panel de inventario",
-        ],
-      },
-      {
-        name: "Profesional",
-        price: 4400000,
-        billing: "unico",
-        paraQuien: "Catálogo mediano con tallas, colores o presentaciones.",
-        entrega: "Lista en 6 semanas",
-        destacado: true,
-        incluye: [
-          "Hasta 300 productos",
-          "Variantes (talla, color, presentación) con inventario propio",
-          "Filtros combinables y buscador tolerante a errores",
-          "Pago en cuotas (Addi o Sistecrédito)",
-          "Cupones y descuentos",
-        ],
-      },
-      {
-        name: "Élite",
-        price: 7000000,
-        billing: "unico",
-        paraQuien: "Catálogo grande o algo que se sale de lo normal.",
-        entrega: "Lista en 9 semanas",
-        incluye: [
-          "Productos sin límite",
-          "Todo lo del Profesional",
-          "Secciones comprables: tocas la foto y compras",
-          "Reseñas de clientes",
-          "Integración con tu sistema si lo tienes",
+          "Catálogo por categorías, con fotos, descripciones y precios",
+          "Carrito de compras",
+          "Pedidos por WhatsApp o conexión con una pasarela de pagos",
+          "Botones directos a WhatsApp",
+          "Diseño a la medida de tu marca, adaptado a celular",
+          "Si lo necesitas, panel para agregar o cambiar productos tú mismo (se define según tu proyecto)",
+          "SEO técnico y seguridad básica",
+          "2 mantenimientos incluidos (valor de $258.000)",
         ],
       },
     ],
     extras: [
-      { label: "Carga de catálogo", value: "desde $400.000" },
-      { label: "Pasarela adicional", value: "$350.000" },
-      { label: "Suscripciones", value: "desde $900.000" },
+      { label: "Mantenimiento adicional", value: "$129.000 cada uno" },
+      {
+        label: "Panel para agregar o cambiar productos",
+        value: "según tu proyecto",
+      },
     ],
-    nota: "Las pasarelas cobran su propia comisión por transacción (entre 2,5% y 4% según cuál). Eso lo cobra la pasarela, no nosotros.",
+    nota: "Si usas pasarela de pagos, ella cobra su propia comisión por cada venta. Eso lo cobra la pasarela, no nosotros.",
     faq: [
       {
         q: "¿Cuánto cuesta una tienda online en Colombia?",
-        a: "Desde $2.800.000 una tienda de hasta 50 productos y $4.400.000 una con variantes de talla y color. Encima va lo que cobre la pasarela por cada venta, entre 2,5% y 4%, que se lo lleva ella.",
+        a: "Aquí, $4.879.000, pago único. Incluye catálogo, carrito, pedidos por WhatsApp o pasarela de pagos y dos mantenimientos. No incluye dominio ni hosting, y si usas pasarela, ella cobra su comisión por cada venta.",
       },
       {
         q: "¿Shopify o hecha a medida?",
@@ -276,38 +270,176 @@ export const servicios: Servicio[] = [
       },
       {
         q: "¿Puedo vender sin pasarela, solo por WhatsApp?",
-        a: "Sí, y muchos empiezan así. El carrito arma el pedido completo y lo manda al chat. Después conectas la pasarela cuando quieras: no hay que rehacer nada.",
+        a: "Sí, y muchos empiezan así. El cliente arma su pedido en la tienda y te llega por WhatsApp. La pasarela de pagos se conecta si tu negocio la necesita.",
       },
       {
         q: "¿Quién sube los productos?",
-        a: "Tú, desde el panel, y te enseñamos cómo. Si son muchos y prefieres que lo hagamos nosotros, se cotiza aparte desde $400.000 según la cantidad y en qué formato tengas la información.",
-      },
-      {
-        q: "¿Y el pago en cuotas?",
-        a: "Addi y Sistecrédito se conectan como cualquier otra pasarela. Tú abres la cuenta con ellos, nosotros la conectamos. En Colombia mueve la aguja: la gente compra más caro cuando lo ve dividido en tres.",
+        a: "Si lo necesitas, te dejamos un panel para que tú mismo agregues o cambies productos; eso se define según tu proyecto. Si no, nos lo pides: agregar productos cuenta como un mantenimiento, y la tienda trae dos incluidos.",
+        ir: {
+          href: "/servicios/mantenimiento",
+          label: "Mira cómo funcionan los mantenimientos",
+        },
       },
     ],
     meta: {
-      title: "Tiendas online desde $2.800.000 en Colombia",
+      title: "Tiendas online por $4.879.000 en Colombia",
       description:
-        "Tiendas online con pasarela de pago, cuotas con Addi y cierre por WhatsApp. Desde $2.800.000. Shopify o a medida, según lo que te sirva.",
+        "Tiendas online con catálogo, carrito y pedidos por WhatsApp o pasarela de pagos. $4.879.000, pago único, con dos mantenimientos incluidos.",
     },
   },
 
-  // ────────────────────────────────────────────────────────────  REDISEÑO ──
+  // ───────────────────────────────────────────────────── SOFTWARE A MEDIDA ──
+  {
+    slug: "software-a-medida",
+    nav: "Software a medida",
+    card: "Software a medida",
+    cardLine: "Hecho alrededor de cómo trabaja tu empresa.",
+    h1: "Software a medida para tu empresa",
+    resumen:
+      "CST hace software a medida por $4.999.000, y CST Pro, el software junto con una página web profesional o una tienda online, por $7.879.000.",
+    intro: [
+      "Un software 100% personalizado, hecho para la forma en que trabaja tu empresa. No es un programa genérico: se construye alrededor de tus procesos.",
+      "Y si además quieres una presencia fuerte en internet, CST Pro junta el software con una página web profesional o con una tienda online, y te sale más barato que comprarlos por separado.",
+    ],
+    siEsParaTi: [
+      "Quieres organizar la operación de tu empresa con un software propio.",
+      "Los programas genéricos no se ajustan a cómo trabajas.",
+      "Además del software, quieres una página web o una tienda online: para eso está CST Pro.",
+    ],
+    otraCosa: [
+      {
+        texto: "Lo que necesitas es que te encuentren y te escriban en internet.",
+        ir: { href: "/servicios/paginas-web", label: "Mira Páginas web" },
+      },
+      {
+        texto: "Lo que quieres es vender tus productos por internet.",
+        ir: { href: "/servicios/tiendas-online", label: "Mira Tiendas online" },
+      },
+      {
+        texto:
+          "Necesitas software, página web y tienda online juntos. Eso lo hablamos y hacemos un contrato aparte, a la medida de tu proyecto.",
+      },
+    ],
+    incluyeSiempre: [
+      {
+        title: "Primero entendemos tus procesos",
+        detail:
+          "Una reunión inicial para entender cómo trabaja tu empresa y lo que necesitas resolver.",
+      },
+      {
+        title: "Hecho a tu medida y probado",
+        detail:
+          "Diseñamos la solución para tu empresa, la desarrollamos y la probamos antes de entregarla.",
+      },
+      {
+        title: "Te enseñamos a usarlo",
+        detail:
+          "Al entregarlo te explicamos cómo usarlo, y te dejamos un video corto grabado para que lo repases cuando quieras.",
+      },
+      {
+        title: "Vigilado y siempre despierto",
+        detail:
+          "Google Analytics para ver cómo se usa, una tarea automática que mantiene la base de datos activa y una alerta que nos avisa si el sistema deja de responder.",
+      },
+      {
+        title: "Protegido y listo para Google",
+        detail:
+          "Conexión segura, accesos solo para quien debe entrar y SEO técnico, como en todos los planes.",
+      },
+      {
+        title: "Tu software es tuyo",
+        detail:
+          "Te damos acceso al repositorio, donde queda todo el código. Si mañana quieres trabajar con otro, te lo llevas sin problema.",
+      },
+    ],
+    noIncluye: [
+      "Dominio y hosting (te ayudamos a elegirlos y configurarlos)",
+      "Mantenimientos adicionales, después de usar los incluidos en tu plan",
+      "Software, página web y tienda online los tres juntos: eso va en un contrato aparte",
+    ],
+    planes: [
+      {
+        name: "Software a Medida",
+        price: 4999000,
+        billing: "unico",
+        paraQuien: "Solo el software para tu empresa.",
+        incluye: [
+          "Reunión inicial para entender tus procesos",
+          "Diseño de la solución a la medida de tu empresa",
+          "Desarrollo y pruebas antes de entregarlo",
+          "Explicación de cómo usarlo y video corto grabado",
+          "Google Analytics configurado",
+          "Base de datos siempre activa",
+          "Aviso automático si tu sistema se cae",
+          "SEO técnico y seguridad básica",
+          "2 mantenimientos incluidos (valor de $258.000)",
+        ],
+      },
+      {
+        name: "CST Pro",
+        price: 7879000,
+        billing: "unico",
+        paraQuien:
+          "Software a medida más una Web Profesional, o software a medida más una Tienda Online. Tú eliges.",
+        destacado: true,
+        incluye: [
+          "Todo lo del plan Software a Medida",
+          "Todo lo de Web Profesional o de Tienda Online, según elijas",
+          "Seguimiento en todo el proyecto: Analytics, Search Console, base de datos activa y aviso si se cae",
+          "Solo en CST Pro: te ayudamos a mejorar tu perfil de Google (Maps y búsquedas) y te dejamos un enlace y un código QR para que te dejen reseñas",
+          "3 mantenimientos incluidos (valor de $387.000)",
+        ],
+      },
+    ],
+    extras: [
+      { label: "Mantenimiento adicional", value: "$129.000 cada uno" },
+      { label: "Software + web + tienda juntos", value: "contrato aparte" },
+    ],
+    nota: "Con CST Pro ahorras frente a comprar por separado: software más Web Profesional costarían $8.988.000 (ahorras $1.109.000), y software más Tienda Online, $9.878.000 (ahorras $1.999.000).",
+    faq: [
+      {
+        q: "¿Cuánto cuesta un software a medida?",
+        a: "Aquí, $4.999.000 el plan Software a Medida, pago único y con dos mantenimientos incluidos. Si además necesitas una página web o una tienda online, CST Pro cuesta $7.879.000 y te ahorra $1.109.000 o $1.999.000 frente a comprarlos por separado. Ningún precio incluye dominio ni hosting.",
+      },
+      {
+        q: "¿Qué es CST Pro?",
+        a: "Nuestro plan más completo: software a medida junto con una Web Profesional o una Tienda Online, tú eliges. Trae herramientas de seguimiento en todo el proyecto y tres mantenimientos incluidos. Y solo en este plan te ayudamos a mejorar el perfil de tu negocio en Google (el que sale en Google Maps y en las búsquedas) y te dejamos un enlace y un código QR para que tus clientes te dejen reseñas.",
+      },
+      {
+        q: "¿Y si necesito software, página web y tienda online juntos?",
+        a: "Lo hablamos y hacemos un contrato aparte, a la medida de tu proyecto.",
+      },
+      {
+        q: "¿El software queda a mi nombre?",
+        a: "Sí, tu proyecto es tuyo. Al entregarlo te damos acceso al repositorio, que es el lugar en internet donde queda guardado todo el código. Si algún día prefieres trabajar con otra persona o empresa, te lo llevas sin problema.",
+      },
+      {
+        q: "¿Para qué sirve que la base de datos esté siempre activa?",
+        a: "Algunos servicios pausan la base de datos cuando pasa un tiempo sin uso, y el sistema deja de responder. Dejamos una tarea automática que la mantiene despierta, y además una alerta que nos avisa si el sistema se cae.",
+      },
+    ],
+    meta: {
+      title: "Software a medida desde $4.999.000 en Colombia",
+      description:
+        "Software 100% personalizado para tu empresa por $4.999.000, o CST Pro con página web o tienda online por $7.879.000. Pago único, con mantenimientos incluidos.",
+    },
+  },
+
+  // ──────────────────────────────────────────────────────── RENOVACIÓN WEB ──
+  // El slug sigue siendo "rediseno": cambiarlo rompería los enlaces que
+  // Google ya tiene. Solo cambia el nombre que se muestra.
   {
     slug: "rediseno",
-    nav: "Rediseño",
-    card: "Rediseño",
+    nav: "Renovación web",
+    card: "Renovación web",
     cardLine: "Ya tienes página. Está vieja.",
-    h1: "Rediseño de páginas que ya existen",
+    h1: "Renovación de páginas que ya existen",
     resumen:
-      "CST rediseña páginas web existentes desde $950.000, conservando el posicionamiento en Google que el sitio ya tiene.",
+      "CST renueva páginas web existentes por entre $1.590.000 y $2.590.000, según el tamaño del sitio, conservando el posicionamiento en Google que ya tiene.",
     intro: [
-      "Tu página funciona, pero se ve del 2016, carga lento y en el celular se descuadra. No hace falta botarla.",
-      "Rediseñamos lo que ya tienes sin perder lo que ya ganaste en Google. Ese es el punto: un sitio nuevo arranca de cero en buscadores, un rediseño bien hecho no.",
+      "Tu página funciona, pero se ve desactualizada, no anda bien en el celular o no te trae clientes. No hace falta botarla.",
+      "Renovamos el diseño y la estructura de lo que ya tienes sin perder lo que ya ganaste en Google. Ese es el punto: un sitio nuevo arranca de cero en buscadores, una renovación bien hecha no.",
     ],
-    entrega: "Entre 1 y 3 semanas.",
     siEsParaTi: [
       "Tu página tiene más de tres años y se nota.",
       "En el celular se descuadra, o toca hacer zoom para leerla.",
@@ -316,12 +448,11 @@ export const servicios: Servicio[] = [
     ],
     otraCosa: [
       {
-        texto: "Todavía no tienes página. Eso es empezar de cero, no rediseñar.",
+        texto: "Todavía no tienes página. Eso es empezar de cero, no renovar.",
         ir: { href: "/servicios/paginas-web", label: "Mira Páginas web" },
       },
       {
-        texto:
-          "Tu sitio es una tienda con cientos de productos y variantes.",
+        texto: "Tu sitio es una tienda con cientos de productos.",
         ir: { href: "/servicios/tiendas-online", label: "Mira Tiendas online" },
       },
       {
@@ -362,6 +493,8 @@ export const servicios: Servicio[] = [
       },
     ],
     noIncluye: [
+      "Dominio y hosting (te ayudamos a elegirlos y configurarlos)",
+      "Mantenimientos adicionales, después de usar el incluido",
       "Escribir el contenido de nuevo (se reordena y se ajusta el que ya tienes)",
       "Fotos nuevas",
       "Migrar de plataforma si tu sitio está en algo muy cerrado (se revisa primero)",
@@ -369,63 +502,47 @@ export const servicios: Servicio[] = [
     ],
     planes: [
       {
-        name: "Lavada de cara",
-        price: 950000,
+        name: "Renovación Web",
+        price: 1590000,
+        hasta: 2590000,
         billing: "unico",
-        paraQuien: "El contenido sirve. Lo que está mal es cómo se ve.",
-        entrega: "Listo en 1 semana",
+        paraQuien:
+          "Tu página ya existe, pero se ve desactualizada, no funciona bien en celular o no te trae clientes.",
         incluye: [
-          "Hasta 4 páginas",
-          "Diseño nuevo con tu contenido actual",
-          "Arreglo del celular",
-          "Optimización de velocidad",
-          "Direcciones y redirecciones cuidadas",
-        ],
-      },
-      {
-        name: "Rediseño completo",
-        price: 2100000,
-        billing: "unico",
-        paraQuien: "Hay que replantear qué dice el sitio y en qué orden.",
-        entrega: "Listo en 3 semanas",
-        destacado: true,
-        incluye: [
-          "Hasta 8 páginas",
-          "Estructura replanteada de cero",
-          "Diseño nuevo y textos reordenados",
-          "SEO revisado página por página",
-          "Todo lo de la lavada de cara",
+          "Revisión de tu página actual",
+          "Rediseño adaptado a celular",
+          "SEO técnico y seguridad básica",
+          "1 mantenimiento incluido (valor de $129.000)",
         ],
       },
     ],
     extras: [
-      { label: "Página extra", value: "$250.000" },
-      { label: "Revisión previa de SEO", value: "$350.000" },
+      { label: "Mantenimiento adicional", value: "$129.000 cada uno" },
       { label: "Migrar de plataforma", value: "se cotiza" },
     ],
-    nota: "Antes de cotizarte miramos tu sitio y te decimos si de verdad necesitas un rediseño. A veces con arreglar tres cosas basta y te lo decimos, aunque nos quedemos sin el trabajo.",
+    nota: "El precio depende de la página: su tamaño, cuántas secciones tiene y cuánto hay que cambiar. Revisamos tu sitio y te damos el valor exacto antes de empezar.",
     faq: [
       {
         q: "¿Voy a perder mi posición en Google?",
         a: "No, si se hace bien. Cada página conserva su misma dirección, y la que tenga que cambiar se redirige a la nueva. Google entiende una redirección bien hecha y traslada el posicionamiento. Lo que sí pasa es que la primera semana los números se mueven un poco mientras Google vuelve a rastrear todo: es normal y se acomoda.",
       },
       {
-        q: "¿Cuánto cuesta rediseñar una página web?",
-        a: "Desde $950.000 si el contenido sirve y solo hay que rehacer el diseño, y $2.100.000 si además hay que replantear qué dice el sitio y en qué orden. Casi siempre sale más barato que hacerla de nuevo, porque el contenido y el posicionamiento ya están.",
+        q: "¿Cuánto cuesta renovar una página web?",
+        a: "Entre $1.590.000 y $2.590.000, según el tamaño de la página, cuántas secciones tiene y cuánto hay que cambiar. Revisamos tu sitio y te damos el valor exacto antes de empezar. Casi siempre sale más barato que hacerla de nuevo, porque el contenido y el posicionamiento ya están.",
       },
       {
         q: "Mi página está en WordPress. ¿Toca cambiarla?",
-        a: "No necesariamente. Si WordPress te sirve y sabes usarlo, se rediseña ahí. Si lo que te tiene lento es una montaña de plugins, te proponemos pasarlo a un sitio estático y te explicamos qué ganas y qué pierdes. Tú decides.",
+        a: "No necesariamente. Si WordPress te sirve y sabes usarlo, se renueva ahí. Si lo que te tiene lento es una montaña de plugins, te proponemos pasarlo a un sitio estático y te explicamos qué ganas y qué pierdes. Tú decides.",
       },
       {
-        q: "¿Cómo sé si necesito un rediseño?",
+        q: "¿Cómo sé si necesito renovarla?",
         a: "Ábrela en tu celular ahora mismo. Si tienes que hacer zoom para leer, si algo se sale del margen, o si tarda más de tres segundos en aparecer, ya tienes la respuesta. Igual mándanosla y te decimos qué le vemos, sin costo.",
       },
     ],
     meta: {
-      title: "Rediseño de páginas web desde $950.000",
+      title: "Renovación de páginas web desde $1.590.000",
       description:
-        "Rediseñamos tu página sin perder lo que ya tienes en Google. Desde $950.000. Se arregla el celular, la velocidad y el diseño.",
+        "Renovamos tu página sin perder lo que ya tienes en Google. Entre $1.590.000 y $2.590.000 según el sitio. Se arregla el celular, la velocidad y el diseño.",
     },
   },
 
@@ -434,139 +551,113 @@ export const servicios: Servicio[] = [
     slug: "mantenimiento",
     nav: "Mantenimiento",
     card: "Mantenimiento",
-    cardLine: "Para que no se caiga y nadie se entere.",
-    h1: "Mantenimiento mensual",
+    cardLine: "Cambios puntuales, solo cuando los pidas.",
+    h1: "Mantenimiento, solo cuando lo pidas",
     resumen:
-      "CST ofrece mantenimiento web mensual desde $95.000 al mes, con hosting, copias de seguridad, monitoreo y horas de cambios incluidas.",
+      "En CST cada mantenimiento, un cambio o mejora puntual en tu sitio, cuesta $129.000 y se pide solo cuando lo necesitas, sin mensualidad.",
     intro: [
-      "Un sitio publicado no se cuida solo. Se cae, se desactualiza, alguien cambia un precio y nadie lo sube.",
-      "El plan mensual es para no tener que pensar en eso. Los cambios se piden por WhatsApp y quedan hechos.",
+      "Un mantenimiento es un cambio o mejora puntual en tu sitio: cambiar o agregar una sección, o agregar productos a tu tienda online.",
+      "No es una mensualidad. Cuando lo necesites, nos escribes y lo hacemos. Todos los planes traen mantenimientos incluidos; cuando los uses, cada uno adicional cuesta $129.000.",
     ],
-    entrega: "Arranca el mismo día que contratas.",
     siEsParaTi: [
-      "Cambias precios, promociones o fotos seguido.",
-      "No quieres aprender a editar la página ni tienes a quién ponerle esa tarea.",
-      "Prefieres enterarte de que el sitio se cayó por nosotros y no por un cliente.",
+      "Tu página o tu tienda necesita un cambio puntual: una sección nueva, otra foto, productos nuevos.",
+      "No quieres pagar una mensualidad por cambios que haces de vez en cuando.",
+      "Ya usaste los mantenimientos que traía tu plan.",
     ],
     otraCosa: [
       {
         texto:
-          "Tu página no cambia nunca y no te preocupa que se caiga un rato. Entonces no lo contrates: no te va a servir.",
+          "Prefieres hacer tú mismo los cambios. Algunos clientes prefieren un panel para actualizar su página; eso se define según lo que necesite cada negocio.",
       },
       {
         texto:
-          "Ya tienes a alguien de sistemas que lo maneja. Perfecto, para eso está.",
-      },
-      {
-        texto: "Lo que quieres es rehacer el sitio, no mantenerlo.",
-        ir: { href: "/servicios/rediseno", label: "Mira Rediseño" },
+          "Lo que quieres es remodelar toda la página. Eso es un trabajo grande y se cotiza aparte.",
+        ir: { href: "/servicios/rediseno", label: "Mira Renovación web" },
       },
     ],
     incluyeSiempre: [
       {
-        title: "Hosting incluido",
-        detail: "El sitio publicado y con certificado de seguridad al día.",
-      },
-      {
-        title: "Copias de seguridad",
-        detail: "Automáticas. Si algo se daña, se devuelve a como estaba.",
-      },
-      {
-        title: "Monitoreo",
+        title: "Solo cuando lo pidas",
         detail:
-          "Se revisa cada 5 minutos que el sitio esté arriba. Si se cae, nos enteramos nosotros primero.",
+          "No es una mensualidad. Si un mes no necesitas nada, no pagas nada.",
       },
       {
-        title: "Cambios por WhatsApp",
+        title: "Un cambio puntual",
         detail:
-          "Nos escribes el cambio y queda. Sin tiquetes, sin formularios, sin correos.",
+          "Cambiar o agregar una sección de tu página, o agregar productos a tu tienda online.",
       },
       {
-        title: "Reporte de lo que pasó",
+        title: "Nos escribes y lo hacemos",
         detail:
-          "Cada mes te llega en pocas líneas qué se cambió, cuánto tiempo estuvo arriba el sitio y qué se viene. Sin jerga.",
+          "Cuando lo necesites, nos escribes y lo hacemos. Sin tiquetes ni formularios.",
       },
       {
-        title: "Sin permanencia",
+        title: "Un precio fijo",
         detail:
-          "Cancelas cuando quieras avisando antes del corte del mes. El sitio queda tuyo y te ayudamos a moverlo a donde sea.",
+          "$129.000 por cada mantenimiento. Sabes cuánto cuesta antes de pedirlo.",
+      },
+      {
+        title: "Tu plan ya trae algunos",
+        detail:
+          "Uno en Web Esencial, Web Profesional y Renovación Web; dos en Tienda Online y Software a Medida; tres en CST Pro.",
+      },
+      {
+        title: "Sin amarres",
+        detail:
+          "Tu proyecto es tuyo: tienes acceso al repositorio. Si prefieres trabajar con otra persona o empresa, te lo llevas sin problema.",
       },
     ],
     noIncluye: [
-      "Páginas o secciones nuevas (eso es un proyecto aparte)",
-      "Rediseño",
-      "Manejo de redes sociales o pauta",
-      "Escribir contenido",
+      "Trabajos muy grandes, como remodelar toda la página (se cotizan aparte)",
+      "Dominio y hosting (te ayudamos a elegirlos y configurarlos)",
     ],
     planes: [
       {
-        name: "Básico",
-        price: 95000,
-        billing: "mes",
-        paraQuien: "El sitio casi no cambia. Solo que no se caiga.",
-        entrega: "Te respondemos en 48 h",
+        name: "Mantenimiento",
+        price: 129000,
+        billing: "cada",
+        paraQuien: "Un cambio o mejora puntual en tu sitio, cuando lo pidas.",
         incluye: [
-          "Hosting y certificado de seguridad",
-          "Copias de seguridad semanales",
-          "Monitoreo cada 5 minutos",
-          "1 hora de cambios al mes",
-        ],
-      },
-      {
-        name: "Activo",
-        price: 120000,
-        billing: "mes",
-        paraQuien: "Cambias precios o promociones cada mes.",
-        entrega: "Te respondemos en 24 h",
-        destacado: true,
-        incluye: [
-          "Todo lo del Básico",
-          "Copias de seguridad diarias",
-          "3 horas de cambios al mes",
-          "Reporte mensual de visitas",
-        ],
-      },
-      {
-        name: "Prioritario",
-        price: 199000,
-        billing: "mes",
-        paraQuien: "El sitio es tu canal de venta y no puede fallar.",
-        entrega: "Te respondemos en 4 h",
-        incluye: [
-          "Todo lo del Activo",
-          "8 horas de cambios al mes",
-          "Ajustes de velocidad y SEO cada trimestre",
-          "WhatsApp directo con el equipo",
+          "Cambiar o agregar una sección de tu página",
+          "Agregar productos a tu tienda online",
+          "Sin mensualidad: pagas solo los que pides",
         ],
       },
     ],
     extras: [
-      { label: "Hora adicional", value: "$60.000" },
-      { label: "Urgencia fuera de horario", value: "$120.000 la hora" },
+      { label: "Trabajos muy grandes", value: "se cotizan aparte" },
+      {
+        label: "Panel para hacer tú mismo los cambios",
+        value: "según tu negocio",
+      },
     ],
-    nota: "Las horas no se acumulan de un mes a otro. Si un mes no las usas, se pierden; si te pasas, se cobran a $60.000 la hora y te avisamos antes.",
+    nota: "Los mantenimientos incluidos en tu plan no tienen costo. Cuando los uses todos, cada mantenimiento adicional vale $129.000.",
     faq: [
       {
-        q: "¿Necesito el plan de mantenimiento?",
-        a: "No es obligatorio. Si tu sitio no cambia nunca, no lo contrates. Tiene sentido si cambias cosas seguido o si el sitio te trae clientes y no te puedes dar el lujo de que se caiga sin que nadie se entere.",
+        q: "¿Cuánto cuesta el mantenimiento de una página web?",
+        a: "$129.000 cada mantenimiento, que es un cambio o mejora puntual en tu sitio. No es una mensualidad: pagas solo los que pides. Los trabajos muy grandes, como remodelar toda la página, se cotizan aparte.",
       },
       {
-        q: "¿Qué cuenta como una hora de cambios?",
-        a: "Cambiar textos, precios, fotos, agregar productos, ajustar una sección. Lo que no cuenta es una página nueva o un rediseño: eso se cotiza aparte y te lo decimos antes de tocar nada.",
+        q: "¿Tengo que pagar una mensualidad?",
+        a: "No. Cuando necesites un cambio, nos escribes y lo hacemos. Si un mes no necesitas nada, no pagas nada.",
       },
       {
-        q: "¿Puedo cancelar cuando quiera?",
-        a: "Sí, sin permanencia ni penalidad. Avisas antes del corte del mes y ya. El sitio queda tuyo y te ayudamos a moverlo a donde quieras.",
+        q: "¿Cuántos mantenimientos trae mi plan?",
+        a: "Uno en Web Esencial, Web Profesional y Renovación Web; dos en Tienda Online y Software a Medida; tres en CST Pro. Los incluidos no tienen costo.",
       },
       {
-        q: "¿Solo mantienen sitios que ustedes hicieron?",
-        a: "No, pero primero lo revisamos. Si está construido con algo que se va a caer solo, te lo decimos y te proponemos un rediseño en vez de venderte un plan que no va a alcanzar.",
+        q: "¿El mantenimiento incluye el hosting?",
+        a: "No. Ningún precio incluye hosting ni dominio. Te ayudamos a elegirlos y configurarlos.",
+      },
+      {
+        q: "¿Puedo hacer yo mismo los cambios?",
+        a: "Sí, si lo prefieres. Algunos clientes prefieren tener un panel para actualizar su página. Eso se define según lo que necesite cada negocio.",
       },
     ],
     meta: {
-      title: "Mantenimiento web desde $95.000 al mes",
+      title: "Mantenimiento web por $129.000, sin mensualidad",
       description:
-        "Hosting, copias de seguridad, monitoreo y horas de cambios incluidas. Desde $95.000 al mes, sin permanencia. Cambios por WhatsApp.",
+        "Cambios o mejoras puntuales en tu sitio por $129.000 cada uno, solo cuando los pidas. Sin mensualidad. Todos los planes traen mantenimientos incluidos.",
     },
   },
 ];

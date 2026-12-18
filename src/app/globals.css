@@ -64,6 +64,8 @@
   --color-menta: #1fc79b;
   --color-mandarina: #ff9440;
   --color-lila: #9b7bff;
+  /* El quinto servicio (Software a medida), desde dic-2026. */
+  --color-turquesa: #14b8d4;
 
   /* Filetes derivados de tinta. No son colores nuevos: son tinta con alfa. */
   --color-filete: rgb(28 26 23 / 0.1);
