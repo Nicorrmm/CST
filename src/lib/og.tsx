@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
-import { SIMBOLO_PUNTO, SIMBOLO_TRAZO } from "@/components/Logo";
+import { LOGO } from "@/components/Logo";
 
 /**
  * La imagen que aparece cuando alguien pega un enlace del sitio en WhatsApp,
  * en Instagram o en un chat. Se genera al compilar, una por página.
  *
- * Mismo lenguaje que el sitio: blanco, un bloque azul y el texto en tinta.
+ * Mismo lenguaje que el sitio: blanco, el logo y el texto en negro cálido.
  * No se cargan fuentes externas a propósito — traer un binario de tipografía
  * en tiempo de build hace que el deploy dependa de que Google esté arriba.
  */
@@ -39,35 +39,19 @@ export function imagenOg({
           fontFamily: "sans-serif",
         }}
       >
-        {/* Marca */}
-        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-          {/* El isotipo, el mismo símbolo de Logo.tsx: un trazo y un
-              círculo, que Satori dibuja sin problema. */}
-          <svg width="64" height="64" viewBox="3.5 3.5 41 41">
+        {/* Marca: el logo «Suave», el mismo trazo de Logo.tsx. Es un solo
+            path, que Satori dibuja sin problema. */}
+        <div style={{ display: "flex" }}>
+          <svg width="155" height="70" viewBox={LOGO.viewBox}>
             <path
-              d={SIMBOLO_TRAZO}
+              d={LOGO.d}
               fill="none"
-              stroke="#2f5bff"
-              strokeWidth="7"
+              stroke="#1c1a17"
+              strokeWidth={LOGO.grosor}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle {...SIMBOLO_PUNTO} fill="#ffc21a" />
           </svg>
-          {/* La sigla. Sin fuente propia, Satori cae en la sans del sistema:
-              el peso y el aire entre letras se acercan a Unbounded sin
-              necesitarla. */}
-          <div
-            style={{
-              display: "flex",
-              fontSize: "38px",
-              fontWeight: 800,
-              letterSpacing: "3px",
-              color: "#0b1b3f",
-            }}
-          >
-            CST
-          </div>
         </div>
 
         {/* Título */}
@@ -80,7 +64,7 @@ export function imagenOg({
                 fontWeight: 700,
                 letterSpacing: "4px",
                 textTransform: "uppercase",
-                color: "#2f5bff",
+                color: "#5f5f5f",
                 marginBottom: "24px",
               }}
             >
@@ -94,7 +78,7 @@ export function imagenOg({
               fontWeight: 800,
               letterSpacing: "-3px",
               lineHeight: 1.02,
-              color: "#0b1b3f",
+              color: "#1c1a17",
               maxWidth: "1000px",
             }}
           >
@@ -108,7 +92,7 @@ export function imagenOg({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "3px solid #0b1b3f",
+            borderTop: "3px solid #1c1a17",
             paddingTop: "28px",
           }}
         >
@@ -116,7 +100,7 @@ export function imagenOg({
             <div
               style={{
                 display: "flex",
-                backgroundColor: "#2f5bff",
+                backgroundColor: "#1c1a17",
                 color: "#ffffff",
                 fontSize: "32px",
                 fontWeight: 800,
@@ -126,14 +110,14 @@ export function imagenOg({
               {precio}
             </div>
           ) : (
-            <div style={{ display: "flex", fontSize: "28px", color: "#5b6680" }}>
+            <div style={{ display: "flex", fontSize: "28px", color: "#5f5f5f" }}>
               {site.domain}
             </div>
           )}
 
           {/* Una sola cadena, no {ciudad}, {país}: Satori cuenta cada trozo
               como un hijo y exige display:flex apenas hay más de uno. */}
-          <div style={{ display: "flex", fontSize: "28px", color: "#5b6680" }}>
+          <div style={{ display: "flex", fontSize: "28px", color: "#5f5f5f" }}>
             {`${site.address.city}, ${site.address.country}`}
           </div>
         </div>

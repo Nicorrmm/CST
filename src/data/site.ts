@@ -96,7 +96,7 @@ export const site = {
   openingHours: "Mo-Fr 08:00-18:00",
 
   social: {
-    github: "https://github.com/ramosnicolas2707-ops",
+    github: "https://github.com/Nicorrmm",
   },
 } as const;
 
@@ -106,8 +106,8 @@ export const site = {
  * Google y los buscadores con IA.
  */
 export const claim: Record<Idioma, string> = {
-  es: "CST – Centro de Soluciones Tecnológicas es un estudio de desarrollo web en Bogotá, Colombia, que hace páginas web, tiendas online y rediseños para negocios de Colombia, Latinoamérica y Estados Unidos, con precios publicados desde $900.000 COP.",
-  en: "CST – Centro de Soluciones Tecnológicas is a web development studio in Bogotá, Colombia, building websites, online stores and redesigns for businesses in Colombia, Latin America and the United States, with prices published from COP $900,000.",
+  es: "CST – Centro de Soluciones Tecnológicas es un estudio de desarrollo web en Bogotá, Colombia, que hace páginas web, tiendas online, software a medida y renovaciones de páginas para negocios de Colombia, Latinoamérica y Estados Unidos, con precios publicados: proyectos desde $1.590.000 COP.",
+  en: "CST – Centro de Soluciones Tecnológicas is a web development studio in Bogotá, Colombia, building websites, online stores, custom software and website refreshes for businesses in Colombia, Latin America and the United States, with published prices: projects from COP $1,590,000.",
 };
 
 /** Condiciones comerciales. Se muestran tal cual, sin letra chica. */
@@ -125,14 +125,19 @@ export const condiciones: Record<
     {
       label: "Cambios incluidos",
       value: "2 rondas",
-      detail:
-        "Dos rondas de ajustes sobre el diseño. Las de más se cobran a $60.000 la hora.",
+      detail: "Dos rondas de ajustes sobre el diseño, antes de programar.",
     },
     {
       label: "Puedes pagar en",
       value: "COP o USD",
       detail:
         "Los precios están en pesos colombianos y el equivalente en dólares se calcula a la tasa del día. Eliges en qué moneda facturamos.",
+    },
+    {
+      label: "Tu proyecto",
+      value: "Es tuyo",
+      detail:
+        "Al entregarlo te damos acceso al repositorio, donde queda todo el código. Si prefieres trabajar con otra persona o empresa, te lo llevas sin problema.",
     },
   ],
   en: [
@@ -145,14 +150,19 @@ export const condiciones: Record<
     {
       label: "Changes included",
       value: "2 rounds",
-      detail:
-        "Two rounds of adjustments to the design. Extra rounds are billed at COP $60,000 an hour.",
+      detail: "Two rounds of adjustments to the design, before we build.",
     },
     {
       label: "You can pay in",
       value: "COP or USD",
       detail:
         "Prices are held in Colombian pesos and the dollar equivalent is calculated at the day's rate. You choose which currency we invoice in.",
+    },
+    {
+      label: "Your project",
+      value: "It's yours",
+      detail:
+        "On delivery you get access to the repository, where all the code lives. If you'd rather work with someone else, you take it with you, no questions asked.",
     },
   ],
 };

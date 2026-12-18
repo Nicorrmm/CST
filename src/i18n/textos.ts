@@ -31,12 +31,12 @@ const es = {
   /* ── Hero ──────────────────────────────────────────────────────────── */
   heroBadge: "Bogotá · Trabajamos para LATAM y Estados Unidos",
   heroPromesa: "Te hacemos la página web que tu negocio necesita para vender.",
-  heroBajada: "Páginas web, tiendas online y rediseños.",
+  heroBajada: "Páginas web, tiendas online y software a medida.",
   heroRespuesta: "Te respondemos el mismo día.",
 
   /* ── Home ──────────────────────────────────────────────────────────── */
   queHago: "Qué hacemos",
-  queHagoTitulo: "Cuatro cosas, bien hechas",
+  queHagoTitulo: "Cinco cosas, bien hechas",
   queHagoBajada: "No hacemos apps, ni logos, ni redes sociales. Hacemos esto.",
   servicio: "Servicio",
   desde: "desde",
@@ -62,14 +62,17 @@ const es = {
   cuantoCuesta: "Cuánto cuesta",
   monedasNota:
     "Manejamos precios en pesos colombianos y en dólares. Si tu proyecto tiene una estructura complicada, te lo decimos antes de facturar.",
+  noIncluyenNota:
+    "Ningún precio incluye dominio ni hosting. Te ayudamos a elegirlos y configurarlos.",
   verElDetalle: "Ver el detalle",
-  elMasPedido: "El más pedido",
+  elMasCompleto: "El más completo",
   preguntarPorEste: "Preguntar por este",
   losPlanes: "Los planes",
   planesBajada:
     "El 50% para arrancar, el resto contra entrega. Puedes ver los precios en pesos o en dólares.",
   pagoUnico: "pago único",
-  alMes: "al mes",
+  cadaUno: "cada uno",
+  rangoA: "a",
   siNecesitasMas: "Si necesitas más",
   ojoConEsto: "Ojo con esto",
 
@@ -101,7 +104,7 @@ const es = {
 
   /* ── Pie ───────────────────────────────────────────────────────────── */
   pieTagline: (ciudad: string) =>
-    `Páginas web, tiendas online y rediseños. Desde ${ciudad}, para Latinoamérica y Estados Unidos.`,
+    `Páginas web, tiendas online y software a medida. Desde ${ciudad}, para Latinoamérica y Estados Unidos.`,
   pieHorario: "Lunes a viernes, 8 a 6",
   pieHecho: "Hecho en Next.js. Sin plantillas.",
   dondeEstoy: "Dónde estamos",
@@ -157,12 +160,12 @@ const en: Textos = {
   /* ── Hero ──────────────────────────────────────────────────────────── */
   heroBadge: "Bogotá · We work across LATAM and the US",
   heroPromesa: "We build the website your business needs to sell.",
-  heroBajada: "Websites, online stores and redesigns.",
+  heroBajada: "Websites, online stores and custom software.",
   heroRespuesta: "We answer the same day.",
 
   /* ── Home ──────────────────────────────────────────────────────────── */
   queHago: "What we do",
-  queHagoTitulo: "Four things, done properly",
+  queHagoTitulo: "Five things, done properly",
   queHagoBajada: "No apps, no logos, no social media. This is what we do.",
   servicio: "Service",
   desde: "from",
@@ -188,14 +191,17 @@ const en: Textos = {
   cuantoCuesta: "What it costs",
   monedasNota:
     "Prices are shown in Colombian pesos and US dollars. If your project has a complicated structure, we'll tell you before we invoice.",
+  noIncluyenNota:
+    "No price includes the domain or hosting. We help you choose and set them up.",
   verElDetalle: "See the details",
-  elMasPedido: "Most requested",
+  elMasCompleto: "Most complete",
   preguntarPorEste: "Ask about this one",
   losPlanes: "The plans",
   planesBajada:
     "50% to start, the rest on delivery. You can see prices in pesos or in dollars.",
   pagoUnico: "one-off payment",
-  alMes: "per month",
+  cadaUno: "each",
+  rangoA: "to",
   siNecesitasMas: "If you need more",
   ojoConEsto: "Worth knowing",
 
@@ -227,7 +233,7 @@ const en: Textos = {
 
   /* ── Pie ───────────────────────────────────────────────────────────── */
   pieTagline: (ciudad: string) =>
-    `Websites, online stores and redesigns. From ${ciudad}, for Latin America and the US.`,
+    `Websites, online stores and custom software. From ${ciudad}, for Latin America and the US.`,
   pieHorario: "Monday to Friday, 8 to 6",
   pieHecho: "Built in Next.js. No templates.",
   dondeEstoy: "Where we are",

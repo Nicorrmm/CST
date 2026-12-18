@@ -15,7 +15,7 @@ Que el repo y el proyecto de Vercel tengan nombres coherentes con CST y que el d
 
 ## Pasos
 1. Estado: `gh auth status` y `gh repo view --json name,description,repositoryTopics,url`.
-2. Renombrar (con OK): `gh repo rename cst-web` → `git remote set-url origin https://github.com/ramosnicolas2707-ops/cst-web.git` → `git remote -v`. GitHub deja redirección desde el nombre viejo, pero se actualiza igual.
+2. Renombrar (con OK): `gh repo rename cst-web` → `git remote set-url origin https://github.com/Nicorrmm/cst-web.git` → `git remote -v`. GitHub deja redirección desde el nombre viejo, pero se actualiza igual.
 3. Descripción y topics: `gh repo edit --description "Sitio web de CST — Centro de Soluciones Tecnológicas (Bogotá)" --add-topic nextjs --add-topic vercel --add-topic bogota`.
 4. Vercel: sin CLI, darle a Nico la ruta del panel (proyecto `cst` → Settings → Git) para confirmar que el repo conectado es el renombrado. Con CLI: `npx vercel link` y `npx vercel env ls` (solo nombres).
 5. Push de prueba en una rama → confirmar que aparece un deploy de preview (`gh pr checks` o panel de Vercel).
@@ -23,7 +23,7 @@ Que el repo y el proyecto de Vercel tengan nombres coherentes con CST y que el d
 
 ## Comandos para Nico (PowerShell)
 ```powershell
-git clone https://github.com/ramosnicolas2707-ops/cst-web.git
+git clone https://github.com/Nicorrmm/cst-web.git
 cd cst-web
 npm install
 npm run dev

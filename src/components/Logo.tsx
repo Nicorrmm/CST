@@ -1,76 +1,89 @@
 /* =============================================================================
-   LA MARCA — CST · Centro de Soluciones Tecnológicas
+   LA MARCA — CST · Centro de Soluciones Tecnológicas · logo «Suave»
    =============================================================================
 
-   Dos piezas que casi siempre van juntas:
+   El logo es la sigla CST dibujada con UN solo trazo de esquinas redondeadas
+   (el concepto 10, «Suave», elegido el 23 de noviembre de 2026). No hay
+   símbolo aparte: la sigla es el símbolo.
 
-     · <Isotipo>  el símbolo: un cuadrado redondeado con la esquina de arriba
-                  a la derecha abierta y un punto amarillo en ella.
-     · <Marca>    el isotipo más la sigla escrita. Es lo que va en la barra de
-                  navegación y en el pie.
+     · <Marca>     el logo completo. Va en la barra de navegación y en el pie.
+     · <Compacto>  la versión cuadrada, para espacios chicos (favicon, foto
+                   de perfil). Es la misma idea apretada en un cuadrado.
 
-   EL LOGOTIPO
-   CST en Unbounded 700, con un poco de aire entre letras (0.04em). En el pie
-   va además el nombre completo, chico y en la letra de texto.
+   COLOR. Una sola tinta: negro cálido (#1C1A17) sobre claro y blanco sobre
+   oscuro. El trazo toma el color del texto (currentColor), así que basta con
+   cambiar `color` para pasar de una versión a la otra.
 
-   EL ISOTIPO
-   Un trazo de 7 sobre un cuadrado de 34 (de 7 a 41) con esquinas de radio 9.
-   La esquina superior derecha se abre, y el punto se centra sobre el eje del
-   trazo justo en la mitad de esa curva (45°). Las dos puntas quedan a la
-   misma distancia del punto, así el hueco se ve parejo arriba y a la derecha.
-
-   El trazo va en azul sobre claro y en blanco sobre tinta. El punto es
-   siempre amarillo.
-
-   La misma geometría vive en tres lugares más. Si tocas el símbolo, tócalo
-   en todos:
-     · src/app/icon.svg     el favicon
-     · src/lib/og.tsx       la imagen para compartir enlaces
-     · Marketing/cst/logo/  los archivos del logo (SVG y PNG)
+   La misma geometría vive en más lugares. Si tocas el trazo, tócalo en todos:
+     · src/app/icon.svg                el favicon (versión compacta)
+     · src/lib/og.tsx                  la imagen para compartir enlaces
+     · Marketing/cst/logo-suave/       los archivos del logo (SVG)
+     · src/app/lab/logos/conceptos.ts  la página de prueba
    ========================================================================== */
 
-/** El trazo abierto. Va de la punta de arriba a la de la derecha. */
-export const SIMBOLO_TRAZO = "M25 7H16a9 9 0 0 0-9 9v16a9 9 0 0 0 9 9h16a9 9 0 0 0 9-9V23";
-/** El punto, centrado sobre el trazo en la mitad de la esquina. */
-export const SIMBOLO_PUNTO = { cx: 38.364, cy: 9.636, r: 5.5 };
+/** El logo completo: C, S y T en un solo trazo. */
+export const LOGO = {
+  viewBox: "0 0 310 140",
+  d: "M100 20 H48 Q12 20 12 56 V84 Q12 120 48 120 H168 Q194 120 194 95 Q194 70 168 70 H158 Q132 70 132 45 Q132 20 158 20 H290 H250 V120",
+  grosor: 14,
+} as const;
 
-/* ─────────────────────────────────────────────────────────────── ISOTIPO ── */
+/** La versión compacta, cuadrada. */
+export const LOGO_COMPACTO = {
+  viewBox: "0 0 140 140",
+  d: "M44 22 H32 Q14 22 14 40 V100 Q14 118 32 118 H80 Q94 118 94 104 V84 Q94 70 80 70 H74 Q60 70 60 56 V36 Q60 22 74 22 H128 H111 V118",
+  grosor: 12,
+} as const;
 
-export function Isotipo({
+function Trazo({
+  logo,
   className = "",
-  sobreOscuro = false,
+  titulo,
 }: {
+  logo: typeof LOGO | typeof LOGO_COMPACTO;
   className?: string;
-  sobreOscuro?: boolean;
+  /** Si va solo (sin un enlace o texto que ya diga "CST"), se anuncia. */
+  titulo?: string;
 }) {
   return (
     <svg
-      viewBox="3.5 3.5 41 41"
-      aria-hidden="true"
+      viewBox={logo.viewBox}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={logo.grosor}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={className}
       focusable="false"
+      {...(titulo
+        ? { role: "img", "aria-label": titulo }
+        : { "aria-hidden": true })}
     >
-      <path
-        d={SIMBOLO_TRAZO}
-        fill="none"
-        stroke={sobreOscuro ? "var(--color-blanco)" : "var(--color-azul)"}
-        strokeWidth="7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle {...SIMBOLO_PUNTO} fill="var(--color-amarillo)" />
+      <path d={logo.d} />
     </svg>
   );
+}
+
+/* ─────────────────────────────────────────────────────────────── COMPACTO ── */
+
+export function Compacto({
+  className = "",
+  titulo,
+}: {
+  className?: string;
+  titulo?: string;
+}) {
+  return <Trazo logo={LOGO_COMPACTO} className={className} titulo={titulo} />;
 }
 
 /* ───────────────────────────────────────────────────────────────── MARCA ── */
 
 /**
- * El logo: isotipo y sigla, en una línea.
+ * El logo, en una línea.
  *
- * La sigla va escrita como texto de verdad y no dentro del SVG. Así la lee un
- * lector de pantalla, la encuentra el buscador de la página y se ajusta al
- * tamaño de letra que tenga puesto el visitante.
+ * En la barra va dentro de un enlace que ya se llama "CST – Centro de
+ * Soluciones Tecnológicas", así que el dibujo no se anuncia dos veces. En el
+ * pie va con el nombre completo escrito debajo, como texto de verdad.
  */
 export function Marca({
   className = "",
@@ -78,32 +91,31 @@ export function Marca({
   completo = false,
 }: {
   className?: string;
-  /** En el pie: trazo y sigla en blanco. */
+  /** En el pie: trazo en blanco. */
   sobreOscuro?: boolean;
-  /** Agrega el nombre completo debajo de la sigla. */
+  /** Agrega el nombre completo debajo del logo. */
   completo?: boolean;
 }) {
   return (
     <span
-      className={`flex shrink-0 items-center gap-3 ${
+      className={`flex shrink-0 flex-col items-start gap-2.5 ${
         sobreOscuro ? "text-blanco" : "text-tinta"
       } ${className}`}
     >
-      <Isotipo sobreOscuro={sobreOscuro} className="h-9 w-9 shrink-0" />
-      <span className="flex flex-col gap-1">
-        <span className="font-titulo text-[1.375rem] font-bold leading-none tracking-[0.04em]">
-          CST
+      <Trazo
+        logo={LOGO}
+        className="h-8 w-auto shrink-0"
+        titulo={completo ? "CST" : undefined}
+      />
+      {completo && (
+        <span
+          className={`text-xs leading-none ${
+            sobreOscuro ? "text-white/70" : "text-gris"
+          }`}
+        >
+          Centro de Soluciones Tecnológicas
         </span>
-        {completo && (
-          <span
-            className={`text-xs leading-none ${
-              sobreOscuro ? "text-white/70" : "text-gris"
-            }`}
-          >
-            Centro de Soluciones Tecnológicas
-          </span>
-        )}
-      </span>
+      )}
     </span>
   );
 }

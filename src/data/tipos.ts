@@ -9,14 +9,19 @@
 
 export type Plan = {
   name: string;
-  /** Precio en pesos colombianos. */
+  /** Precio en pesos colombianos. Si el plan tiene rango, es el mínimo. */
   price: number;
-  /** "unico" = se paga una vez. "mes" = se paga todos los meses. */
-  billing: "unico" | "mes";
+  /** El tope del rango, si el precio depende del proyecto (Renovación Web). */
+  hasta?: number;
+  /** "unico" = se paga una vez. "cada" = se paga por cada uno que pidas (mantenimiento). */
+  billing: "unico" | "cada";
   /** Para quién es este plan, en una línea. */
   paraQuien: string;
-  /** Cuándo lo tienes. Va en su propio renglón: es lo segundo que se mira después del precio. */
-  entrega: string;
+  /**
+   * Cuándo lo tienes. Opcional: los planes de 2027 todavía no tienen tiempos
+   * de entrega confirmados (ver PENDIENTES.md). Si no está, no se muestra.
+   */
+  entrega?: string;
   incluye: string[];
   destacado?: boolean;
 };
@@ -41,7 +46,8 @@ export type Servicio = {
   resumen: string;
   /** Los párrafos de arriba de la página. Cortos. */
   intro: string[];
-  entrega: string;
+  /** Opcional por la misma razón que Plan.entrega. */
+  entrega?: string;
   /**
    * Para quién es, y a dónde mandar al que necesita otra cosa.
    *

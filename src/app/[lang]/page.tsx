@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { servicios, desde, faqHome } from "@/data/contenido";
+import { faqHome } from "@/data/contenido";
 import { claim } from "@/data/site";
 import { meta, faqJsonLd } from "@/lib/seo";
 import { esIdioma, paramsDeIdioma, type Idioma } from "@/i18n/idiomas";
@@ -11,7 +10,8 @@ import Proyectos from "@/components/Proyectos";
 import Precios from "@/components/Precios";
 import CtaFinal from "@/components/CtaFinal";
 import Revelar from "@/components/Revelar";
-import Precio from "@/components/Precio";
+import Manifiesto from "@/components/Manifiesto";
+import Servicios from "@/components/Servicios";
 import { TituloSeccion } from "@/components/ui";
 
 export const generateStaticParams = paramsDeIdioma;
@@ -28,24 +28,26 @@ export async function generateMetadata({
     lang,
     title:
       lang === "es"
-        ? "CST · Páginas web y tiendas online en Colombia"
-        : "CST · Websites and online stores, built in Colombia",
+        ? "CST · Páginas web, tiendas online y software a medida en Colombia"
+        : "CST · Websites, online stores and custom software, built in Colombia",
     description: claim[lang],
     path: "/",
   });
 }
 
 /**
- * Home. Cinco bloques y se acabó:
- *   1. Qué hago (hero)
- *   2. Qué vendo (las cuatro tarjetas, cortitas)
- *   3. Trabajo real
- *   4. Precios
- *   5. Las dudas que frenan la compra
- *   6. Cierre
+ * Home. Una idea por pantalla, y el scroll como hilo:
+ *   1. Hero: el logo se dibuja y la promesa sube palabra por palabra
+ *   2. Manifiesto: lo que NO hacemos, enorme, encendiéndose al bajar
+ *   3. Servicios: uno a la vez, con el número pegado a la izquierda
+ *   4. Trabajo real: capturas que se abren al entrar en pantalla
+ *   5. Precios
+ *   6. Las dudas que frenan la compra
+ *   7. Cierre: un bloque negro que crece hasta ocupar todo el ancho
  *
  * Sin sección de "proceso", sin "nosotros", sin logos de tecnologías. Lo que
- * no ayuda a decidir, estorba.
+ * no ayuda a decidir, estorba. El movimiento vive en components/movimiento y
+ * en el bloque "Movimiento" de globals.css.
  */
 export default async function Home({
   params,
@@ -70,55 +72,10 @@ export default async function Home({
 
       <Hero t={t} />
 
-      {/* Qué vendo */}
-      <section className="seccion bg-niebla">
-        <div className="contenedor">
-          <Revelar>
-            <TituloSeccion
-              antetitulo={t.queHago}
-              titulo={t.queHagoTitulo}
-              bajada={t.queHagoBajada}
-            />
-          </Revelar>
-
-          <div className="mt-12 grid gap-px bg-filete sm:grid-cols-2">
-            {servicios(lang).map((s, i) => (
-              <Revelar key={s.slug} retraso={i * 60}>
-                {/* El negro no aparece de golpe: sube desde abajo como un
-                    panel (.panel-sube en globals.css). El texto se aclara
-                    detrás de él para seguir siendo legible. */}
-                <Link
-                  href={`/${lang}/servicios/${s.slug}`}
-                  className="panel-sube group flex h-full flex-col bg-blanco p-8 transition-colors duration-500 hover:text-blanco md:p-10"
-                >
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-azul">
-                    {t.servicio} {String(i + 1).padStart(2, "0")}
-                  </p>
-
-                  <h3 className="mt-4 text-2xl md:text-3xl">{s.card}</h3>
-
-                  <p className="mt-3 text-lg text-gris group-hover:text-white/70">
-                    {s.cardLine}
-                  </p>
-
-                  <p className="mt-8 flex items-baseline justify-between gap-4 border-t border-filete pt-5 group-hover:border-filete-claro">
-                    <span className="cifra text-xl font-extrabold tracking-tight">
-                      {t.desde}{" "}
-                      <Precio valor={desde(s)} />
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="text-azul transition-transform group-hover:translate-x-1"
-                    >
-                      →
-                    </span>
-                  </p>
-                </Link>
-              </Revelar>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Qué hacemos: primero lo que NO, en grande, y después los cinco
+          servicios de a uno. */}
+      <Manifiesto t={t} />
+      <Servicios lang={lang} t={t} />
 
       <Proyectos lang={lang} t={t} />
       <Precios lang={lang} t={t} />

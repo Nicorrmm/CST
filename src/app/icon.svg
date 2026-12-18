@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <!--
-    FAVICON — el símbolo de CST, el mismo de src/components/Logo.tsx y de
-    Marketing/cst/logo/svg/cst-favicon.svg.
+    FAVICON — el logo «Suave» en su versión compacta, el mismo trazo de
+    LOGO_COMPACTO en src/components/Logo.tsx.
 
-    Va sobre un cuadro azul que el logo grande no tiene. Un favicon vive en
+    Va en blanco sobre un cuadro negro cálido (#1C1A17). Un favicon vive en
     una pestaña que puede ser clara u oscura según el tema del navegador; el
-    cuadro le garantiza su propio fondo siempre, y en blanco el trazo se lee
-    en los dos casos.
+    cuadro le garantiza su propio fondo siempre, y el blanco se lee en los dos
+    casos (17.4:1).
 
-    Si cambias el símbolo, cámbialo también en Logo.tsx, en src/lib/og.tsx y
-    en Marketing/cst/logo/.
+    Si cambias el trazo, cámbialo también en Logo.tsx, en src/lib/og.tsx y en
+    Marketing/cst/logo-suave/.
   -->
-  <rect width="64" height="64" rx="14" fill="#2F5BFF"/>
-  <g transform="translate(7.27 7.27) scale(1.03)">
-    <path d="M25 7H16a9 9 0 0 0-9 9v16a9 9 0 0 0 9 9h16a9 9 0 0 0 9-9V23" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="38.364" cy="9.636" r="5.5" fill="#FFC21A"/>
+  <rect width="64" height="64" rx="14" fill="#1C1A17"/>
+  <g transform="translate(5.02 5.4) scale(0.38)">
+    <path d="M44 22 H32 Q14 22 14 40 V100 Q14 118 32 118 H80 Q94 118 94 104 V84 Q94 70 80 70 H74 Q60 70 60 56 V36 Q60 22 74 22 H128 H111 V118" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

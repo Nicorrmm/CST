@@ -140,10 +140,21 @@ export function servicioJsonLd(lang: Idioma, s: Servicio) {
     offers: s.planes.map((p) => ({
       "@type": "Offer",
       name: p.name,
-      price: precioPlano(p.price),
       // Los precios se declaran en pesos, que es la moneda en la que se
       // guardan. El dólar es una conversión de cara al visitante.
       priceCurrency: site.currency,
+      // Un plan con rango (Renovación Web) no tiene un solo precio: se
+      // declara el mínimo y el máximo, que es lo que Google sabe leer.
+      ...(p.hasta
+        ? {
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: precioPlano(p.price),
+              maxPrice: precioPlano(p.hasta),
+              priceCurrency: site.currency,
+            },
+          }
+        : { price: precioPlano(p.price) }),
       description: p.paraQuien,
       url: absoluta(`/${lang}/servicios/${s.slug}`),
     })),
