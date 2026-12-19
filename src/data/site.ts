@@ -17,11 +17,16 @@ import type { Idioma } from "@/i18n/idiomas";
  * El logotipo NO sale de aquí: el símbolo y cómo se escribe la sigla viven en
  * src/components/Logo.tsx, porque es dibujo y no dato.
  *
- * `url` y `domain` son el dominio actual, el único que tiene el sitio hoy.
- * Cuando haya dominio nuevo: cambiar los dos aquí, agregarlo en Vercel y
- * dejar el actual redirigiendo (308) al nuevo, para no perder lo que Google
- * ya registró. Sin `www`: el apex es la dirección oficial. Ver la skill
- * cst-migracion-dominio.
+ * LA DIRECCIÓN DEL SITIO vive en un solo lugar: URL_SITIO, aquí abajo. De
+ * ella salen el canonical, la imagen para compartir, los datos estructurados,
+ * los enlaces entre /es y /en, el sitemap y el robots.txt.
+ *
+ * Desde el 19-dic-2026 es https://somoscst.vercel.app, una dirección temporal
+ * mientras CST compra su dominio (estudionovaweb.com no se va a renovar).
+ * Cuando haya dominio propio: cambiar el valor por defecto de abajo (una
+ * línea), o poner NEXT_PUBLIC_SITE_URL en Vercel, agregar el dominio al
+ * proyecto y dejar las direcciones viejas redirigiendo (308) al nuevo. Sin
+ * `www`: el apex es la dirección oficial. Ver la skill cst-migracion-dominio.
  * ─────────────────────────────────────────────────────────────────────────
  */
 /**
@@ -51,11 +56,16 @@ export const INDEXAR = true;
  */
 export const ANALYTICS_ID = "G-9KZ2BE5W9J";
 
+/** Sin barra al final. NEXT_PUBLIC_SITE_URL, si existe en Vercel, manda. */
+const URL_SITIO = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://somoscst.vercel.app"
+).replace(/\/+$/, "");
+
 export const site = {
   name: "CST",
   legalName: "CST – Centro de Soluciones Tecnológicas",
-  url: "https://estudionovaweb.com",
-  domain: "estudionovaweb.com",
+  url: URL_SITIO,
+  domain: new URL(URL_SITIO).host,
 
   founder: {
     name: "Nicolás Ramos Murcia",

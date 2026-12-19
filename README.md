@@ -9,8 +9,9 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · 100% estático.
 > redes y documentos, en `Marketing/cst/logo/`. La identidad completa (colores,
 > fuentes, reglas) está en `brief-cst.md`.
 >
-> **El dominio sigue siendo `estudionovaweb.com`** hasta que CST tenga uno
-> propio. Ver la nota en `src/data/site.ts` para el cambio.
+> **Dirección temporal: `somoscst.vercel.app`** (desde el 19-dic-2026),
+> mientras CST compra su dominio; `estudionovaweb.com` no se va a renovar. La
+> dirección vive en un solo lugar, `URL_SITIO` en `src/data/site.ts`.
 
 ---
 

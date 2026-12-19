@@ -6,7 +6,7 @@ Todo dato o decisión que falta. Cada `[PENDIENTE: …]` del código debe estar 
 
 | # | Pendiente | Bloquea | Desde |
 |---|---|---|---|
-| 1 | Comprar el dominio nuevo. **Nico decidió esperar** (23-nov-2026): el sitio sigue en `estudionovaweb.com` y la Fase 1 queda en pausa | Fase 1 | 23-nov-2026 |
+| 1 | Comprar el dominio de CST. Mientras tanto (19-dic-2026) el sitio se presenta como `somoscst.vercel.app`. Al comprarlo: cambiar `URL_SITIO` en `src/data/site.ts` y agregarlo en Vercel | Fase 1 | 23-nov-2026 |
 | 3 | ¿Se conserva la versión en inglés (`/en`)? | Fase 4 | 23-nov-2026 |
 | 4 | ~~Logo~~ **Elegido el 10 · Suave** (23-nov-2026). Antes: Nico propuso **una sola línea continua que une C → S → T** (la C conecta abajo con la S, la S conecta arriba con la T), pensada para animarse dibujándose. Reemplaza al logo «Señal». Definir si la Fase 3B explora solo variaciones de esta idea | Fase 3 | 23-nov-2026 |
 | 7 | Borrar lo que queda del logo «Señal»: la carpeta `Marketing/cst/logo/` y los colores viejos (`--color-azul`, `--color-amarillo`, `--color-niebla`) que solo usa `/lab`. El sitio ya no los usa (Fase 4). **Esperando OK de Nico para borrar** | Limpieza | 23-nov-2026 |
@@ -32,6 +32,6 @@ Todo dato o decisión que falta. Cada `[PENDIENTE: …]` del código debe estar 
 
 ## Recordatorios
 
-- `estudionovaweb.com` vence el **21-sep-2027**: mantenerlo renovado y redirigiendo mínimo 1 año después de la migración.
+- `estudionovaweb.com` vence el **21-sep-2027** y **Nico decidió no renovarlo** (19-dic-2026). Hasta esa fecha sigue sirviendo el sitio; quitarlo de Vercel se decide aparte.
 - `estudionovaweb.com` tiene **reenvío de correo** (MX de Namecheap): no tocar esos registros.
 - Textos legales: `[REVISAR CON ABOGADO]` antes de publicar.
