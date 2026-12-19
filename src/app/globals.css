@@ -402,6 +402,12 @@
   display: inline-block;
 }
 
+/* La palabra se pinta desde data-p: el texto real va una sola vez, oculto
+   a la vista, para lectores de pantalla y buscadores (ver Palabras.tsx). */
+.palabra > span::before {
+  content: attr(data-p);
+}
+
 .palabras-sube .palabra {
   overflow: hidden;
 }
