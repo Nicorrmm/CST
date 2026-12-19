@@ -41,6 +41,10 @@ export const faqHome: Faq[] = [
     a: "Con saber qué vendes y a quién, ya podemos hablar. Para construir necesitamos los textos, las fotos y el logo si ya tienes uno. Si no tienes textos, los escribimos nosotros a partir de una llamada; si no tienes fotos, te decimos cuáles hacen falta antes de que gastes en un fotógrafo.",
   },
   {
+    q: "¿Cuánto se demora mi página?",
+    a: "El tiempo de entrega lo acordamos contigo en la reunión, según tu proyecto. No publicamos un plazo fijo porque depende de qué tan grande sea lo que necesitas y de cuándo tengamos tus textos y fotos; preferimos darte una fecha real.",
+  },
+  {
     q: "¿Puedo cambiar cosas yo mismo después?",
     a: "Si lo prefieres, te dejamos un panel para actualizar tu página; eso se define según lo que necesite tu negocio. Si no, nos lo pides: cada cambio puntual es un mantenimiento de $129.000, sin mensualidad, y todos los planes traen al menos uno incluido.",
     ir: { href: "/servicios/mantenimiento", label: "Ver mantenimiento" },
