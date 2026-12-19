@@ -21,7 +21,7 @@ Pasar el sitio a `centrodesolucionestecnologicas.com` sin perder posiciones en G
 3. **Vercel → proyecto `cst` → Settings → Domains**: agregar `centrodesolucionestecnologicas.com` y `www.centrodesolucionestecnologicas.com`. Apex como principal; `www` → redirect 308 al apex.
 4. Copiar los registros que muestre Vercel (A del apex y CNAME de `www`, o nameservers) y darle a Nico el paso a paso con la ruta de menú de su proveedor.
 5. **Dominio viejo**: en Vercel, editar `estudionovaweb.com` → "Redirect to" `centrodesolucionestecnologicas.com` (308 permanente; Vercel conserva la ruta). Agregar también `www.estudionovaweb.com` con el mismo redirect (hoy no tiene DNS: necesita su CNAME).
-6. **URL del sitio en el código**: hoy vive en `src/data/site.ts` (`url`, `domain`). Cambiarla ahí, o migrarla a `NEXT_PUBLIC_SITE_URL` en Production/Preview/Development si se decide. Eso alimenta canonical, `metadataBase`, sitemap, robots, OG, JSON-LD y `public/llms.txt`.
+6. **URL del sitio en el código**: vive en `URL_SITIO` de `src/data/site.ts` (de ahí salen `url` y `domain`). Cambiar ese valor por defecto, o poner `NEXT_PUBLIC_SITE_URL` en Vercel (Production/Preview/Development). Eso alimenta canonical, `metadataBase`, sitemap, robots, OG, JSON-LD y `public/llms.txt`.
 7. Deploy en preview → revisar → con OK, producción.
 8. **Search Console**: agregar propiedad de dominio nuevo (verificación por TXT), enviar `sitemap.xml` y, en la propiedad vieja, **Configuración → Cambio de dirección** hacia la nueva.
 
