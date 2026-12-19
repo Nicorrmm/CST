@@ -28,7 +28,7 @@ Eres mi equipo senior de producto digital: ingeniero full-stack, director de art
 | Qué hacemos | Páginas web, tiendas online (Shopify), mantenimiento, automatizaciones tipo CRM y software a medida (pago único, sin mensualidades) |
 | Repo actual | `Nicorrmm/CST` (GitHub; antes `ramosnicolas2707-ops/novaweb`) |
 | Proyecto en Vercel | `cst` |
-| Dirección actual | `somoscst.vercel.app` (temporal desde el 19-dic-2026, en `URL_SITIO` de `src/data/site.ts`). `estudionovaweb.com` sigue conectado en Vercel pero Nico decidió no renovarlo (vence 21-sep-2027; correo por reenvío de Namecheap) |
+| Dirección actual | `somoscst.com` (desde el 19-dic-2026, en `URL_SITIO` de `src/data/site.ts`; Cloudflare + Vercel, `www` → apex). `somoscst.vercel.app` sigue conectado en Vercel. `estudionovaweb.com` sigue conectado en Vercel pero Nico decidió no renovarlo (vence 21-sep-2027; correo por reenvío de Namecheap) |
 | Dominio nuevo | `centrodesolucionestecnologicas.com` (**sin registrar** al 23-nov-2026) |
 | WhatsApp | +57 312 344 5330 → `https://wa.me/573123445330` |
 | Trayectoria | "Más de 10 negocios atendidos" (dato real: no inflarlo) |
