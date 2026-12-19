@@ -11,6 +11,10 @@ import { Fragment, type CSSProperties } from "react";
  * un span oculto a la vista) y se salta las palabras sueltas (aria-hidden).
  * Si no, diría "Te. Hacemos. La. Página…".
  *
+ * Las palabras sueltas se pintan con CSS (::before con attr(data-p)), no como
+ * texto del HTML. Así la frase aparece UNA sola vez en el HTML: Google y
+ * cualquier programa que lea la página no ven el título repetido. Se ve igual.
+ *
  * Cada palabra recibe --i (su número) y el contenedor --n (cuántas hay). Con
  * eso el CSS decide el retraso de cada una o cuándo se aclara al hacer scroll.
  */
@@ -38,7 +42,7 @@ export default function Palabras({
           // espacio del final se pierde y las palabras quedan pegadas.
           <Fragment key={i}>
             <span className="palabra">
-              <span style={{ "--i": i } as CSSProperties}>{p}</span>
+              <span data-p={p} style={{ "--i": i } as CSSProperties} />
             </span>{" "}
           </Fragment>
         ))}
