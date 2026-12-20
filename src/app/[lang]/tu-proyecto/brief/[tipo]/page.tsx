@@ -15,9 +15,10 @@ export const dynamicParams = false;
 type Params = { lang: string; tipo: string };
 type Props = { params: Promise<Params> };
 
-export function generateStaticParams({ params }: { params: { lang: string } }) {
-  if (params.lang !== "es") return [];
-  return Object.keys(BRIEFS).map((tipo) => ({ tipo }));
+// Igual que en servicios/[slug]: se devuelven idioma y tipo juntos.
+// Solo español, así /en/tu-proyecto/brief/... da 404.
+export function generateStaticParams() {
+  return Object.keys(BRIEFS).map((tipo) => ({ lang: "es", tipo }));
 }
 
 const esSlug = (v: string): v is SlugBrief =>
