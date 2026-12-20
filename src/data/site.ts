@@ -128,9 +128,9 @@ export const condiciones: Record<
   es: [
     {
       label: "Para arrancar",
-      value: "50%",
+      value: "20%",
       detail:
-        "La otra mitad la pagas cuando el sitio está listo, antes de publicarlo.",
+        "Esa es la cuota inicial. Cómo pagas el resto lo acordamos contigo en la reunión, según tu proyecto.",
     },
     {
       label: "Cambios incluidos",
@@ -153,9 +153,9 @@ export const condiciones: Record<
   en: [
     {
       label: "To start",
-      value: "50%",
+      value: "20%",
       detail:
-        "You pay the other half when the site is ready, before it goes live.",
+        "That's the down payment. We agree with you on how to pay the rest in our first meeting, based on your project.",
     },
     {
       label: "Changes included",

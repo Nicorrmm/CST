@@ -56,6 +56,6 @@ export const faqHome: Faq[] = [
   },
   {
     q: "How does payment work?",
-    a: "50% to start and the rest on delivery. We don't charge a monthly fee: the project is yours, and maintenance is paid only when you ask for it.",
+    a: "A 20% down payment to start, and we agree with you on how to pay the rest in our first meeting, based on your project. We don't charge a monthly fee: the project is yours, and maintenance is paid only when you ask for it.",
   },
 ];
