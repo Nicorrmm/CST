@@ -86,6 +86,7 @@ export const servicios: Servicio[] = [
     planes: [
       {
         name: "Web Esencial",
+        demo: "pagina",
         price: 1890000,
         billing: "unico",
         paraQuien:
@@ -100,6 +101,7 @@ export const servicios: Servicio[] = [
       },
       {
         name: "Web Profesional",
+        demo: "pagina",
         price: 3989000,
         billing: "unico",
         paraQuien:
@@ -236,6 +238,7 @@ export const servicios: Servicio[] = [
     planes: [
       {
         name: "Tienda Online",
+        demo: "tienda",
         price: 4879000,
         billing: "unico",
         paraQuien: "Tu e-commerce listo para vender por internet.",
@@ -360,6 +363,7 @@ export const servicios: Servicio[] = [
     planes: [
       {
         name: "Software a Medida",
+        demo: "software",
         price: 4999000,
         billing: "unico",
         paraQuien: "Solo el software para tu empresa.",
@@ -377,6 +381,7 @@ export const servicios: Servicio[] = [
       },
       {
         name: "CST Pro",
+        demo: "completo",
         price: 7879000,
         billing: "unico",
         paraQuien:
@@ -503,6 +508,7 @@ export const servicios: Servicio[] = [
     planes: [
       {
         name: "Renovación Web",
+        demo: "renovacion",
         price: 1590000,
         hasta: 2590000,
         billing: "unico",
