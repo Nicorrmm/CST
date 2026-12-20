@@ -82,7 +82,7 @@ const es = {
   preguntarPorEste: "Preguntar por este",
   losPlanes: "Los planes",
   planesBajada:
-    "El 50% para arrancar, el resto contra entrega. El tiempo de entrega lo acordamos contigo en la reunión, según tu proyecto. Puedes ver los precios en pesos o en dólares.",
+    "Cuota inicial del 20% para arrancar. Cómo pagas el resto y el tiempo de entrega los acordamos contigo en la reunión, según tu proyecto. Puedes ver los precios en pesos o en dólares.",
   pagoUnico: "pago único",
   cadaUno: "cada uno",
   rangoA: "a",
@@ -224,7 +224,7 @@ const en: Textos = {
   preguntarPorEste: "Ask about this one",
   losPlanes: "The plans",
   planesBajada:
-    "50% to start, the rest on delivery. We agree on the delivery time with you in our first meeting, based on your project. You can see prices in pesos or in dollars.",
+    "A 20% down payment to start. We agree with you on how to pay the rest and on the delivery time in our first meeting, based on your project. You can see prices in pesos or in dollars.",
   pagoUnico: "one-off payment",
   cadaUno: "each",
   rangoA: "to",

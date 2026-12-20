@@ -60,6 +60,6 @@ export const faqHome: Faq[] = [
   },
   {
     q: "¿Cómo se paga?",
-    a: "El 50% para arrancar y el resto contra entrega. No cobramos mensualidad: el proyecto es tuyo, y los mantenimientos se pagan solo cuando los pides.",
+    a: "Una cuota inicial del 20% para arrancar, y cómo pagas el resto lo acordamos contigo en la reunión, según tu proyecto. No cobramos mensualidad: el proyecto es tuyo, y los mantenimientos se pagan solo cuando los pides.",
   },
 ];
