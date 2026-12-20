@@ -11,6 +11,8 @@ import Migas from "./Migas";
 import Faq from "./Faq";
 import JsonLd from "./JsonLd";
 import CtaFinal from "./CtaFinal";
+import { enlaceDemo } from "@/lib/demo";
+import { textosFormulario } from "@/i18n/formulario";
 import Revelar from "./Revelar";
 import Precio, { PrecioPlan } from "./Precio";
 
@@ -35,6 +37,7 @@ export default function PaginaServicio({
   t: Textos;
   s: Servicio;
 }) {
+  const f = textosFormulario(lang);
   const migas = [
     { name: t.inicio, path: `/${lang}` },
     { name: s.nav, path: `/${lang}/servicios/${s.slug}` },
@@ -261,14 +264,36 @@ export default function PaginaServicio({
                     <ListaSi items={p.incluye} />
                   </div>
 
-                  <Boton
-                    href={whatsapp(t.waPlan(p.name, s.card, precioDePlan(p, t.rangoA)))}
-                    externo
-                    tono={p.destacado ? "principal" : "linea"}
-                    className="mt-8 w-full"
-                  >
-                    {t.preguntarPorEste}
-                  </Boton>
+                  {/* Con demo: el botón lleva al paso a paso y WhatsApp
+                      queda de segunda opción. Ver src/lib/demo.ts. */}
+                  {p.demo ? (
+                    <>
+                      <Boton
+                        href={enlaceDemo(lang, p)}
+                        tono={p.destacado ? "principal" : "linea"}
+                        className="mt-8 w-full"
+                      >
+                        {f.quieroMiDemo}
+                      </Boton>
+                      <a
+                        href={whatsapp(t.waPlan(p.name, s.card, precioDePlan(p, t.rangoA)))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 text-center text-sm font-semibold text-gris underline underline-offset-2 transition-colors hover:text-tinta"
+                      >
+                        {f.oPreguntaPorWhatsapp}
+                      </a>
+                    </>
+                  ) : (
+                    <Boton
+                      href={whatsapp(t.waPlan(p.name, s.card, precioDePlan(p, t.rangoA)))}
+                      externo
+                      tono={p.destacado ? "principal" : "linea"}
+                      className="mt-8 w-full"
+                    >
+                      {t.preguntarPorEste}
+                    </Boton>
+                  )}
                 </div>
               </Revelar>
             ))}

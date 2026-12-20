@@ -5,6 +5,8 @@ import { precioDePlan } from "@/lib/format";
 import type { Idioma } from "@/i18n/idiomas";
 import type { Textos } from "@/i18n/textos";
 import { TituloSeccion } from "./ui";
+import { enlaceDemo } from "@/lib/demo";
+import { textosFormulario } from "@/i18n/formulario";
 import Revelar from "./Revelar";
 import Precio, { PrecioPlan } from "./Precio";
 
@@ -20,6 +22,7 @@ import Precio, { PrecioPlan } from "./Precio";
  */
 export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
   const servicios = obtenerServicios(lang);
+  const f = textosFormulario(lang);
 
   return (
     <section id="precios" className="seccion bg-suave">
@@ -123,20 +126,48 @@ export default function Precios({ lang, t }: { lang: Idioma; t: Textos }) {
                         ))}
                       </ul>
 
-                      <a
-                        href={whatsapp(
-                          t.waPlan(p.name, s.card, precioDePlan(p, t.rangoA)),
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`barrido mt-7 inline-flex rounded-full items-center justify-center px-5 py-3 text-[0.9375rem] font-semibold tracking-tight transition-colors duration-300 hover:text-blanco ${
-                          p.destacado
-                            ? "bg-acento text-blanco [--color-barrido:var(--color-acento-hondo)]"
-                            : "border border-acento text-acento [--color-barrido:var(--color-acento)]"
-                        }`}
-                      >
-                        {t.preguntarPorEste}
-                      </a>
+                      {/* Con demo: el botón lleva al paso a paso y WhatsApp
+                          queda de segunda opción. Sin demo (Mantenimiento),
+                          sigue siendo WhatsApp. Ver src/lib/demo.ts. */}
+                      {p.demo ? (
+                        <>
+                          <Link
+                            href={enlaceDemo(lang, p)}
+                            className={`barrido mt-7 inline-flex rounded-full items-center justify-center px-5 py-3 text-[0.9375rem] font-semibold tracking-tight transition-colors duration-300 hover:text-blanco ${
+                              p.destacado
+                                ? "bg-acento text-blanco [--color-barrido:var(--color-acento-hondo)]"
+                                : "border border-acento text-acento [--color-barrido:var(--color-acento)]"
+                            }`}
+                          >
+                            {f.quieroMiDemo}
+                          </Link>
+                          <a
+                            href={whatsapp(
+                              t.waPlan(p.name, s.card, precioDePlan(p, t.rangoA)),
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 text-center text-sm font-semibold text-gris underline underline-offset-2 transition-colors hover:text-tinta"
+                          >
+                            {f.oPreguntaPorWhatsapp}
+                          </a>
+                        </>
+                      ) : (
+                        <a
+                          href={whatsapp(
+                            t.waPlan(p.name, s.card, precioDePlan(p, t.rangoA)),
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`barrido mt-7 inline-flex rounded-full items-center justify-center px-5 py-3 text-[0.9375rem] font-semibold tracking-tight transition-colors duration-300 hover:text-blanco ${
+                            p.destacado
+                              ? "bg-acento text-blanco [--color-barrido:var(--color-acento-hondo)]"
+                              : "border border-acento text-acento [--color-barrido:var(--color-acento)]"
+                          }`}
+                        >
+                          {t.preguntarPorEste}
+                        </a>
+                      )}
                     </div>
                   ))}
                 </div>

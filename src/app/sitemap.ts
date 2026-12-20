@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { path: "/proyectos", priority: 0.8 },
     { path: "/contacto", priority: 0.7 },
+    { path: "/demo", priority: 0.8 },
+    { path: "/privacidad", priority: 0.2 },
   ];
 
   const conIdioma = (path: string, lang: string) =>
