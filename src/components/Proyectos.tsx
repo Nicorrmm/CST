@@ -6,14 +6,36 @@ import type { Textos } from "@/i18n/textos";
 import { TituloSeccion } from "./ui";
 import Revelar from "./Revelar";
 import Progreso from "./movimiento/Progreso";
+import VideoVitrina from "./VideoVitrina";
+import Carrusel from "./Carrusel";
 
 /**
  * Trabajo real.
  *
- * Cada proyecto se muestra con capturas de verdad del sitio en vivo, no con
- * mockups. La primera captura va grande porque es la que convence; las demás
- * van en fila abajo, cada una con su pie explicando qué está viendo.
+ * Cada proyecto se cuenta en tres tiempos, de lo que se ve a lo que hay
+ * detrás:
+ *   1. Vitrina: el recorrido en video, en computador y en celular a la vez.
+ *   2. El problema, qué hicimos y los datos que se pueden comprobar.
+ *   3. Las capturas en fila, para pasarlas con el dedo.
+ * Si el proyecto trae software interno, va después, en su propio bloque.
+ *
+ * Todo sale de capturas del sitio en vivo, no de mockups.
  */
+
+function Etiquetas({ items }: { items: string[] }) {
+  return (
+    <p className="flex flex-wrap gap-2">
+      {items.map((tec) => (
+        <span
+          key={tec}
+          className="rounded-full bg-suave px-3 py-1.5 text-xs font-semibold text-gris"
+        >
+          {tec}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 function Ficha({
   p,
@@ -24,126 +46,177 @@ function Ficha({
   indice: number;
   t: Textos;
 }) {
-  const [principal, ...resto] = p.capturas;
+  const [principal] = p.capturas;
 
   return (
     <article className="border-t border-filete pt-12 md:pt-16">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-        {/* Ficha del proyecto */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
+      {/* Encabezado: quién es y adónde ir a mirarlo */}
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gris">
             {String(indice + 1).padStart(2, "0")} · {p.servicioLabel}
           </p>
-
-          <h3 className="mt-4 text-[clamp(1.75rem,3.4vw,2.75rem)] tracking-[-0.03em]">
+          <h3 className="mt-4 text-[clamp(2rem,5vw,3.75rem)] tracking-[-0.03em]">
             {p.nombre}
           </h3>
-
           <p className="mt-2 text-sm text-gris">
             {p.sector} · {p.ciudad} · {p.anio}
           </p>
-
           <p className="mt-6 text-lg leading-relaxed">{p.resumen}</p>
+        </div>
 
-          <div className="mt-8 space-y-6">
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
-                {t.elProblema}
-              </h4>
-              <p className="mt-2 leading-relaxed text-gris">{p.problema}</p>
-            </div>
-            <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
-                {t.queLeHice}
-              </h4>
-              <p className="mt-2 leading-relaxed">{p.solucion}</p>
-            </div>
-          </div>
+        {p.url && (
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="barrido inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-acento px-6 py-3.5 font-semibold tracking-tight text-blanco transition-colors duration-300 [--color-barrido:var(--color-acento-hondo)] lg:self-end"
+          >
+            {t.verSitioEnVivo}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </div>
 
-          <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-filete pt-6">
+      {/* 1. Vitrina */}
+      <div className="mt-10 md:mt-14">
+        {p.videos ? (
+          <VideoVitrina
+            escritorio={p.videos.escritorio}
+            celular={p.videos.celular}
+            descripcion={p.videos.descripcion}
+            pausar={t.pausarVideo}
+            reproducir={t.reproducirVideo}
+          />
+        ) : (
+          principal && (
+            <Progreso modo="paso" hasta={0.45} className="marco recorte">
+              <Image
+                src={principal.src}
+                alt={principal.alt}
+                width={1389}
+                height={868}
+                priority={indice === 0}
+                sizes="100vw"
+                className="w-full"
+              />
+            </Progreso>
+          )
+        )}
+      </div>
+
+      {/* 2. El problema y lo que hicimos */}
+      <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[1fr_1fr_0.9fr] lg:gap-14">
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
+            {t.elProblema}
+          </h4>
+          <p className="mt-3 leading-relaxed text-gris">{p.problema}</p>
+        </div>
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-gris">
+            {t.queLeHice}
+          </h4>
+          <p className="mt-3 leading-relaxed">{p.solucion}</p>
+        </div>
+        <div>
+          <dl className="grid grid-cols-3 gap-4 border-t border-filete pt-5 lg:grid-cols-1 lg:gap-5 lg:border-t-0 lg:pt-0">
             {p.datos.map((d) => (
               <div key={d.label}>
                 <dt className="text-[0.6875rem] font-semibold uppercase leading-tight tracking-[0.1em] text-gris">
                   {d.label}
                 </dt>
-                <dd className="cifra mt-1.5 font-semibold tracking-tight">
+                <dd className="cifra mt-1.5 text-lg font-semibold tracking-tight">
                   {d.value}
                 </dd>
               </div>
             ))}
           </dl>
-
-          <p className="mt-8 flex flex-wrap gap-2">
-            {p.stack.map((tec) => (
-              <span
-                key={tec}
-                className="rounded-full bg-suave px-3 py-1.5 text-xs font-semibold text-gris"
-              >
-                {tec}
-              </span>
-            ))}
-          </p>
-
-          {p.url && (
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 font-semibold tracking-tight text-acento underline decoration-acento/30 decoration-2 underline-offset-4 transition-colors hover:text-acento-hondo hover:decoration-acento-hondo"
-            >
-              {t.verSitioEnVivo}
-              <span aria-hidden="true">→</span>
-            </a>
-          )}
+          <div className="mt-6">
+            <Etiquetas items={p.stack} />
+          </div>
         </div>
+      </div>
 
-        {/* Capturas */}
-        <div className="space-y-4">
-          <figure>
-            {/* La captura grande se "abre": entra recortada y un poco
-                ampliada, y mientras bajas el marco se agranda hasta mostrarla
-                entera. Es como acercarse a una vitrina. */}
-            <Progreso modo="paso" hasta={0.45} className="marco recorte">
-              <Image
-                src={principal.src}
-                alt={principal.alt}
-                width={1568}
-                height={746}
-                // Es lo primero que se ve del proyecto: vale la pena la prioridad.
-                priority={indice === 0}
-                sizes="(min-width: 1024px) 60vw, 100vw"
-                className="w-full"
-              />
-            </Progreso>
-            <figcaption className="mt-3 text-sm text-gris">
-              {principal.pie}
-            </figcaption>
-          </figure>
+      {/* 3. Las capturas en fila */}
+      <div className="mt-14 md:mt-20">
+        <Carrusel
+          capturas={p.capturas}
+          etiqueta={t.galeria(p.nombre)}
+          anterior={t.anterior}
+          siguiente={t.siguiente}
+        />
+      </div>
 
-          {resto.length > 0 && (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {resto.map((c) => (
-                <figure key={c.src}>
-                  <div className="marco">
+      {/* Software interno, si lo hay */}
+      {p.software && (
+        <div className="mt-16 rounded-[2rem] bg-suave p-6 sm:p-10 md:mt-24 lg:p-14">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+            <div>
+              <h4 className="text-[clamp(1.5rem,3vw,2.25rem)] tracking-[-0.03em]">
+                {p.software.titulo}
+              </h4>
+              <p className="mt-4 text-lg leading-relaxed">
+                {p.software.resumen}
+              </p>
+              <p className="mt-8 text-xs font-semibold uppercase tracking-[0.14em] text-gris">
+                {t.queHace}
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {p.software.funciones.map((f) => (
+                  <li key={f} className="flex gap-3 leading-snug">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-turquesa"
+                    />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <Etiquetas items={p.software.stack} />
+              </div>
+            </div>
+
+            <div>
+              {p.software.videos ? (
+                <VideoVitrina
+                  escritorio={p.software.videos.escritorio}
+                  celular={p.software.videos.celular}
+                  descripcion={p.software.videos.descripcion}
+                  pausar={t.pausarVideo}
+                  reproducir={t.reproducirVideo}
+                />
+              ) : (
+                p.software.capturas[0] && (
+                  <Progreso modo="paso" hasta={0.45} className="marco recorte bg-blanco">
                     <Image
-                      src={c.src}
-                      alt={c.alt}
-                      width={1568}
-                      height={746}
+                      src={p.software.capturas[0].src}
+                      alt={p.software.capturas[0].alt}
+                      width={1389}
+                      height={868}
                       loading="lazy"
-                      sizes="(min-width: 640px) 30vw, 100vw"
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       className="w-full"
                     />
-                  </div>
-                  <figcaption className="mt-2.5 text-sm text-gris">
-                    {c.pie}
-                  </figcaption>
-                </figure>
-              ))}
+                  </Progreso>
+                )
+              )}
+            </div>
+          </div>
+
+          {p.software.capturas.length > 1 && (
+            <div className="mt-12 md:mt-16">
+              <Carrusel
+                capturas={p.software.capturas}
+                etiqueta={t.galeriaSoftware(p.nombre)}
+                anterior={t.anterior}
+                siguiente={t.siguiente}
+              />
             </div>
           )}
         </div>
-      </div>
+      )}
     </article>
   );
 }

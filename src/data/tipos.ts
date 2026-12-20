@@ -96,4 +96,27 @@ export type Proyecto = {
   /** URL pública. `null` si todavía no está publicado. */
   url: string | null;
   capturas: Captura[];
+  /**
+   * Recorrido en video por el sitio en vivo, armado con capturas reales:
+   * uno horizontal (computador) y uno vertical (celular). Sin audio.
+   */
+  videos?: Vitrina;
+  /** El software interno que acompaña al sitio, si lo hay. */
+  software?: {
+    titulo: string;
+    resumen: string;
+    funciones: string[];
+    stack: string[];
+    /** Recorrido en video por el software, con los datos reales difuminados. */
+    videos?: Vitrina;
+    capturas: Captura[];
+  };
+};
+
+/** Un recorrido en video: horizontal (computador) y vertical (celular). Sin audio. */
+export type Vitrina = {
+  escritorio: { src: string; poster: string };
+  celular: { src: string; poster: string };
+  /** Qué se ve en los videos, para lectores de pantalla. */
+  descripcion: string;
 };

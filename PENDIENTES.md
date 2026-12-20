@@ -16,7 +16,7 @@ Todo dato o decisión que falta. Cada `[PENDIENTE: …]` del código debe estar 
 
 ## Datos que me tienes que dar
 
-- [ ] Videos originales de clientes con autorización escrita (Eclipse Perfumería, Sexta Rueda, resto)
+- [ ] Videos originales de clientes con autorización escrita (Eclipse Perfumería, resto)
 - [ ] Lista de clientes y qué se hizo para cada uno
 - [ ] Fotos tuyas y del equipo
 - [ ] Link del perfil de Google Business
