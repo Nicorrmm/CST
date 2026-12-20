@@ -55,6 +55,7 @@ const es = {
       ? "Un proyecto que puedes ir a mirar"
       : `${n} proyectos que puedes ir a mirar`,
   galeria: (nombre: string) => `Capturas de ${nombre}`,
+  galeriaSoftware: (nombre: string) => `Capturas del panel de ${nombre}`,
   anterior: "Anterior",
   siguiente: "Siguiente",
   pausarVideo: "Pausar el video",
@@ -196,6 +197,7 @@ const en: Textos = {
       ? "One project you can go and look at"
       : `${n} projects you can go and look at`,
   galeria: (nombre: string) => `Screenshots of ${nombre}`,
+  galeriaSoftware: (nombre: string) => `Screenshots of the ${nombre} admin panel`,
   anterior: "Previous",
   siguiente: "Next",
   pausarVideo: "Pause the video",

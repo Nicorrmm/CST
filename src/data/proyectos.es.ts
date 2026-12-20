@@ -90,7 +90,39 @@ export const proyectos: Proyecto[] = [
         "Equipo y turnos",
       ],
       stack: ["Next.js", "Supabase", "Shopify"],
+      videos: {
+        escritorio: {
+          src: "/proyectos/eclipse-panel-reel.mp4",
+          poster: "/proyectos/eclipse-panel-reel.jpg",
+        },
+        celular: {
+          src: "/proyectos/eclipse-panel-reel-celular.mp4",
+          poster: "/proyectos/eclipse-panel-reel-celular.jpg",
+        },
+        descripcion:
+          "Recorrido por el panel de gestión de Eclipse Perfumería en computador y en celular: la entrada, la venta en el local, el tablero de personas que preguntaron, los ingresos y egresos, y las referencias. Los nombres y montos reales están difuminados.",
+      },
       capturas: [
+        {
+          src: "/proyectos/eclipse-panel-venta.jpg",
+          alt: "Pantalla Venta en el local del panel: buscador por casa o referencia, la venta en curso, la clienta y los medios de pago efectivo, Nequi, Daviplata, datáfono, transferencia y Addi.",
+          pie: "La venta en el local: buscas el perfume, eliges cómo paga y listo.",
+        },
+        {
+          src: "/proyectos/eclipse-panel-leads.jpg",
+          alt: "Tablero de leads del panel con columnas Nuevo, Contactado, Interesado, Cotizado, Ganado y Perdido. Los nombres de las personas y los montos están difuminados.",
+          pie: "Quien preguntó y no ha comprado queda en un tablero, para que nadie se quede sin respuesta.",
+        },
+        {
+          src: "/proyectos/eclipse-panel-finanzas.jpg",
+          alt: "Pantalla Ingresos y egresos del panel: estado de resultados del mes comparado con el mes anterior, flujo de caja por semana y botones de cierre de caja y exportar ventas.",
+          pie: "Cuánto entra, cuánto sale y cuánto queda, con el cierre de caja a un clic.",
+        },
+        {
+          src: "/proyectos/eclipse-panel-referencias.jpg",
+          alt: "Pantalla Referencias del panel: qué porcentaje de referencias genera la mayoría de las ventas, el capital dormido y el pedido sugerido al proveedor.",
+          pie: "El inventario dice qué rota, qué no y qué pedirle al proveedor.",
+        },
         {
           src: "/proyectos/eclipse-panel-entrada.jpg",
           alt: "Pantalla de entrada del panel de gestión de Eclipse Perfumería, con el logo de la marca y el aviso de acceso solo para el equipo.",

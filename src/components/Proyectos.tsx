@@ -178,13 +178,21 @@ function Ficha({
               </div>
             </div>
 
-            <div className="space-y-4">
-              {p.software.capturas.map((c) => (
-                <figure key={c.src}>
+            <div>
+              {p.software.videos ? (
+                <VideoVitrina
+                  escritorio={p.software.videos.escritorio}
+                  celular={p.software.videos.celular}
+                  descripcion={p.software.videos.descripcion}
+                  pausar={t.pausarVideo}
+                  reproducir={t.reproducirVideo}
+                />
+              ) : (
+                p.software.capturas[0] && (
                   <Progreso modo="paso" hasta={0.45} className="marco recorte bg-blanco">
                     <Image
-                      src={c.src}
-                      alt={c.alt}
+                      src={p.software.capturas[0].src}
+                      alt={p.software.capturas[0].alt}
                       width={1389}
                       height={868}
                       loading="lazy"
@@ -192,11 +200,21 @@ function Ficha({
                       className="w-full"
                     />
                   </Progreso>
-                  <figcaption className="mt-3 text-sm text-gris">{c.pie}</figcaption>
-                </figure>
-              ))}
+                )
+              )}
             </div>
           </div>
+
+          {p.software.capturas.length > 1 && (
+            <div className="mt-12 md:mt-16">
+              <Carrusel
+                capturas={p.software.capturas}
+                etiqueta={t.galeriaSoftware(p.nombre)}
+                anterior={t.anterior}
+                siguiente={t.siguiente}
+              />
+            </div>
+          )}
         </div>
       )}
     </article>

@@ -90,7 +90,39 @@ export const proyectos: Proyecto[] = [
         "Staff and shifts",
       ],
       stack: ["Next.js", "Supabase", "Shopify"],
+      videos: {
+        escritorio: {
+          src: "/proyectos/eclipse-panel-reel.mp4",
+          poster: "/proyectos/eclipse-panel-reel.jpg",
+        },
+        celular: {
+          src: "/proyectos/eclipse-panel-reel-celular.mp4",
+          poster: "/proyectos/eclipse-panel-reel-celular.jpg",
+        },
+        descripcion:
+          "A walk through the Eclipse Perfumería management panel on desktop and on a phone: sign-in, in-store sales, the board of people who asked, income and expenses, and stock references. Real names and amounts are blurred.",
+      },
       capturas: [
+        {
+          src: "/proyectos/eclipse-panel-venta.jpg",
+          alt: "In-store sale screen of the panel: search by brand or reference, the current sale, the customer and the payment options cash, Nequi, Daviplata, card terminal, bank transfer and Addi.",
+          pie: "In-store sales: find the perfume, pick how they pay, done.",
+        },
+        {
+          src: "/proyectos/eclipse-panel-leads.jpg",
+          alt: "Leads board in the panel with the columns New, Contacted, Interested, Quoted, Won and Lost. People's names and amounts are blurred.",
+          pie: "Anyone who asked and hasn't bought sits on a board, so nobody is left without an answer.",
+        },
+        {
+          src: "/proyectos/eclipse-panel-finanzas.jpg",
+          alt: "Income and expenses screen of the panel: this month's income statement compared with last month, weekly cash flow, and buttons to close the till and export sales.",
+          pie: "What comes in, what goes out and what's left, with the till closed in one click.",
+        },
+        {
+          src: "/proyectos/eclipse-panel-referencias.jpg",
+          alt: "Stock references screen of the panel: which share of references brings in most sales, stock that isn't moving, and the suggested order for the supplier.",
+          pie: "Stock that tells you what sells, what doesn't and what to order.",
+        },
         {
           src: "/proyectos/eclipse-panel-entrada.jpg",
           alt: "Sign-in screen of the Eclipse Perfumería management panel, with the brand logo and a notice that access is for the team only.",
