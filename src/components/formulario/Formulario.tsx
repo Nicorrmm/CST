@@ -723,7 +723,6 @@ function Revision({
           );
         })}
       </div>
-      <p className="sr-only">{def.titulo}</p>
     </div>
   );
 }

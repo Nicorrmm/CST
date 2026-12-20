@@ -52,7 +52,7 @@ export function DemoFormulario({
           <div className="mb-8 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-suave px-5 py-4">
             <span className="text-sm text-gris">{t.planElegido}:</span>
             <span className="font-semibold text-tinta">{plan.nombre}</span>
-            <span className="text-sm text-gris">· {t.demoQueVeras[plan.tipo]}.</span>
+            <span className="w-full text-sm text-gris">{t.demoQueVeras[plan.tipo]}.</span>
             <span className="w-full text-sm text-gris">{t.cambiarlo}</span>
           </div>
         )
