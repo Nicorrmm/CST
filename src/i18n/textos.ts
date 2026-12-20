@@ -44,13 +44,22 @@ const es = {
 
   /* ── Proyectos ─────────────────────────────────────────────────────── */
   proyectosAntetitulo: "Trabajo real",
-  proyectosTitulo: "Sitios que están andando",
+  proyectosTitulo: "Proyectos que están andando",
   proyectosBajada:
-    "Capturas de los sitios en vivo. Nada de mockups bonitos que nunca existieron.",
+    "Capturas y recorridos de los sitios en vivo. Nada de mockups bonitos que nunca existieron.",
   elProblema: "El problema",
   queLeHice: "Qué le hicimos",
   verSitioEnVivo: "Ver el sitio en vivo",
-  proyectosH1: (n: number) => `${n} proyectos que puedes ir a mirar`,
+  proyectosH1: (n: number) =>
+    n === 1
+      ? "Un proyecto que puedes ir a mirar"
+      : `${n} proyectos que puedes ir a mirar`,
+  galeria: (nombre: string) => `Capturas de ${nombre}`,
+  anterior: "Anterior",
+  siguiente: "Siguiente",
+  pausarVideo: "Pausar el video",
+  reproducirVideo: "Reproducir el video",
+  queHace: "Qué hace",
   proyectosIntro:
     "Estas son capturas de los sitios funcionando, no maquetas. Si quieres ver alguno en vivo o hablar con el cliente, pídenoslo.",
   proyectosUnoAUno: "Uno por uno",
@@ -176,13 +185,22 @@ const en: Textos = {
 
   /* ── Proyectos ─────────────────────────────────────────────────────── */
   proyectosAntetitulo: "Real work",
-  proyectosTitulo: "Sites that are live right now",
+  proyectosTitulo: "Projects that are live right now",
   proyectosBajada:
-    "Screenshots of the actual sites. No pretty mockups of things that never existed.",
+    "Screenshots and walk-throughs of the actual sites. No pretty mockups of things that never existed.",
   elProblema: "The problem",
   queLeHice: "What we built",
   verSitioEnVivo: "Visit the live site",
-  proyectosH1: (n: number) => `${n} projects you can go and look at`,
+  proyectosH1: (n: number) =>
+    n === 1
+      ? "One project you can go and look at"
+      : `${n} projects you can go and look at`,
+  galeria: (nombre: string) => `Screenshots of ${nombre}`,
+  anterior: "Previous",
+  siguiente: "Next",
+  pausarVideo: "Pause the video",
+  reproducirVideo: "Play the video",
+  queHace: "What it does",
   proyectosIntro:
     "These are screenshots of working sites, not mockups. If you want to see one live or talk to the client, just ask.",
   proyectosUnoAUno: "One by one",

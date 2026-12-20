@@ -3,11 +3,13 @@ import type { Proyecto } from "./tipos";
 /**
  * Trabajo real, en español. La traducción vive en proyectos.en.ts.
  *
- * Las capturas de /public/proyectos son pantallazos de los sitios en vivo,
- * tomados el 6 de septiembre de 2026. Si cambias una captura, cambia también
- * su `alt`: el alt describe la imagen, no el proyecto.
+ * Las capturas de /public/proyectos son pantallazos de la tienda en vivo,
+ * tomados el 19 de diciembre de 2026. Los videos están armados con esas
+ * mismas capturas. Si cambias una captura, cambia también su `alt`: el alt
+ * describe la imagen, no el proyecto.
  *
- * Regla de esta lista: solo entra lo que se puede verificar mirando el sitio.
+ * Regla de esta lista: solo entra lo que se puede verificar mirando el sitio
+ * (o, para el software interno, lo que hace hoy en producción).
  */
 export const proyectos: Proyecto[] = [
   {
@@ -17,83 +19,84 @@ export const proyectos: Proyecto[] = [
     ciudad: "Bogotá, Colombia",
     anio: 2026,
     servicio: "tiendas-online",
-    servicioLabel: "Tienda online",
+    servicioLabel: "Tienda online y software a medida",
     resumen:
-      "Tienda online de perfumería con pago en cuotas, catálogo por familia y género, y asesoría por WhatsApp.",
+      "Tienda online de perfumería con pago en cuotas, catálogo por colección y asesoría por WhatsApp, más el software con el que manejan el local.",
     problema:
       "Vendían por Instagram y WhatsApp. Cada pedido se armaba a mano en el chat y no había forma de que alguien comprara solo, de noche o un domingo.",
     solucion:
-      "Tienda completa con pasarela de pago y cuotas con Addi, catálogo dividido en diez categorías, reseñas de clientes reales y una imagen de la colección donde tocas cada frasco y te lleva al producto. El botón de WhatsApp sigue ahí para quien prefiere que lo asesoren.",
+      "Una tienda completa: carrito, cuotas con Addi en cada producto, colecciones para mujer, hombre y unisex, sets de regalo, una foto de la colección donde tocas cada frasco y te muestra el producto, y la fecha estimada de entrega en cada ficha. El botón de WhatsApp sigue ahí para quien prefiere que lo asesoren.",
     datos: [
       { label: "Pago en cuotas", value: "Addi" },
-      { label: "Categorías", value: "10" },
       { label: "Entrega", value: "Toda Colombia" },
+      { label: "Tienda física", value: "Bogotá" },
     ],
     stack: ["Shopify", "Liquid", "Addi", "WhatsApp Business"],
-    // La tienda está protegida con contraseña mientras terminan de cargar
-    // inventario. Cuando salga a producción, pon aquí el dominio público.
-    url: null,
+    url: "https://eclipseperfumeria.com",
+    videos: {
+      escritorio: {
+        src: "/proyectos/eclipse-reel.mp4",
+        poster: "/proyectos/eclipse-reel.jpg",
+      },
+      celular: {
+        src: "/proyectos/eclipse-reel-celular.mp4",
+        poster: "/proyectos/eclipse-reel-celular.jpg",
+      },
+      descripcion:
+        "Recorrido por la tienda de Eclipse Perfumería en computador y en celular: la portada del perfume Imagination, la foto de la colección con puntos para tocar, los sets de regalo, el catálogo Inspirados Mujer y la ficha del perfume Lost Cherry.",
+    },
     capturas: [
       {
-        src: "/proyectos/eclipse-producto.jpg",
-        alt: "Ficha del perfume Amber Oud Gold Edition en Eclipse Perfumería: foto del frasco con su estuche, precio de $120.000, la opción de pagarlo en 3 cuotas con Addi y una línea de tiempo de entrega de tres pasos.",
-        pie: "La ficha de producto dice el precio, las cuotas y cuándo llega. Sin tener que preguntar.",
+        src: "/proyectos/eclipse-portada.jpg",
+        alt: "Portada de Eclipse Perfumería: el frasco del perfume Imagination con bergamota, naranja y jengibre, el titular Para él, Imagination, Cítricos, Jengibre, Té negro, y el botón Cómpralo ahora.",
+        pie: "La portada es una vitrina: un perfume, sus notas y un botón para comprarlo.",
       },
       {
-        src: "/proyectos/eclipse-hero.jpg",
-        alt: "Portada de Eclipse Perfumería con la campaña de Amor y Amistad: dos perfumes sobre un fondo de rosas rojas y el botón Descubre los dúos perfectos.",
-        pie: "La portada cambia por campaña. Ellos la editan solos, sin llamarnos.",
-      },
-      {
-        src: "/proyectos/eclipse-shoppable.jpg",
-        alt: "Sección Conoce la esencia de la colección: una foto de varios frascos de perfume con puntos blancos encima; al tocar un punto aparece a la derecha la tarjeta del producto con precio y botón de añadir al carrito.",
+        src: "/proyectos/eclipse-toca-cada-punto.jpg",
+        alt: "Sección de la tienda con una foto de varios frascos de perfume sobre fondo oscuro y puntos blancos encima; a la derecha, la tarjeta del perfume Lost Cherry con su precio y el botón Añadir al carrito.",
         pie: "Tocas un frasco en la foto y aparece su precio. Se compra sin salir de ahí.",
       },
       {
+        src: "/proyectos/eclipse-coleccion.jpg",
+        alt: "Bloque de colección con la imagen Huele irresistible, Odyssey Dubai Chocolate, Pistacho y Chocolate, y al lado una cuadrícula de perfumes de Yves Saint Laurent con precio y botón de añadir al carrito.",
+        pie: "Cada colección tiene su propia imagen de campaña y sus productos al lado.",
+      },
+      {
+        src: "/proyectos/eclipse-sets.jpg",
+        alt: "Sección Sets de fragancias exclusivas con el botón Ver sets y una foto de cuatro frascos de perfume sobre una caja naranja.",
+        pie: "Sets armados para regalar, con su propia sección.",
+      },
+      {
         src: "/proyectos/eclipse-catalogo.jpg",
-        alt: "Grilla de productos de la colección de nicho con perfumes de Ariana Grande y Burberry, cada uno con marca, nombre, precio y botón de añadir al carrito.",
-        pie: "El catálogo carga rápido y cada tarjeta se puede comprar de una.",
+        alt: "Catálogo Inspirados Mujer con 224 productos, filtro por precio y orden por más vendidos; cada tarjeta muestra el perfume, su precio y el pago en 3 cuotas con Addi.",
+        pie: "El catálogo se filtra y se ordena, y cada tarjeta ya dice cuánto queda la cuota.",
       },
       {
-        src: "/proyectos/eclipse-resenas.jpg",
-        alt: "Sección Experiencias que enamoran con tarjetas de reseñas de clientes de Bogotá, cada una con estrellas, el comentario y el nombre de quien lo escribió.",
-        pie: "Reseñas de clientes de verdad, con nombre y ciudad.",
+        src: "/proyectos/eclipse-producto.jpg",
+        alt: "Ficha del perfume Lost Cherry: fotos del frasco y su caja, precio de $80.000, el botón Añadir al carrito y una línea de entrega estimada de tres pasos: hoy, mañana y de 2 a 5 días.",
+        pie: "La ficha dice el precio y cuándo llega. Sin tener que preguntar.",
       },
     ],
-  },
-  {
-    slug: "sexta-rueda",
-    nombre: "Sexta Rueda",
-    sector: "Repuestos para tractomula y bus",
-    ciudad: "Bogotá, Colombia",
-    anio: 2026,
-    servicio: "paginas-web",
-    servicioLabel: "Página web con catálogo",
-    resumen:
-      "Catálogo de repuestos pesados con buscador por referencia y cotización por WhatsApp.",
-    problema:
-      "El comprador de un repuesto no busca por nombre bonito: busca por la referencia exacta o por el modelo del camión. Si no la encuentra en treinta segundos, llama a otro proveedor.",
-    solucion:
-      "Buscador que entiende referencias y modelos, seis categorías armadas alrededor de las fallas que sacan un camión de la ruta, y un carrito que en vez de cobrar arma la cotización y la manda por WhatsApp.",
-    datos: [
-      { label: "Categorías", value: "6" },
-      { label: "Búsqueda", value: "Por referencia o modelo" },
-      { label: "Cierre", value: "Cotización por WhatsApp" },
-    ],
-    stack: ["Astro", "TypeScript", "WhatsApp Business"],
-    // Todavía en desarrollo local. Cuando se publique, pon el dominio aquí.
-    url: null,
-    capturas: [
-      {
-        src: "/proyectos/sextarueda-hero.jpg",
-        alt: "Portada de Sexta Rueda sobre fondo negro con franjas rojas: el titular El repuesto que para tu mula aquí sí está, un buscador de referencias arriba y el menú de categorías de repuestos.",
-        pie: "El buscador es lo primero que ves. Es lo único que el cliente quiere.",
-      },
-      {
-        src: "/proyectos/sextarueda-categorias.jpg",
-        alt: "Grilla de seis categorías de repuestos —kits de embrague, amortiguadores, dirección, suspensión, filtros y frenos— cada una con su ícono en negro, una descripción corta y el número de referencias disponibles.",
-        pie: "Seis categorías, no cuarenta. Las que de verdad paran un camión.",
-      },
-    ],
+    software: {
+      titulo: "Y por dentro: el panel de gestión",
+      resumen:
+        "Un software hecho a la medida del local, conectado a la tienda online. Las asesoras venden desde el celular y las reglas de precio por mayor y VIP se aplican solas.",
+      funciones: [
+        "Vender en el local, con el precio por mayor y VIP calculado solo",
+        "Inventario y rotación de cada referencia",
+        "Cierre de caja",
+        "Clientas y programa VIP",
+        "Seguimiento de quien preguntó y todavía no compra",
+        "Equipo y turnos",
+      ],
+      stack: ["Next.js", "Supabase", "Shopify"],
+      capturas: [
+        {
+          src: "/proyectos/eclipse-panel-entrada.jpg",
+          alt: "Pantalla de entrada del panel de gestión de Eclipse Perfumería, con el logo de la marca y el aviso de acceso solo para el equipo.",
+          pie: "Solo entra el equipo de Eclipse, cada persona con su cuenta.",
+        },
+      ],
+    },
   },
 ];

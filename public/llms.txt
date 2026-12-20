@@ -51,8 +51,7 @@ All prices are one-off payments and include neither domain nor hosting.
 
 ## Trabajo publicado / Published work
 
-- **Eclipse Perfumería** (Bogotá, 2026) — tienda online de perfumería en Shopify, con pago en cuotas por Addi, diez categorías, secciones comprables y reseñas de clientes.
-- **Sexta Rueda** (Bogotá, 2026) — catálogo de repuestos para tractomula y bus en Astro, con buscador por referencia y carrito que arma la cotización y la envía por WhatsApp.
+- **Eclipse Perfumería** (Bogotá, 2026) — tienda online de perfumería en Shopify (https://eclipseperfumeria.com), con pago en cuotas por Addi, colecciones, sets de regalo y fecha estimada de entrega en cada producto; más un panel de gestión a medida (Next.js y Supabase) para vender en el local, llevar inventario, caja, clientas VIP y seguimiento de interesados.
 
 ## Contacto / Contact
 

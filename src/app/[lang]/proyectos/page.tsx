@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: Props) {
     title: textos(lang).trabajoReal,
     description:
       lang === "es"
-        ? "Sitios que están andando: una tienda de perfumería con pago en cuotas y un catálogo de repuestos pesados con cotización por WhatsApp. Con capturas de verdad."
-        : "Sites that are live: a perfume store with instalment payments and a heavy-vehicle parts catalogue that quotes over WhatsApp. With real screenshots.",
+        ? "Trabajo que está andando: la tienda online de Eclipse Perfumería, con pago en cuotas, y el software con el que manejan su local. Con capturas y videos de verdad."
+        : "Work that is live: the Eclipse Perfumería online store, with instalment payments, and the software they use to run their shop. With real screenshots and videos.",
     path: "/proyectos",
   });
 }

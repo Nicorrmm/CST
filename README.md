@@ -85,8 +85,8 @@ entran todavía.
 |---|---|
 | ~~Nombre definitivo~~ | CST – Centro de Soluciones Tecnológicas, desde el 20 de octubre de 2026. |
 | ~~Precios de rediseño~~ | Confirmados el 7 de septiembre de 2026: $950.000 y $2.100.000. |
-| **URLs de los proyectos** | `src/data/proyectos.es.ts` y `.en.ts` → campo `url`, hoy en `null` en los dos. Eclipse está protegida con contraseña y Sexta Rueda solo corre en local. |
-| **Catálogo de Sexta Rueda** | Falta agregar esa captura cuando el sitio tenga fotos de producto reales (hoy son cuadros grises). |
+| ~~URLs de los proyectos~~ | Eclipse ya es pública (https://eclipseperfumeria.com) desde diciembre de 2026. Sexta Rueda salió de la web el 19 de diciembre de 2026, a pedido de Nico. |
+| **Capturas del panel de Eclipse** | Hoy solo está la pantalla de entrada. Las demás se agregan en `software.capturas` de `src/data/proyectos.*.ts`, con todo dato real difuminado. |
 
 ---
 
