@@ -26,7 +26,8 @@ Todo dato o decisión que falta. Cada `[PENDIENTE: …]` del código debe estar 
 - [x] ~~Frase del manifiesto "No hacemos apps…"~~ Ahora dice "No hacemos apps para celular, ni logos, ni manejo de redes sociales", para no contradecir Software a medida (18-dic-2026)
 - [x] ~~Extras viejos y cuotas con Addi~~ Quedan fuera: no tienen precio en la hoja 2027 (18-dic-2026)
 - [ ] Correo oficial de CST (el de NovaWeb se quitó del sitio; mientras tanto el contacto es solo WhatsApp). Va en `src/data/site.ts` → `contact.email`
-- [ ] NIT o cédula del responsable de datos (política de datos personales)
+- [ ] NIT o cédula del responsable de datos (política de datos personales) — ya existe la página `/privacidad` (fase 12) sin ese número; si el abogado dice que va, se agrega ahí
+- [ ] Correo de CST en la política de datos: `/privacidad` lo muestra solo cuando `contact.email` tenga valor. El de empresa es estoes.cst@gmail.com; ponerlo en `site.ts` también lo muestra en el pie y en contacto, así que se decide con Valentina (marca)
 - [ ] Confirmar: ¿el dominio es del cliente? (sección "Por qué CST"). El código sí: la hoja 2027 dice que el cliente recibe acceso al repositorio y puede irse cuando quiera
 
 ## Recordatorios
@@ -35,3 +36,5 @@ Todo dato o decisión que falta. Cada `[PENDIENTE: …]` del código debe estar 
 - `estudionovaweb.com` vence el **21-sep-2027** y **Nico decidió no renovarlo** (19-dic-2026). Hasta esa fecha sigue sirviendo el sitio; quitarlo de Vercel se decide aparte.
 - `estudionovaweb.com` tiene **reenvío de correo** (MX de Namecheap): no tocar esos registros.
 - Textos legales: `[REVISAR CON ABOGADO]` antes de publicar.
+- **Formularios en la web (fase 12, 20-dic-2026)**: demo gratis en `/demo`, briefs en `/es/tu-proyecto/brief/…`, datos del negocio en `/es/tu-proyecto/datos`. Para que las respuestas lleguen a Google faltan pasos de Nico en su cuenta: hoja + Apps Script + clave, Turnstile en Cloudflare y 4 variables en Vercel. Paso a paso en `docs/FORMULARIOS.md`. Mientras tanto, al enviar, el cliente ve la opción de mandar sus respuestas por WhatsApp.
+- La política de datos (`/privacidad`) es `[REVISAR CON ABOGADO]`: primera versión en lenguaje sencillo.
