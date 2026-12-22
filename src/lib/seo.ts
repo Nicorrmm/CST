@@ -30,8 +30,9 @@ const alternativas = (path: string) => {
   for (const l of IDIOMAS) {
     languages[LOCALE[l]] = absoluta(path === "/" ? `/${l}` : `/${l}${path}`);
   }
-  // x-default es a dónde manda Google a quien no encaja en ningún idioma.
-  languages["x-default"] = absoluta("/es");
+  // x-default es a dónde manda Google a quien no encaja en ningún idioma:
+  // la MISMA página en español, no la portada. Antes todas apuntaban a /es.
+  languages["x-default"] = absoluta(path === "/" ? "/es" : `/es${path}`);
   return languages;
 };
 
