@@ -74,7 +74,7 @@ export const ANALYTICS_ID = "G-9KZ2BE5W9J";
  * Vacía, la pantalla de "Listo" no muestra la agenda y todo sigue como antes:
  * la cita se cuadra por WhatsApp. Ver PENDIENTES.md.
  */
-export const AGENDA_URL: string = "";
+export const AGENDA_URL: string = "https://calendar.app.google/awMHdjKdT56SCoHH9";
 
 /**
  * Revisa AGENDA_URL y dice cómo mostrarla.
