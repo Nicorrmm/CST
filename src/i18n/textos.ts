@@ -27,6 +27,20 @@ const es = {
   navPrincipal: "Principal",
   trabajoReal: "Trabajo real",
   contacto: "Contacto",
+  demoGratis: "Demo gratis",
+  quieroMiDemo: "Quiero mi demo gratis",
+
+  /* ── Bloque del demo gratis (home y páginas de servicio) ───────────── */
+  bloqueDemoSello: "Gratis · sin compromiso",
+  bloqueDemoTitulo: "Mira cómo quedaría tu proyecto antes de pagar un peso",
+  bloqueDemoBajada:
+    "Nos cuentas de tu negocio en un formulario corto y te armamos una muestra con tu marca. La ves con nosotros en una cita que agendas tú. Si te gusta, seguimos. Si no, no pagas nada.",
+  bloqueDemoPasos: [
+    { titulo: "Cuéntanos de tu negocio", texto: "Un formulario de unos 8 minutos. Sin precios." },
+    { titulo: "Te armamos tu demo", texto: "Con tu logo, tus colores y el estilo que elegiste." },
+    { titulo: "Agenda tu cita y míralo", texto: "Escoges el día y la hora al terminar el formulario." },
+  ],
+  bloqueDemoNota: "No pedimos tarjeta ni pagos para el demo.",
 
   /* ── Hero ──────────────────────────────────────────────────────────── */
   heroBadge: "Bogotá · Trabajamos para LATAM y Estados Unidos",
@@ -169,6 +183,19 @@ const en: Textos = {
   navPrincipal: "Main",
   trabajoReal: "Real work",
   contacto: "Contact",
+  demoGratis: "Free demo",
+  quieroMiDemo: "Get my free demo",
+
+  bloqueDemoSello: "Free · no commitment",
+  bloqueDemoTitulo: "See how your project would look before you pay a cent",
+  bloqueDemoBajada:
+    "You tell us about your business in a short form and we build a preview with your brand. You see it with us in a meeting you book yourself. If you like it, we keep going. If not, you pay nothing.",
+  bloqueDemoPasos: [
+    { titulo: "Tell us about your business", texto: "A form of about 8 minutes. No prices." },
+    { titulo: "We build your demo", texto: "With your logo, your colors and the style you picked." },
+    { titulo: "Book your meeting and see it", texto: "You pick the day and time when you finish the form." },
+  ],
+  bloqueDemoNota: "No card or payment needed for the demo.",
 
   /* ── Hero ──────────────────────────────────────────────────────────── */
   heroBadge: "Bogotá · We work across LATAM and the US",

@@ -11,6 +11,7 @@ import Migas from "./Migas";
 import Faq from "./Faq";
 import JsonLd from "./JsonLd";
 import CtaFinal from "./CtaFinal";
+import DemoGratis from "./DemoGratis";
 import { enlaceDemo } from "@/lib/demo";
 import { textosFormulario } from "@/i18n/formulario";
 import Revelar from "./Revelar";
@@ -327,6 +328,10 @@ export default function PaginaServicio({
           </Revelar>
         </div>
       </section>
+
+      {/* El demo gratis, solo donde hay algo nuevo que mostrar (no en
+          Mantenimiento). */}
+      {s.planes.some((p) => p.demo) && <DemoGratis lang={lang} t={t} />}
 
       {/* Las dudas que quedan */}
       <section className="seccion">

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { meta, migasJsonLd } from "@/lib/seo";
+import { meta, migasJsonLd, demoJsonLd } from "@/lib/seo";
 import { esIdioma, paramsDeIdioma, type Idioma } from "@/i18n/idiomas";
 import { textos } from "@/i18n/textos";
 import { textosFormulario } from "@/i18n/formulario";
@@ -8,7 +8,6 @@ import { planesConDemo } from "@/lib/demo";
 import { whatsapp } from "@/data/site";
 import Migas from "@/components/Migas";
 import JsonLd from "@/components/JsonLd";
-import { Antetitulo } from "@/components/ui";
 import { DemoFormulario } from "@/components/formulario/DemoFormulario";
 
 export const generateStaticParams = paramsDeIdioma;
@@ -54,18 +53,46 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <JsonLd data={migasJsonLd(migas)} />
+      <JsonLd data={demoJsonLd(lang, f.demoMetaTitulo, f.demoMetaDescripcion)} />
       <Migas items={migas} etiqueta={t.ruta} />
 
-      <section className="contenedor pt-10 pb-14 md:pt-14 md:pb-20">
-        <Antetitulo>{f.demoAntetitulo}</Antetitulo>
-        <h1 className="max-w-4xl text-[clamp(1.75rem,5.5vw,3.25rem)]">{f.demoH1}</h1>
-        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-gris">{f.demoBajada}</p>
-        <a
-          href="#formulario"
-          className="barrido mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-acento px-7 py-3.5 text-[0.9375rem] font-semibold tracking-tight text-blanco transition-colors duration-300 [--color-barrido:var(--color-acento-hondo)]"
-        >
-          {f.demoEmpieza} ↓
-        </a>
+      {/* La portada del demo: el mismo brillo de colores del inicio, para
+          que se sienta como una invitación y no como un trámite. */}
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden="true" className="aurora">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="contenedor pt-10 pb-16 md:pt-14 md:pb-24">
+          <p className="inline-flex items-center gap-2 rounded-full bg-menta px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-tinta">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-tinta" />
+            {f.demoAntetitulo}
+          </p>
+          <h1 className="mt-6 max-w-4xl text-[clamp(2rem,6vw,3.75rem)] leading-[1.06] tracking-[-0.04em]">
+            {f.demoH1}
+          </h1>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-gris md:text-xl">{f.demoBajada}</p>
+
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {f.demoSellos.map((sello) => (
+              <li
+                key={sello}
+                className="inline-flex items-center gap-2 rounded-full bg-blanco/80 px-4 py-2 text-sm font-semibold ring-1 ring-filete backdrop-blur"
+              >
+                <span aria-hidden="true" className="text-menta">✓</span>
+                {sello}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#formulario"
+            className="barrido mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-acento px-8 py-4 text-base font-semibold tracking-tight text-blanco transition-colors duration-300 [--color-barrido:var(--color-acento-hondo)]"
+          >
+            {f.demoEmpieza} ↓
+          </a>
+        </div>
       </section>
 
       <section className="bg-suave py-16 md:py-24">
