@@ -1,7 +1,10 @@
 node_modules
 .next
 out
-.env*.local
+# Cualquier archivo de claves (.env, .env.local, .env.production...).
+# Solo la plantilla vacía sí va al repositorio.
+.env*
+!.env.example
 .vercel
 next-env.d.ts
 *.tsbuildinfo
