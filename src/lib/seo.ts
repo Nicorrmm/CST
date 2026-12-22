@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site, claim } from "@/data/site";
 import type { Servicio } from "@/data/tipos";
+import { servicios } from "@/data/contenido";
 import { IDIOMAS, LOCALE, type Idioma } from "@/i18n/idiomas";
 import { precioPlano } from "./format";
 
@@ -82,10 +83,46 @@ export function negocioJsonLd(lang: Idioma) {
     telephone: site.contact.phone,
     priceRange: "$$",
     currenciesAccepted: "COP, USD",
+    // El logo y la imagen salen de archivos que el propio sitio genera
+    // (src/app/apple-icon.tsx y la imagen para compartir del inicio), así
+    // que siempre muestran la marca vigente.
+    logo: absoluta("/apple-icon"),
+    image: absoluta(`/${lang}/opengraph-image`),
+    // Cómo contactar: Google lo muestra en la ficha del negocio. Es el
+    // mismo número del botón de WhatsApp, en formato internacional.
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: site.contact.phone,
+      url: `https://wa.me/${site.contact.whatsapp}`,
+      availableLanguage: ["es", "en"],
+      areaServed: site.serviceArea,
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+    },
+    knowsLanguage: ["es", "en"],
     founder: {
       "@type": "Person",
       name: site.founder.name,
       jobTitle: site.founder.role,
+    },
+    // El catálogo: los servicios con su página. Así Google ata cada
+    // servicio (y sus precios, que van en la página de cada uno) al negocio.
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: lang === "es" ? "Servicios" : "Services",
+      itemListElement: servicios(lang).map((sv) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: sv.h1,
+          url: absoluta(`/${lang}/servicios/${sv.slug}`),
+        },
+      })),
     },
     address: {
       "@type": "PostalAddress",
@@ -158,6 +195,42 @@ export function servicioJsonLd(lang: Idioma, s: Servicio) {
       description: p.paraQuien,
       url: absoluta(`/${lang}/servicios/${s.slug}`),
     })),
+  };
+}
+
+/**
+ * El demo gratis como oferta de precio cero.
+ *
+ * Es cierto tal cual (el demo no cuesta) y le dice a Google qué es la
+ * página: una oferta de CST, no un formulario suelto.
+ */
+export function demoJsonLd(lang: Idioma, nombre: string, descripcion: string) {
+  const url = absoluta(`/${lang}/demo`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#pagina`,
+    url,
+    name: nombre,
+    description: descripcion,
+    inLanguage: LOCALE[lang],
+    isPartOf: { "@id": `${URL_BASE}/#sitio` },
+    about: { "@id": `${URL_BASE}/#negocio` },
+    mainEntity: {
+      "@type": "Offer",
+      name: nombre,
+      description: descripcion,
+      price: "0",
+      priceCurrency: site.currency,
+      availability: "https://schema.org/InStock",
+      url,
+      seller: { "@id": `${URL_BASE}/#negocio` },
+      itemOffered: {
+        "@type": "Service",
+        name: nombre,
+        provider: { "@id": `${URL_BASE}/#negocio` },
+      },
+    },
   };
 }
 

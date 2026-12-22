@@ -16,11 +16,15 @@ export async function generateMetadata({ params }: Props) {
 
   return meta({
     lang,
-    title: textos(lang).contacto,
+    title:
+      lang === "es"
+        ? "Contacto: cotiza tu página web por WhatsApp"
+        : "Contact: get a quote for your website on WhatsApp",
+    // "o por correo" solo cuando CST tenga correo propio publicado.
     description:
       lang === "es"
-        ? `Escríbenos por WhatsApp al ${site.contact.whatsappDisplay} o por correo. Respondemos el mismo día, de lunes a viernes.`
-        : `Message us on WhatsApp at ${site.contact.whatsappDisplay} or by email. We answer the same day, Monday to Friday.`,
+        ? `Escríbenos por WhatsApp al ${site.contact.whatsappDisplay}${site.contact.email ? " o por correo" : ""}. Respondemos el mismo día, de lunes a viernes, desde Bogotá.`
+        : `Message us on WhatsApp at ${site.contact.whatsappDisplay}${site.contact.email ? " or by email" : ""}. We answer the same day, Monday to Friday, from Bogotá.`,
     path: "/contacto",
   });
 }

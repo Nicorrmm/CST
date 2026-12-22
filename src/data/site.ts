@@ -170,6 +170,19 @@ export const claim: Record<Idioma, string> = {
   en: "CST – Centro de Soluciones Tecnológicas is a web development studio in Bogotá, Colombia, building websites, online stores, custom software and website refreshes for businesses in Colombia, Latin America and the United States, with published prices: projects from COP $1,590,000.",
 };
 
+/**
+ * La descripción corta, para la etiqueta description del inicio.
+ *
+ * El claim de arriba es largo a propósito (es lo que citan Google y los
+ * buscadores con IA en los datos estructurados), pero en la lista de
+ * resultados Google corta la descripción cerca de los 155 caracteres. Esta
+ * cabe entera, con lo que más pesa: qué hacemos, dónde, el precio y el demo.
+ */
+export const descripcionCorta: Record<Idioma, string> = {
+  es: "Páginas web, tiendas online y software a medida desde Bogotá. Precios publicados desde $1.590.000 COP y demo gratis de tu proyecto antes de pagar.",
+  en: "Websites, online stores and custom software from Bogotá, Colombia. Published prices from COP $1,590,000 and a free demo before you pay.",
+};
+
 /** Condiciones comerciales. Se muestran tal cual, sin letra chica. */
 export const condiciones: Record<
   Idioma,

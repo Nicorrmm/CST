@@ -152,7 +152,7 @@ export const servicios: Servicio[] = [
     meta: {
       title: "Websites from COP $1,890,000, built in Colombia",
       description:
-        "Custom websites: Essential Website for COP $1,890,000 and Professional Website for COP $3,989,000, one-off payment. Ready for Google and WhatsApp. Bogotá, for LATAM and the US.",
+        "Custom websites: Essential for COP $1,890,000 and Professional for COP $3,989,000, one-off payment. Ready for Google and WhatsApp, built in Bogotá.",
     },
   },
 
@@ -417,7 +417,7 @@ export const servicios: Servicio[] = [
     meta: {
       title: "Custom software from COP $4,999,000, built in Colombia",
       description:
-        "Software 100% tailored to your company for COP $4,999,000, or CST Pro with a website or online store for COP $7,879,000. One-off payment, with maintenance included.",
+        "Software tailored to your company for COP $4,999,000, or CST Pro with a website or online store for COP $7,879,000. One-off payment, maintenance included.",
     },
   },
 
@@ -540,7 +540,7 @@ export const servicios: Servicio[] = [
     meta: {
       title: "Website refresh from COP $1,590,000",
       description:
-        "We refresh your site without losing what you already have on Google. Between COP $1,590,000 and COP $2,590,000 depending on the site. The phone version, the speed and the design get fixed.",
+        "We refresh your site without losing your Google ranking, for COP $1,590,000 to $2,590,000 depending on its size. New design, faster, and fixed on phones.",
     },
   },
 

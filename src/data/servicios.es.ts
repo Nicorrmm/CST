@@ -154,7 +154,7 @@ export const servicios: Servicio[] = [
     meta: {
       title: "Páginas web desde $1.890.000 en Colombia",
       description:
-        "Páginas web a medida: Web Esencial por $1.890.000 y Web Profesional por $3.989.000, pago único. Listas para Google y WhatsApp. Bogotá, para LATAM y Estados Unidos.",
+        "Páginas web a medida: Web Esencial por $1.890.000 y Web Profesional por $3.989.000, pago único. Listas para Google y WhatsApp, hechas en Bogotá.",
     },
   },
 

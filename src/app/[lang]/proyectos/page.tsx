@@ -17,7 +17,10 @@ export async function generateMetadata({ params }: Props) {
 
   return meta({
     lang,
-    title: textos(lang).trabajoReal,
+    title:
+      lang === "es"
+        ? "Trabajo real: tienda online y software a medida"
+        : "Real work: an online store and custom software",
     description:
       lang === "es"
         ? "Trabajo que está andando: la tienda online de Eclipse Perfumería, con pago en cuotas, y el software con el que manejan su local. Con capturas y videos de verdad."

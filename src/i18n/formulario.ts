@@ -68,15 +68,16 @@ const es = {
   waResumen: (formulario: string) => `Hola CST, estas son mis respuestas del formulario "${formulario}":`,
 
   /* ── Página del demo ─────────────────────────────────────────────── */
-  demoMetaTitulo: "Tu demo gratis",
+  demoMetaTitulo: "Demo gratis de tu página web, tienda o software",
   demoMetaDescripcion:
-    "Cuéntanos de tu negocio en 8 minutos y te preparamos gratis una muestra de cómo se vería tu página, tu tienda o tu software. Sin precios ni compromisos.",
+    "Cuéntanos de tu negocio en 8 minutos y te armamos gratis una muestra de tu página web, tienda online o software. Agendas la cita al terminar. Sin compromiso.",
   demoAntetitulo: "Demo gratis",
   demoH1: "Mira cómo se vería tu proyecto antes de pagar un peso",
   demoBajada:
     "Nos cuentas de tu negocio, te preparamos una muestra con tu marca y la ves con nosotros en una cita. Si te gusta, seguimos. Si no, no pagas nada.",
   demoComo: "Así funciona, paso a paso",
   demoEmpieza: "Empieza aquí",
+  demoSellos: ["Gratis", "Sin compromiso", "Unos 8 minutos", "Agendas la cita al terminar"],
   demoQueVeras: {
     pagina: "Así se vería tu página",
     renovacion: "Así se vería tu página renovada",
@@ -180,15 +181,16 @@ const en: typeof es = {
   reintentar: "Try again",
   waResumen: (formulario) => `Hi CST, here are my answers to the "${formulario}" form:`,
 
-  demoMetaTitulo: "Your free demo",
+  demoMetaTitulo: "Free demo of your website, store or software",
   demoMetaDescripcion:
-    "Tell us about your business in 8 minutes and we'll build a free preview of how your website, store or software would look. No prices, no commitment.",
+    "Tell us about your business in 8 minutes and we'll build a free preview of your website, online store or software. Book the meeting when you finish.",
   demoAntetitulo: "Free demo",
   demoH1: "See how your project would look before you pay a cent",
   demoBajada:
     "You tell us about your business, we build a preview with your brand, and you see it with us in a meeting. If you like it, we keep going. If not, you pay nothing.",
   demoComo: "How it works, step by step",
   demoEmpieza: "Start here",
+  demoSellos: ["Free", "No commitment", "About 8 minutes", "Book the meeting when you finish"],
   demoQueVeras: {
     pagina: "How your website would look",
     renovacion: "How your refreshed website would look",

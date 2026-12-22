@@ -16,7 +16,11 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: { userAgent: "*", allow: "/" },
+    // /api/ no son páginas: es por donde llegan los formularios. Las
+    // páginas privadas (/tu-proyecto, /lab) NO van aquí: llevan noindex, y
+    // si se bloquearan Google no podría leer ese noindex.
+    rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+    host: site.url,
     sitemap: new URL("/sitemap.xml", site.url).toString(),
   };
 }
