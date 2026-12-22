@@ -29,13 +29,23 @@ function doPost(e) {
     var datos = JSON.parse(e.postData.contents);
 
     var secreto = PropertiesService.getScriptProperties().getProperty('SECRETO');
-    if (!secreto || datos.secreto !== secreto) {
+    if (!secreto || !mismaClave(datos.secreto, secreto)) {
       return responder({ ok: false, error: 'secreto' });
     }
 
     // Si llegan dos formularios al mismo tiempo, uno espera al otro para
     // que no se escriban en la misma fila.
     candado.waitLock(20000);
+
+    // ¿Este envío ya se guardó? Pasa cuando Google tarda en contestar, la
+    // página alcanza a decir "falló" y el cliente le da "Volver a intentar".
+    // Se recuerda cada número por 6 horas (lo máximo que deja Google).
+    var memoria = CacheService.getScriptCache();
+    var llaveEnvio = datos.envio ? 'envio:' + String(datos.envio).slice(0, 64) : '';
+    if (llaveEnvio && memoria.get(llaveEnvio)) {
+      candado.releaseLock();
+      return responder({ ok: true, repetido: true });
+    }
 
     var libro = SpreadsheetApp.getActiveSpreadsheet();
     var nombreHoja = String(datos.hoja || 'Otros').slice(0, 90);
@@ -62,15 +72,36 @@ function doPost(e) {
     valores['Página'] = datos.origen;
 
     hoja.appendRow(encabezado.map(function (c) { return comoTexto(valores[c]); }));
+    if (llaveEnvio) memoria.put(llaveEnvio, '1', 21600);
     candado.releaseLock();
 
     avisar(datos, valores);
     return responder({ ok: true });
   } catch (err) {
-    return responder({ ok: false, error: String(err) });
+    // El detalle queda en Ejecuciones (menú de la izquierda del Apps Script),
+    // donde solo lo ves tú. A quien llamó no se le cuenta qué falló por dentro.
+    console.error(err);
+    return responder({ ok: false, error: 'interno' });
   } finally {
     if (candado.hasLock()) candado.releaseLock();
   }
+}
+
+/**
+ * Compara la clave que llegó con la guardada sin "delatarse" por el tiempo.
+ *
+ * Un !== normal se detiene en la primera letra distinta, así que en teoría
+ * alguien muy paciente podría adivinar la clave midiendo cuánto tarda la
+ * respuesta. Aquí se sacan las huellas SHA-256 de las dos y se revisan
+ * todas sus letras siempre, coincidan o no.
+ */
+function mismaClave(recibida, guardada) {
+  if (typeof recibida !== 'string') return false;
+  var a = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, recibida, Utilities.Charset.UTF_8);
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, guardada, Utilities.Charset.UTF_8);
+  var diferencia = 0;
+  for (var i = 0; i < a.length; i++) diferencia |= a[i] ^ b[i];
+  return diferencia === 0;
 }
 
 /** Para probar en el navegador que el script está publicado. */

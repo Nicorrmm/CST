@@ -108,7 +108,8 @@ protege es la clave del paso 2: sin ella no escribe nada.
 
 **Si algún día cambias el código del script:** Implementar → Administrar
 implementaciones → lápiz → Versión: **Nueva versión** → Implementar. Así la
-URL no cambia.
+URL no cambia. Ojo: si solo guardas el código y no haces este
+paso, el sitio sigue usando la versión vieja.
 
 ## Paso 4 · Cloudflare Turnstile (anti-robots, gratis)
 
@@ -121,8 +122,10 @@ que es rápido.
 3. Crea el widget y copia la **Site Key** (pública) y la **Secret Key**
    (secreta, al gestor de contraseñas).
 
-Este paso es opcional: sin Turnstile los formularios igual tienen la casilla
-trampa, el tiempo mínimo y el límite de envíos. Pero vale la pena.
+**Este paso es obligatorio en el sitio de verdad.** Si en Production falta
+`TURNSTILE_SECRET_KEY`, la página no guarda ningún formulario y le ofrece al
+cliente mandarlo por WhatsApp. Es a propósito: una hoja abierta a robots sin
+que nadie se entere es peor que un formulario que avisa que falló.
 
 ## Paso 5 · Las variables en Vercel
 
@@ -130,14 +133,25 @@ Proyecto **cst** → **Settings → Environment Variables**. Agrega:
 
 | Nombre | Valor | Entornos | ¿Sensitive? |
 |---|---|---|---|
-| `GOOGLE_SCRIPT_URL` | la URL del paso 3 | Production y Preview | No hace falta |
-| `FORMULARIOS_SECRETO` | la clave del paso 2 | Production y Preview | **Sí** |
+| `GOOGLE_SCRIPT_URL` | la URL del paso 3 | **Solo Production** | No hace falta |
+| `FORMULARIOS_SECRETO` | la clave del paso 2 | **Solo Production** | **Sí** |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | la Site Key | **Solo Production** | No (es pública) |
 | `TURNSTILE_SECRET_KEY` | la Secret Key | **Solo Production** | **Sí** |
 
 **Por qué Turnstile solo en Production:** el widget solo funciona en el
 dominio que le dijiste (somoscst.com). Las vistas previas de Vercel tienen
 otra dirección y ahí el cuadrito fallaría.
+
+**Por qué la clave del script también va solo en Production:** en las
+vistas previas no hay Turnstile. Si la clave estuviera ahí, cualquier vista
+previa escribiría en la hoja de verdad, con datos de clientes, sin revisar
+que quien escribe sea una persona. Sin la clave, el formulario de una vista
+previa responde "usa WhatsApp" y no guarda nada. Si algún día necesitas
+probar el envío en una vista previa, crea una hoja y un script **de prueba**
+con otra clave y pon esas dos variables solo en Preview.
+
+**Si ya las habías puesto en Preview:** en cada una, los tres puntos → Edit →
+quita la casilla de Preview → Save.
 
 Después, **Deployments → los tres puntos del último → Redeploy**. Las
 variables solo entran en despliegues nuevos.
@@ -192,11 +206,18 @@ Todo gratis:
 - **La clave secreta** entre la página y el script: nadie más escribe en la
   hoja.
 - **Turnstile** de Cloudflare: frena robots sin poner a la gente a buscar
-  semáforos y sin rastrearla para publicidad.
+  semáforos y sin rastrearla para publicidad. El servidor revisa además que
+  el cuadrito se haya resuelto en somoscst.com y no en otro sitio.
 - **Casilla trampa:** invisible para personas; si un robot la llena, se le
   dice "listo" y no se guarda nada.
 - **Tiempo mínimo:** nadie llena el formulario en menos de 4 segundos.
 - **Límite de envíos:** 5 cada 10 minutos por dirección.
+- **Sin filas dobles:** cada envío lleva un número. Si Google tarda y el
+  cliente reintenta, el script reconoce el número y no guarda la fila dos
+  veces.
+- **La clave se compara sin delatarse** por el tiempo que tarda, y si algo
+  falla por dentro, el script solo responde "interno". El detalle queda en
+  Ejecuciones, donde solo lo ves tú.
 - **Revisión en el servidor** con las mismas reglas del formulario: tipos,
   largos, opciones válidas, preguntas que existen.
 - **Contra fórmulas en la hoja:** todo se guarda como texto, así nadie puede
@@ -216,3 +237,9 @@ Todo gratis:
   enlace".
 - **Borra** las filas de quien te pida borrar sus datos (es su derecho por
   ley) y de los proyectos que no siguieron, cada cierto tiempo.
+- **Si descargas la hoja** (CSV o Excel), ábrela con cuidado: al descargar
+  se pierde el apóstrofo que protege contra fórmulas. Mejor trabaja en la
+  hoja de Google.
+- **Los correos de aviso** traen lo que escribió el cliente. Si uno trae un
+  enlace raro o te pide algo urgente, desconfía: lo escribió alguien de
+  afuera.
