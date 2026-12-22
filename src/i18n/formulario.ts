@@ -93,7 +93,7 @@ const es = {
     {
       titulo: "Te preparamos tu demo gratis",
       texto:
-        "Con tu logo, tus colores y el estilo que elegiste armamos una muestra de cómo se vería. Te escribimos por WhatsApp para agendar la cita.",
+        "Con tu logo, tus colores y el estilo que elegiste armamos una muestra de cómo se vería. La cita para verla la agendas tú mismo al terminar el formulario.",
     },
     {
       titulo: "Lo ves y lo ajustamos juntos",
@@ -204,7 +204,7 @@ const en: typeof es = {
     {
       titulo: "We build your free demo",
       texto:
-        "With your logo, your colors and the style you picked, we build a preview. We message you on WhatsApp to book the meeting.",
+        "With your logo, your colors and the style you picked, we build a preview. You book the meeting to see it yourself when you finish the form.",
     },
     {
       titulo: "You see it and we adjust it together",
