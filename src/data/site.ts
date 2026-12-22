@@ -56,6 +56,56 @@ export const INDEXAR = true;
  */
 export const ANALYTICS_ID = "G-9KZ2BE5W9J";
 
+/**
+ * La agenda para la cita del demo (página de citas de Google Calendar).
+ *
+ * Cuando alguien termina el formulario del demo, la pantalla de "Listo" le
+ * muestra esta agenda para que elija día y hora ahí mismo. La cita cae sola
+ * en el Google Calendar de la cuenta que creó la página de citas, y Google
+ * le manda la confirmación por correo a la persona.
+ *
+ * NO es secreta: es una página pública de Google, la puede abrir cualquiera.
+ * Por eso vive aquí, como el WhatsApp.
+ *
+ * Se pega el enlace de la página de citas tal cual lo da Google, sea el largo
+ * (https://calendar.google.com/calendar/appointments/schedules/…) o el corto
+ * (https://calendar.app.google/…). Cómo crearla: docs/FORMULARIOS.md, paso 7.
+ *
+ * Vacía, la pantalla de "Listo" no muestra la agenda y todo sigue como antes:
+ * la cita se cuadra por WhatsApp. Ver PENDIENTES.md.
+ */
+export const AGENDA_URL: string = "";
+
+/**
+ * Revisa AGENDA_URL y dice cómo mostrarla.
+ * - El enlace largo de Google se puede incrustar en la página: se le pone
+ *   ?gv=true, que es la versión para insertar en sitios web.
+ * - El corto solo sirve como botón que abre la agenda en otra pestaña.
+ * - Cualquier otra cosa se ignora, para no meter en la página algo que no
+ *   sea de Google por un error al pegar.
+ */
+export function agenda(): { abrir: string; incrustar: string | null } | null {
+  let u: URL;
+  try {
+    u = new URL(AGENDA_URL.trim());
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:") return null;
+  if (u.hostname === "calendar.app.google") {
+    return { abrir: u.toString(), incrustar: null };
+  }
+  if (
+    u.hostname === "calendar.google.com" &&
+    u.pathname.startsWith("/calendar/appointments/")
+  ) {
+    const abrir = u.toString();
+    u.searchParams.set("gv", "true");
+    return { abrir, incrustar: u.toString() };
+  }
+  return null;
+}
+
 /** Sin barra al final. NEXT_PUBLIC_SITE_URL, si existe en Vercel, manda. */
 const URL_SITIO = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://somoscst.com"

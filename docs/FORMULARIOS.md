@@ -154,6 +154,35 @@ variables solo entran en despliegues nuevos.
 error. Lo más común: la clave de Vercel y la del script no son iguales, o
 no hiciste Redeploy.
 
+## Paso 7 · La agenda para la cita del demo (opcional, gratis)
+
+Sirve para que, al terminar el formulario del demo, el cliente escoja día y
+hora ahí mismo y la cita caiga sola en tu Google Calendar. Es la página de
+citas de Google Calendar: con una cuenta normal de Gmail es gratis. Lo que
+Google cobra aparte (recordatorios por correo, cobrar la cita) no hace falta.
+
+1. Desde el computador, entra a calendar.google.com con la cuenta en la que
+   quieres recibir las citas.
+2. Arriba a la izquierda: **Crear → Agenda de citas** (en inglés,
+   *Appointment schedule*).
+3. Ponle un nombre que el cliente entienda, por ejemplo "Cita para ver tu
+   demo · CST", y la duración (por ejemplo 30 minutos).
+4. Marca tus horarios disponibles por día.
+5. Busca la opción del **tiempo mínimo antes de la cita** (en inglés,
+   *Minimum time before the appointment starts*) y ponla en por lo menos
+   2 días: así te da tiempo de tener el demo listo antes de la cita.
+6. En **Conferencias de Google Meet**, déjalo activo si la cita es en línea.
+7. Guarda.
+8. Abre la agenda que creaste → **Compartir** → copia el **enlace de la
+   página de reservas** y pásamelo. No es secreto: es una página pública.
+
+Ese enlace va en `src/data/site.ts` → `AGENDA_URL`. Mientras esté vacío, la
+pantalla de "Listo" no muestra la agenda y la cita se cuadra por WhatsApp,
+como antes.
+
+Google le pide al cliente su nombre y correo en la agenda: no se llenan
+solos con lo que puso en el formulario.
+
 ---
 
 ## Qué protege a los datos de tus clientes

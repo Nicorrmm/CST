@@ -19,6 +19,8 @@ export const identidadEn: DefFormulario = {
     titulo: "Done, we have your answers",
     texto:
       "We'll start working on your demo. We'll message you on WhatsApp to tell you how it's going and to book the meeting where you see it.",
+    textoConCita:
+      "We'll start working on your demo. Pick below the day and time of the meeting where you see it with us.",
   },
   pasos: [
     {

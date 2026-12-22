@@ -11,7 +11,7 @@ import {
 } from "react";
 import type { Idioma } from "@/i18n/idiomas";
 import { textosFormulario } from "@/i18n/formulario";
-import { whatsapp } from "@/data/site";
+import { agenda, whatsapp } from "@/data/site";
 import type {
   Campo,
   DefFormulario,
@@ -232,6 +232,9 @@ export function Formulario({
 
   /* ── Ya se envió ─────────────────────────────────────────────────── */
   if (estado === "enviado") {
+    // La agenda solo sale en los formularios que la piden (el del demo) y
+    // si ya hay una página de citas puesta en site.ts.
+    const cita = def.enviado.textoConCita ? agenda() : null;
     return (
       <div ref={arriba} className="rounded-3xl border border-filete bg-blanco p-6 sm:p-10">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gris">
@@ -244,7 +247,46 @@ export function Formulario({
         >
           {def.enviado.titulo}
         </h2>
-        <p className="mt-4 max-w-prose text-gris">{def.enviado.texto}</p>
+        <p className="mt-4 max-w-prose text-gris">
+          {cita ? def.enviado.textoConCita : def.enviado.texto}
+        </p>
+
+        {cita && (
+          <section className="mt-8" aria-labelledby="agenda-titulo">
+            <h3 id="agenda-titulo" className="font-titulo text-xl font-light tracking-tight text-tinta">
+              {t.agendaTitulo}
+            </h3>
+            <p className="mt-2 max-w-prose text-sm text-gris">{t.agendaBajada}</p>
+            {cita.incrustar ? (
+              <>
+                <iframe
+                  src={cita.incrustar}
+                  title={t.agendaMarco}
+                  loading="lazy"
+                  className="mt-5 h-[720px] w-full rounded-2xl border border-filete bg-blanco"
+                />
+                <a
+                  href={cita.abrir}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-sm text-acento underline underline-offset-4"
+                >
+                  {t.agendaAbrir}
+                </a>
+              </>
+            ) : (
+              <a
+                href={cita.abrir}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${BOTON_PRINCIPAL} mt-5`}
+              >
+                {t.agendaAbrirBoton}
+              </a>
+            )}
+          </section>
+        )}
+
         <a
           href={whatsapp(t.waEnviado(def.titulo, negocio))}
           target="_blank"

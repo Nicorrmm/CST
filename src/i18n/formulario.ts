@@ -49,6 +49,12 @@ const es = {
   /* Después de enviar */
   queSigue: "Qué sigue",
   avisarPorWhatsapp: "Avisarnos por WhatsApp",
+  agendaTitulo: "Agenda tu cita",
+  agendaBajada:
+    "Escoge el día y la hora que te sirvan. Google te manda la confirmación a tu correo.",
+  agendaMarco: "Agenda de CST para la cita del demo",
+  agendaAbrir: "Abrir la agenda en otra pestaña",
+  agendaAbrirBoton: "Elegir día y hora",
   waEnviado: (formulario: string, negocio: string) =>
     `Hola, acabo de enviar el formulario "${formulario}" en la página de CST${negocio ? `, de ${negocio}` : ""}.`,
   /* Si falla */
@@ -159,6 +165,11 @@ const en: typeof es = {
   verificacion: "Security check",
   queSigue: "What's next",
   avisarPorWhatsapp: "Let us know on WhatsApp",
+  agendaTitulo: "Book your meeting",
+  agendaBajada: "Pick the day and time that work for you. Google will email you the confirmation.",
+  agendaMarco: "CST calendar for the demo meeting",
+  agendaAbrir: "Open the calendar in a new tab",
+  agendaAbrirBoton: "Pick a day and time",
   waEnviado: (formulario, negocio) =>
     `Hi, I just sent the "${formulario}" form on the CST website${negocio ? ` for ${negocio}` : ""}.`,
   fallo: "We couldn't save your answers right now.",

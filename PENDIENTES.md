@@ -28,6 +28,7 @@ Todo dato o decisión que falta. Cada `[PENDIENTE: …]` del código debe estar 
 - [ ] Correo oficial de CST (el de NovaWeb se quitó del sitio; mientras tanto el contacto es solo WhatsApp). Va en `src/data/site.ts` → `contact.email`
 - [ ] NIT o cédula del responsable de datos (política de datos personales) — ya existe la página `/privacidad` (fase 12) sin ese número; si el abogado dice que va, se agrega ahí
 - [ ] Correo de CST en la política de datos: `/privacidad` lo muestra solo cuando `contact.email` tenga valor. El de empresa es estoes.cst@gmail.com; ponerlo en `site.ts` también lo muestra en el pie y en contacto, así que se decide con Valentina (marca)
+- [ ] Enlace de la página de citas de Google Calendar para la cita del demo. Va en `src/data/site.ts` → `AGENDA_URL`; vacío, la agenda no sale. Cómo crearla: `docs/FORMULARIOS.md`, paso 7
 - [ ] Confirmar: ¿el dominio es del cliente? (sección "Por qué CST"). El código sí: la hoja 2027 dice que el cliente recibe acceso al repositorio y puede irse cuando quiera
 
 ## Recordatorios

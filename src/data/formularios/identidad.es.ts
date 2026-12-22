@@ -24,6 +24,8 @@ export const identidadEs: DefFormulario = {
     titulo: "Listo, ya tenemos tus respuestas",
     texto:
       "Con esto empezamos a preparar tu demo. Te escribimos por WhatsApp para contarte cómo va y agendar la cita en la que lo ves.",
+    textoConCita:
+      "Con esto empezamos a preparar tu demo. Elige abajo el día y la hora de la cita en la que lo ves con nosotros.",
   },
   pasos: [
     {

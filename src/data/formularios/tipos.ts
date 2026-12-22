@@ -81,7 +81,16 @@ export type DefFormulario = {
   minutos: number;
   pasos: readonly Paso[];
   /** Lo que ve el cliente cuando el envío salió bien. */
-  enviado: { titulo: string; texto: string };
+  enviado: {
+    titulo: string;
+    texto: string;
+    /**
+     * Si existe, la pantalla de "Listo" ofrece agendar la cita ahí mismo
+     * (cuando AGENDA_URL tiene valor) y usa este texto en vez de `texto`,
+     * que habla de cuadrar la cita por WhatsApp.
+     */
+    textoConCita?: string;
+  };
 };
 
 export type Respuestas = Record<string, string | string[]>;
