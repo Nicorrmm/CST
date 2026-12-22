@@ -42,7 +42,7 @@ const es = {
   acepto: "Acepto que CST use estos datos para preparar mi proyecto y contactarme, como dice la",
   politica: "política de tratamiento de datos",
   aceptoResumen:
-    "Tus datos solo se usan para tu proyecto, no se venden ni se comparten. Puedes pedir verlos, corregirlos o borrarlos cuando quieras (Ley 1581 de 2012).",
+    "Tus datos solo se usan para tu proyecto, no se venden ni se comparten. Se guardan en servicios de Google que pueden estar fuera de Colombia. Puedes pedir verlos, corregirlos o borrarlos cuando quieras (Ley 1581 de 2012).",
   faltaAceptar: "Para enviar, marca la casilla de tratamiento de datos.",
   faltaVerificacion: "Espera a que termine la verificación de seguridad de arriba.",
   verificacion: "Verificación de seguridad",
@@ -163,7 +163,7 @@ const en: typeof es = {
   acepto: "I agree that CST may use this data to prepare my project and contact me, as described in the",
   politica: "data processing policy",
   aceptoResumen:
-    "Your data is only used for your project and is never sold or shared. You can ask to see, correct or delete it at any time (Colombian Law 1581 of 2012).",
+    "Your data is only used for your project and is never sold or shared. It's stored on Google services that may be outside Colombia. You can ask to see, correct or delete it at any time (Colombian Law 1581 of 2012).",
   faltaAceptar: "To send, tick the data processing box.",
   faltaVerificacion: "Wait for the security check above to finish.",
   verificacion: "Security check",
