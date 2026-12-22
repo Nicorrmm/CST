@@ -8,6 +8,7 @@ import { planesConDemo } from "@/lib/demo";
 import { whatsapp } from "@/data/site";
 import Migas from "@/components/Migas";
 import JsonLd from "@/components/JsonLd";
+import { Antetitulo } from "@/components/ui";
 import { DemoFormulario } from "@/components/formulario/DemoFormulario";
 
 export const generateStaticParams = paramsDeIdioma;
@@ -65,11 +66,8 @@ export default async function Page({ params }: Props) {
           <span />
         </div>
         <div className="contenedor pt-10 pb-16 md:pt-14 md:pb-24">
-          <p className="inline-flex items-center gap-2 rounded-full bg-menta px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-tinta">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-tinta" />
-            {f.demoAntetitulo}
-          </p>
-          <h1 className="mt-6 max-w-4xl text-[clamp(2rem,6vw,3.75rem)] leading-[1.06] tracking-[-0.04em]">
+          <Antetitulo>{f.demoAntetitulo}</Antetitulo>
+          <h1 className="mt-2 max-w-4xl text-[clamp(2rem,6vw,3.75rem)] leading-[1.06] tracking-[-0.04em]">
             {f.demoH1}
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-gris md:text-xl">{f.demoBajada}</p>
@@ -80,7 +78,7 @@ export default async function Page({ params }: Props) {
                 key={sello}
                 className="inline-flex items-center gap-2 rounded-full bg-blanco/80 px-4 py-2 text-sm font-semibold ring-1 ring-filete backdrop-blur"
               >
-                <span aria-hidden="true" className="text-menta">✓</span>
+                <span aria-hidden="true" className="text-acento">✓</span>
                 {sello}
               </li>
             ))}

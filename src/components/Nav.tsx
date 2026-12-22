@@ -123,14 +123,14 @@ export default function Nav({
               <SelectorIdioma lang={lang} etiqueta={t.idioma} />
             </div>
 
-            {/* Demo gratis: siempre a la vista, también en celular, con el
-                punto verde que en todo el sitio quiere decir "gratis". */}
+            {/* Demo gratis: siempre a la vista, también en celular. Es un
+                enlace de texto como los del menú, solo que en azul, para que
+                se note sin competir con el botón de Escríbenos. */}
             <Link
               href={`/${lang}/demo`}
               aria-current={enDemo ? "page" : undefined}
-              className="barrido inline-flex items-center gap-2 rounded-full border border-acento px-4 py-2 text-[0.875rem] font-semibold tracking-tight text-acento transition-colors duration-300 [--color-barrido:var(--color-acento)] hover:text-blanco sm:px-5 sm:py-2.5 sm:text-[0.9375rem]"
+              className="subraya mr-2 whitespace-nowrap text-[0.9375rem] font-semibold tracking-tight text-acento transition-colors hover:text-acento-hondo"
             >
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-menta" />
               {t.demoGratis}
             </Link>
 
@@ -200,9 +200,8 @@ export default function Nav({
 
             <Link
               href={`/${lang}/demo`}
-              className="barrido mt-8 flex items-center justify-center gap-2 rounded-full bg-acento [--color-barrido:var(--color-acento-hondo)] px-6 py-4 text-base font-semibold text-blanco transition-colors duration-300"
+              className="barrido mt-8 flex items-center justify-center rounded-full bg-acento [--color-barrido:var(--color-acento-hondo)] px-6 py-4 text-base font-semibold text-blanco transition-colors duration-300"
             >
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-menta" />
               {t.quieroMiDemo}
             </Link>
 

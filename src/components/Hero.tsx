@@ -69,7 +69,6 @@ export default function Hero({ lang, t }: { lang: Idioma; t: Textos }) {
           {/* El demo gratis va primero: es la puerta que no pide nada a
               cambio. WhatsApp queda al lado para quien ya quiere hablar. */}
           <Boton href={enlaceDemo(lang)}>
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-menta" />
             {t.quieroMiDemo}
           </Boton>
           <Boton href={whatsapp(t.waGeneral)} tono="linea" externo>
