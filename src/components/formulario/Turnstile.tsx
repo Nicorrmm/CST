@@ -10,8 +10,10 @@ import { useEffect, useRef } from "react";
  * rastrea a quien visita para publicidad.
  *
  * Solo aparece si en Vercel está la variable NEXT_PUBLIC_TURNSTILE_SITE_KEY.
- * Sin ella, el formulario sigue funcionando con las otras dos defensas
- * (la casilla trampa y el tiempo mínimo). Ver docs/FORMULARIOS.md.
+ * En el sitio de verdad es obligatoria: el servidor no guarda nada sin la
+ * verificación. Si el cuadrito no carga (por ejemplo, por un bloqueador de
+ * anuncios), avisa con onFallo y el formulario ofrece WhatsApp.
+ * Ver docs/FORMULARIOS.md.
  */
 
 type OpcionesWidget = {
@@ -57,11 +59,14 @@ export function Turnstile({
   sitekey,
   idioma,
   onToken,
+  onFallo,
   reinicio,
 }: {
   sitekey: string;
   idioma: string;
   onToken: (token: string) => void;
+  /** El cuadrito no cargó (bloqueador de anuncios, red caída) o dio error. */
+  onFallo: () => void;
   /** Cambiar este número vuelve a pedir la verificación (tras un error). */
   reinicio: number;
 }) {
@@ -69,6 +74,8 @@ export function Turnstile({
   const widget = useRef<string | null>(null);
   const aviso = useRef(onToken);
   aviso.current = onToken;
+  const falla = useRef(onFallo);
+  falla.current = onFallo;
 
   useEffect(() => {
     let vivo = true;
@@ -80,10 +87,16 @@ export function Turnstile({
           language: idioma,
           callback: (t) => aviso.current(t),
           "expired-callback": () => aviso.current(""),
-          "error-callback": () => aviso.current(""),
+          "error-callback": () => {
+            aviso.current("");
+            falla.current();
+          },
         });
       })
-      .catch(() => aviso.current(""));
+      .catch(() => {
+        aviso.current("");
+        falla.current();
+      });
     return () => {
       vivo = false;
       if (widget.current && window.turnstile) {

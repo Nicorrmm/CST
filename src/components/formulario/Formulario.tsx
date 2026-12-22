@@ -48,6 +48,12 @@ const LLAVE_TURNSTILE = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 type Estado = "llenando" | "enviando" | "enviado" | "fallo";
 
+/** Un número al azar para reconocer el envío. randomUUID solo existe en https. */
+const nuevoId = () =>
+  typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+
 const BOTON =
   "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[0.9375rem] font-semibold tracking-tight transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60";
 const BOTON_PRINCIPAL = `${BOTON} barrido bg-acento text-blanco [--color-barrido:var(--color-acento-hondo)]`;
@@ -84,6 +90,12 @@ export function Formulario({
   const [faltaAcepta, setFaltaAcepta] = useState(false);
   const [trampa, setTrampa] = useState("");
   const [token, setToken] = useState("");
+  /* El cuadrito de Turnstile no cargó: sin él el servidor no recibe nada,
+     así que en vez de dejar el botón apagado para siempre, se ofrece WhatsApp. */
+  const [sinVerificacion, setSinVerificacion] = useState(false);
+  /* Un número por formulario. Se repite en cada reintento para que el
+     Apps Script no guarde dos filas si Google tardó en contestar. */
+  const envioId = useRef("");
   const [reinicio, setReinicio] = useState(0);
   const [estado, setEstado] = useState<Estado>("llenando");
   const [copiado, setCopiado] = useState(false);
@@ -188,6 +200,7 @@ export function Formulario({
       return;
     }
     if (LLAVE_TURNSTILE && !token) return;
+    if (!envioId.current) envioId.current = nuevoId();
     setEstado("enviando");
     try {
       const res = await fetch("/api/formularios", {
@@ -203,6 +216,7 @@ export function Formulario({
           trampa,
           tiempo: Date.now() - inicio.current,
           turnstile: token,
+          envio: envioId.current,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
@@ -411,16 +425,24 @@ export function Formulario({
               <Turnstile
                 sitekey={LLAVE_TURNSTILE}
                 idioma={lang}
-                onToken={setToken}
+                onToken={(t) => {
+                  setToken(t);
+                  if (t) setSinVerificacion(false);
+                }}
+                onFallo={() => setSinVerificacion(true)}
                 reinicio={reinicio}
               />
             </div>
           )}
 
-          {estado === "fallo" && (
+          {(estado === "fallo" || (sinVerificacion && !token)) && (
             <div role="alert" className="rounded-2xl bg-suave p-5">
-              <p className="font-semibold text-tinta">{t.fallo}</p>
-              <p className="mt-1 text-sm text-gris">{t.falloBajada}</p>
+              <p className="font-semibold text-tinta">
+                {estado === "fallo" ? t.fallo : t.verificacionFallo}
+              </p>
+              <p className="mt-1 text-sm text-gris">
+                {estado === "fallo" ? t.falloBajada : t.verificacionFalloBajada}
+              </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={whatsapp(resumen())}
@@ -476,7 +498,7 @@ export function Formulario({
         )}
       </div>
 
-      {enRevision && LLAVE_TURNSTILE && !token && estado !== "enviando" && (
+      {enRevision && LLAVE_TURNSTILE && !token && !sinVerificacion && estado !== "enviando" && (
         <p className="mt-3 text-right text-sm text-gris">{t.faltaVerificacion}</p>
       )}
 

@@ -8,6 +8,7 @@ import {
   revisarTodo,
 } from "@/data/formularios/reglas";
 import type { DefFormulario, Respuestas } from "@/data/formularios/tipos";
+import { site } from "@/data/site";
 
 /**
  * Recibe las respuestas de los formularios y las pasa a la hoja de Google.
@@ -22,13 +23,17 @@ import type { DefFormulario, Respuestas } from "@/data/formularios/tipos";
  * escondidas, y antes de mandar nada revisamos cuatro cosas:
  *   1. La casilla trampa: invisible para personas; si viene llena, es un robot.
  *   2. El tiempo: nadie llena el formulario en menos de 4 segundos.
- *   3. Turnstile (Cloudflare), si está configurado: la verificación de humano.
+ *   3. Turnstile (Cloudflare): la verificación de humano. En Production es
+ *      obligatoria: sin su clave no se guarda nada.
  *   4. Las respuestas, con las MISMAS reglas que usa el formulario.
  *
  * Variables que van en Vercel (ver docs/FORMULARIOS.md):
  *   GOOGLE_SCRIPT_URL      la dirección del Apps Script publicado
  *   FORMULARIOS_SECRETO    una clave larga, la misma que va en el script
- *   TURNSTILE_SECRET_KEY   opcional, la clave secreta de Turnstile
+ *   TURNSTILE_SECRET_KEY   la clave secreta de Turnstile (obligatoria en Production)
+ *
+ * Las tres van SOLO en Production: en las vistas previas no hay Turnstile,
+ * y no queremos que una vista previa escriba en la hoja de verdad.
  *
  * Si faltan las dos primeras, responde 503 y el formulario le ofrece al
  * cliente mandar sus respuestas por WhatsApp. Nada se pierde.
@@ -36,6 +41,8 @@ import type { DefFormulario, Respuestas } from "@/data/formularios/tipos";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+/* Le damos a Google hasta 25 s (ver más abajo); la función necesita un poco más. */
+export const maxDuration = 30;
 
 const TOPE_BYTES = 60_000;
 const TIEMPO_MINIMO_MS = 4_000;
@@ -62,9 +69,26 @@ const no = (status: number, error: string) =>
 /** Al robot se le dice que todo salió bien, para que no aprenda a esquivarnos. */
 const finjo = () => NextResponse.json({ ok: true });
 
+/** ¿Es el sitio de verdad (somoscst.com), y no una vista previa ni el computador de Nico? */
+const enProduccion = () => process.env.VERCEL_ENV === "production";
+
+/** Los nombres desde los que aceptamos la verificación: somoscst.com y www.somoscst.com. */
+const DOMINIO = new URL(site.url).hostname.replace(/^www\./, "");
+const dominioValido = (h: unknown) =>
+  typeof h === "string" && (h === DOMINIO || h === `www.${DOMINIO}`);
+
 async function verificarTurnstile(token: unknown, ip: string) {
   const secreto = process.env.TURNSTILE_SECRET_KEY;
-  if (!secreto) return true;
+  if (!secreto) {
+    // En el sitio de verdad, sin la clave de Turnstile no se guarda nada:
+    // es mejor que el cliente vea "usa WhatsApp" a que la hoja quede abierta
+    // a robots sin que nadie se entere. En pruebas sí se deja pasar.
+    if (enProduccion()) {
+      console.error("formularios: falta TURNSTILE_SECRET_KEY en Production");
+      return false;
+    }
+    return true;
+  }
   if (typeof token !== "string" || !token || token.length > 2048) return false;
   try {
     const cuerpo = new URLSearchParams({ secret: secreto, response: token });
@@ -73,8 +97,11 @@ async function verificarTurnstile(token: unknown, ip: string) {
       "https://challenges.cloudflare.com/turnstile/v0/siteverify",
       { method: "POST", body: cuerpo, signal: AbortSignal.timeout(8_000) },
     );
-    const datos = (await res.json()) as { success?: boolean };
-    return datos.success === true;
+    const datos = (await res.json()) as { success?: boolean; hostname?: string };
+    if (datos.success !== true) return false;
+    // Cloudflare dice desde qué página se resolvió el cuadrito. Si no es la
+    // nuestra, alguien está reusando nuestra llave pública en otro sitio.
+    return !enProduccion() || dominioValido(datos.hostname);
   } catch {
     return false;
   }
@@ -114,6 +141,14 @@ function valores(def: DefFormulario, r: Respuestas, nombres: Map<string, string>
 
 const textoCorto = (v: unknown, tope: number) =>
   typeof v === "string" ? v.slice(0, tope) : "";
+
+/**
+ * El número de envío lo inventa el navegador una sola vez por formulario y
+ * lo repite si el cliente le da "Reintentar". El Apps Script recuerda los
+ * números que ya guardó: si Google tardó y nosotros alcanzamos a decir
+ * "falló", el reintento no deja una fila doble.
+ */
+const ENVIO_ID = /^[A-Za-z0-9-]{8,64}$/;
 
 export async function POST(req: Request) {
   const ip =
@@ -181,6 +216,7 @@ export async function POST(req: Request) {
     idioma: def.idioma,
     origen: origen.startsWith("/") ? origen : "",
     negocio: typeof r.negocio === "string" ? r.negocio.slice(0, 120) : "",
+    envio: typeof b.envio === "string" && ENVIO_ID.test(b.envio) ? b.envio : "",
     columnas: [...nombres.values()],
     valores: valores(def, r, nombres),
   };
@@ -192,7 +228,9 @@ export async function POST(req: Request) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(envio),
       redirect: "follow",
-      signal: AbortSignal.timeout(15_000),
+      // Google a veces se demora (sobre todo la primera vez del día). Con 15 s
+      // cortábamos envíos que sí se guardaban y el cliente reintentaba.
+      signal: AbortSignal.timeout(25_000),
     });
     const datos = (await res.json().catch(() => null)) as { ok?: boolean } | null;
     if (!res.ok || datos?.ok !== true) return no(502, "google");

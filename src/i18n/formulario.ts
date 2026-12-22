@@ -46,6 +46,9 @@ const es = {
   faltaAceptar: "Para enviar, marca la casilla de tratamiento de datos.",
   faltaVerificacion: "Espera a que termine la verificación de seguridad de arriba.",
   verificacion: "Verificación de seguridad",
+  verificacionFallo: "La verificación de seguridad no cargó.",
+  verificacionFalloBajada:
+    "Suele pasar con los bloqueadores de anuncios. Desactívalo para esta página y recárgala, o mándanos tus respuestas por WhatsApp con el botón de abajo.",
   /* Después de enviar */
   queSigue: "Qué sigue",
   avisarPorWhatsapp: "Avisarnos por WhatsApp",
@@ -164,6 +167,9 @@ const en: typeof es = {
   faltaAceptar: "To send, tick the data processing box.",
   faltaVerificacion: "Wait for the security check above to finish.",
   verificacion: "Security check",
+  verificacionFallo: "The security check didn't load.",
+  verificacionFalloBajada:
+    "This usually happens with ad blockers. Turn yours off for this page and reload it, or send us your answers on WhatsApp with the button below.",
   queSigue: "What's next",
   avisarPorWhatsapp: "Let us know on WhatsApp",
   agendaTitulo: "Book your meeting",
