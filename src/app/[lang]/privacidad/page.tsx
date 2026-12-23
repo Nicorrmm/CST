@@ -78,6 +78,8 @@ const contenido = (correo: string): Record<Idioma, { bajada: string; vigencia: s
           "Tus respuestas se guardan en una hoja de cálculo de Google, en la cuenta de CST, que solo ve nuestro equipo. Google la guarda con sus propias medidas de seguridad.",
           "El formulario pasa por nuestra página (alojada en Vercel) y usa una verificación de Cloudflare para frenar robots. Ninguno de ellos usa tus respuestas para nada más.",
           "Mientras llenas el formulario, lo que escribes se guarda solo en tu navegador, por si se cierra la página. Se borra cuando lo envías.",
+          "Cuando envías un formulario, también nos llega una copia de tus respuestas por correo, a la cuenta de Gmail de CST, para poder responderte rápido. Esa copia la cuidamos igual que la hoja.",
+          "Google, Vercel y Cloudflare tienen sus servidores fuera de Colombia (por ejemplo, en Estados Unidos), así que tus datos pueden guardarse o pasar por otros países. Ellos solo los guardan o los transportan por encargo nuestro, no los usan para lo suyo. Al marcar la casilla del formulario autorizas ese envío.",
         ],
       },
       {
@@ -150,6 +152,8 @@ const contenido = (correo: string): Record<Idioma, { bajada: string; vigencia: s
           "Your answers are saved in a Google spreadsheet in CST's account, which only our team can see. Google protects it with its own security measures.",
           "The form goes through our website (hosted on Vercel) and uses a Cloudflare check to stop bots. None of them use your answers for anything else.",
           "While you fill in the form, what you type is saved only in your browser, in case the page closes. It's deleted once you send it.",
+          "When you send a form, we also get a copy of your answers by email, in CST's Gmail account, so we can reply quickly. We look after that copy just like the spreadsheet.",
+          "Google, Vercel and Cloudflare have their servers outside Colombia (for example, in the United States), so your data may be stored in or pass through other countries. They only store or carry it on our behalf and don't use it for their own purposes. By ticking the box on the form you authorize this.",
         ],
       },
       {
