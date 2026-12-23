@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site, whatsapp } from "@/data/site";
 import type { Idioma } from "@/i18n/idiomas";
 import type { Textos } from "@/i18n/textos";
+import { textosFormulario } from "@/i18n/formulario";
 import { Marca } from "./Logo";
 
 /** Pie de página. Blanco con una línea arriba: tranquilo, como el resto. */
@@ -89,6 +90,13 @@ export default function Footer({
         <div className="mt-16 flex flex-col gap-3 border-t border-filete pt-8 text-sm text-gris sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {anio} {site.legalName}
+            {" · "}
+            <Link
+              href={`/${lang}/privacidad`}
+              className="underline underline-offset-2 transition-colors hover:text-tinta"
+            >
+              {textosFormulario(lang).privacidadTitulo}
+            </Link>
           </p>
           <p>{t.pieHecho}</p>
         </div>

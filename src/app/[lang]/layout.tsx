@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Instrument_Sans, Unbounded } from "next/font/google";
-import { site, claim, INDEXAR, ANALYTICS_ID } from "@/data/site";
+import { site, descripcionCorta, INDEXAR, ANALYTICS_ID } from "@/data/site";
 import { servicios } from "@/data/contenido";
 import { negocioJsonLd, sitioJsonLd } from "@/lib/seo";
 import {
@@ -43,6 +43,15 @@ const unbounded = Unbounded({
   variable: "--fuente-titulo",
 });
 
+/**
+ * El color de la barra del navegador en el celular: el mismo blanco del
+ * sitio, para que la página no se vea "cortada" arriba.
+ */
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light",
+};
+
 /** Las dos versiones se generan al compilar. Cualquier otro idioma es 404. */
 export const generateStaticParams = paramsDeIdioma;
 export const dynamicParams = false;
@@ -68,7 +77,7 @@ export async function generateMetadata({
           : `${site.name} · Websites and online stores, built in Colombia`,
       template: `%s · ${site.name}`,
     },
-    description: claim[lang],
+    description: descripcionCorta[lang],
     applicationName: site.name,
     authors: [{ name: site.founder.name }],
     creator: site.founder.name,
@@ -175,10 +184,18 @@ export default async function LayoutIdioma({
             waGeneral: t.waGeneral,
             abrirMenu: t.abrirMenu,
             cerrarMenu: t.cerrarMenu,
+            demoGratis: t.demoGratis,
+            quieroMiDemo: t.quieroMiDemo,
           }}
         />
         <main id="contenido">{children}</main>
-        <Footer lang={lang} t={t} enlaces={enlaces} />
+        {/* El pie también lleva el demo gratis: es donde busca quien ya leyó
+            toda la página y quiere dar el siguiente paso. */}
+        <Footer
+          lang={lang}
+          t={t}
+          enlaces={[...enlaces, { href: "/demo", label: t.demoGratis }]}
+        />
 
         {/*
           El contador de visitas, de último y solo en producción.

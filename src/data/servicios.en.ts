@@ -87,6 +87,7 @@ export const servicios: Servicio[] = [
     planes: [
       {
         name: "Essential Website",
+        demo: "pagina",
         price: 1890000,
         billing: "unico",
         paraQuien:
@@ -101,6 +102,7 @@ export const servicios: Servicio[] = [
       },
       {
         name: "Professional Website",
+        demo: "pagina",
         price: 3989000,
         billing: "unico",
         paraQuien:
@@ -150,7 +152,7 @@ export const servicios: Servicio[] = [
     meta: {
       title: "Websites from COP $1,890,000, built in Colombia",
       description:
-        "Custom websites: Essential Website for COP $1,890,000 and Professional Website for COP $3,989,000, one-off payment. Ready for Google and WhatsApp. Bogotá, for LATAM and the US.",
+        "Custom websites: Essential for COP $1,890,000 and Professional for COP $3,989,000, one-off payment. Ready for Google and WhatsApp, built in Bogotá.",
     },
   },
 
@@ -230,6 +232,7 @@ export const servicios: Servicio[] = [
     planes: [
       {
         name: "Online Store",
+        demo: "tienda",
         price: 4879000,
         billing: "unico",
         paraQuien: "Your e-commerce site, ready to sell online.",
@@ -351,6 +354,7 @@ export const servicios: Servicio[] = [
     planes: [
       {
         name: "Custom Software",
+        demo: "software",
         price: 4999000,
         billing: "unico",
         paraQuien: "Just the software for your company.",
@@ -368,6 +372,7 @@ export const servicios: Servicio[] = [
       },
       {
         name: "CST Pro",
+        demo: "completo",
         price: 7879000,
         billing: "unico",
         paraQuien:
@@ -412,7 +417,7 @@ export const servicios: Servicio[] = [
     meta: {
       title: "Custom software from COP $4,999,000, built in Colombia",
       description:
-        "Software 100% tailored to your company for COP $4,999,000, or CST Pro with a website or online store for COP $7,879,000. One-off payment, with maintenance included.",
+        "Software tailored to your company for COP $4,999,000, or CST Pro with a website or online store for COP $7,879,000. One-off payment, maintenance included.",
     },
   },
 
@@ -495,6 +500,7 @@ export const servicios: Servicio[] = [
     planes: [
       {
         name: "Website Refresh",
+        demo: "renovacion",
         price: 1590000,
         hasta: 2590000,
         billing: "unico",
@@ -534,7 +540,7 @@ export const servicios: Servicio[] = [
     meta: {
       title: "Website refresh from COP $1,590,000",
       description:
-        "We refresh your site without losing what you already have on Google. Between COP $1,590,000 and COP $2,590,000 depending on the site. The phone version, the speed and the design get fixed.",
+        "We refresh your site without losing your Google ranking, for COP $1,590,000 to $2,590,000 depending on its size. New design, faster, and fixed on phones.",
     },
   },
 

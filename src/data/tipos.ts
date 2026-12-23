@@ -7,6 +7,9 @@
  * español tiene, la compilación falla en vez de publicar un hueco.
  */
 
+/** Qué demo gratis le toca a un plan. Ver src/lib/demo.ts. */
+export type TipoDemo = "pagina" | "renovacion" | "tienda" | "software" | "completo";
+
 export type Plan = {
   name: string;
   /** Precio en pesos colombianos. Si el plan tiene rango, es el mínimo. */
@@ -24,6 +27,11 @@ export type Plan = {
   entrega?: string;
   incluye: string[];
   destacado?: boolean;
+  /**
+   * Qué demo gratis le toca a este plan (ver src/lib/demo.ts). Sin esto, el
+   * plan no muestra el botón "Quiero mi demo gratis" (Mantenimiento).
+   */
+  demo?: TipoDemo;
 };
 
 export type Faq = {

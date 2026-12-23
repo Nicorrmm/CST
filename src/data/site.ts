@@ -56,6 +56,56 @@ export const INDEXAR = true;
  */
 export const ANALYTICS_ID = "G-9KZ2BE5W9J";
 
+/**
+ * La agenda para la cita del demo (página de citas de Google Calendar).
+ *
+ * Cuando alguien termina el formulario del demo, la pantalla de "Listo" le
+ * muestra esta agenda para que elija día y hora ahí mismo. La cita cae sola
+ * en el Google Calendar de la cuenta que creó la página de citas, y Google
+ * le manda la confirmación por correo a la persona.
+ *
+ * NO es secreta: es una página pública de Google, la puede abrir cualquiera.
+ * Por eso vive aquí, como el WhatsApp.
+ *
+ * Se pega el enlace de la página de citas tal cual lo da Google, sea el largo
+ * (https://calendar.google.com/calendar/appointments/schedules/…) o el corto
+ * (https://calendar.app.google/…). Cómo crearla: docs/FORMULARIOS.md, paso 7.
+ *
+ * Vacía, la pantalla de "Listo" no muestra la agenda y todo sigue como antes:
+ * la cita se cuadra por WhatsApp. Ver PENDIENTES.md.
+ */
+export const AGENDA_URL: string = "https://calendar.app.google/awMHdjKdT56SCoHH9";
+
+/**
+ * Revisa AGENDA_URL y dice cómo mostrarla.
+ * - El enlace largo de Google se puede incrustar en la página: se le pone
+ *   ?gv=true, que es la versión para insertar en sitios web.
+ * - El corto solo sirve como botón que abre la agenda en otra pestaña.
+ * - Cualquier otra cosa se ignora, para no meter en la página algo que no
+ *   sea de Google por un error al pegar.
+ */
+export function agenda(): { abrir: string; incrustar: string | null } | null {
+  let u: URL;
+  try {
+    u = new URL(AGENDA_URL.trim());
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:") return null;
+  if (u.hostname === "calendar.app.google") {
+    return { abrir: u.toString(), incrustar: null };
+  }
+  if (
+    u.hostname === "calendar.google.com" &&
+    u.pathname.startsWith("/calendar/appointments/")
+  ) {
+    const abrir = u.toString();
+    u.searchParams.set("gv", "true");
+    return { abrir, incrustar: u.toString() };
+  }
+  return null;
+}
+
 /** Sin barra al final. NEXT_PUBLIC_SITE_URL, si existe en Vercel, manda. */
 const URL_SITIO = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://somoscst.com"
@@ -118,6 +168,19 @@ export const site = {
 export const claim: Record<Idioma, string> = {
   es: "CST – Centro de Soluciones Tecnológicas es un estudio de desarrollo web en Bogotá, Colombia, que hace páginas web, tiendas online, software a medida y renovaciones de páginas para negocios de Colombia, Latinoamérica y Estados Unidos, con precios publicados: proyectos desde $1.590.000 COP.",
   en: "CST – Centro de Soluciones Tecnológicas is a web development studio in Bogotá, Colombia, building websites, online stores, custom software and website refreshes for businesses in Colombia, Latin America and the United States, with published prices: projects from COP $1,590,000.",
+};
+
+/**
+ * La descripción corta, para la etiqueta description del inicio.
+ *
+ * El claim de arriba es largo a propósito (es lo que citan Google y los
+ * buscadores con IA en los datos estructurados), pero en la lista de
+ * resultados Google corta la descripción cerca de los 155 caracteres. Esta
+ * cabe entera, con lo que más pesa: qué hacemos, dónde, el precio y el demo.
+ */
+export const descripcionCorta: Record<Idioma, string> = {
+  es: "Páginas web, tiendas online y software a medida desde Bogotá. Precios publicados desde $1.590.000 COP y demo gratis de tu proyecto antes de pagar.",
+  en: "Websites, online stores and custom software from Bogotá, Colombia. Published prices from COP $1,590,000 and a free demo before you pay.",
 };
 
 /** Condiciones comerciales. Se muestran tal cual, sin letra chica. */

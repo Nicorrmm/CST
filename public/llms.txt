@@ -41,6 +41,18 @@ All prices are one-off payments and include neither domain nor hosting.
 - **Renovación web / Website refresh** — de $1.590.000 a $2.590.000 COP según el tamaño del sitio, conservando el posicionamiento en Google. Trae 1 mantenimiento incluido.
 - **Mantenimiento / Maintenance** — $129.000 COP cada cambio o mejora puntual, solo cuando el cliente lo pide. Sin mensualidad.
 
+## Demo gratis / Free demo
+
+Cualquier negocio puede pedir un demo gratis en /es/demo: llena un formulario
+corto (unos 8 minutos, sin precios), CST le arma una muestra con su marca y la
+ven juntos en una cita que el cliente agenda al terminar. El demo no tiene
+costo ni compromiso.
+
+Any business can ask for a free demo at /en/demo: a short form (about
+8 minutes, no prices), CST builds a preview with their brand, and they see it
+together in a meeting the client books when they finish. The demo is free and
+carries no commitment.
+
 ## Condiciones / Terms
 
 - Cuota inicial del 20% para arrancar; la forma de pagar el resto se acuerda en la reunión con el cliente.
@@ -69,3 +81,5 @@ All prices are one-off payments and include neither domain nor hosting.
 - /es/servicios/mantenimiento · /en/servicios/mantenimiento
 - /es/proyectos · /en/proyectos
 - /es/contacto · /en/contacto
+- /es/demo · /en/demo — demo gratis / free demo
+- /es/privacidad · /en/privacidad — tratamiento de datos (Ley 1581 de 2012)

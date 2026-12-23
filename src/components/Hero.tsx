@@ -1,5 +1,7 @@
 import { whatsapp } from "@/data/site";
+import type { Idioma } from "@/i18n/idiomas";
 import type { Textos } from "@/i18n/textos";
+import { enlaceDemo } from "@/lib/demo";
 import { LOGO } from "./Logo";
 import { Boton } from "./ui";
 import Palabras from "./movimiento/Palabras";
@@ -20,7 +22,7 @@ import Progreso from "./movimiento/Progreso";
  * centrado se lee como portada; el resto va alineado a la izquierda, que es
  * como se lee en español.
  */
-export default function Hero({ t }: { t: Textos }) {
+export default function Hero({ lang, t }: { lang: Idioma; t: Textos }) {
   return (
     <Progreso
       como="section"
@@ -64,16 +66,24 @@ export default function Hero({ t }: { t: Textos }) {
         </p>
 
         <div className="aparece mt-10 flex flex-wrap justify-center gap-3 [--retraso:1.15s]">
-          <Boton href={whatsapp(t.waGeneral)} externo>
-            {t.escribemePorWhatsapp}
+          {/* El demo gratis va primero: es la puerta que no pide nada a
+              cambio. WhatsApp queda al lado para quien ya quiere hablar. */}
+          <Boton href={enlaceDemo(lang)}>
+            {t.quieroMiDemo}
           </Boton>
-          <Boton href="#precios" tono="linea">
-            {t.verPrecios}
+          <Boton href={whatsapp(t.waGeneral)} tono="linea" externo>
+            {t.escribemePorWhatsapp}
           </Boton>
         </div>
 
         <p className="aparece mt-6 text-sm text-gris [--retraso:1.3s]">
-          {t.heroRespuesta}
+          {t.heroRespuesta}{" "}
+          <a
+            href="#precios"
+            className="font-semibold text-tinta underline decoration-filete-fuerte underline-offset-4 hover:decoration-tinta"
+          >
+            {t.verPrecios}
+          </a>
         </p>
       </div>
 

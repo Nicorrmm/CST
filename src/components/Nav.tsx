@@ -27,6 +27,8 @@ type TextosNav = Pick<
   | "waGeneral"
   | "abrirMenu"
   | "cerrarMenu"
+  | "demoGratis"
+  | "quieroMiDemo"
 >;
 
 /**
@@ -48,6 +50,10 @@ export default function Nav({
   const [abierto, setAbierto] = useState(false);
   const [bajado, setBajado] = useState(false);
   const ruta = usePathname();
+  // La dirección del demo va escrita aquí y no con enlaceDemo() de
+  // lib/demo.ts: Nav corre en el navegador, y esa función arrastra los datos
+  // de todos los servicios al JavaScript que baja cada visitante.
+  const enDemo = ruta.startsWith(`/${lang}/demo`);
 
   // El filete inferior aparece recién cuando el contenido pasa por debajo.
   useEffect(() => {
@@ -117,6 +123,17 @@ export default function Nav({
               <SelectorIdioma lang={lang} etiqueta={t.idioma} />
             </div>
 
+            {/* Demo gratis: siempre a la vista, también en celular. Es un
+                enlace de texto como los del menú, solo que en azul, para que
+                se note sin competir con el botón de Escríbenos. */}
+            <Link
+              href={`/${lang}/demo`}
+              aria-current={enDemo ? "page" : undefined}
+              className="subraya mr-2 whitespace-nowrap text-[0.9375rem] font-semibold tracking-tight text-acento transition-colors hover:text-acento-hondo"
+            >
+              {t.demoGratis}
+            </Link>
+
             <a
               href={whatsapp(t.waGeneral)}
               target="_blank"
@@ -181,11 +198,18 @@ export default function Nav({
               <SelectorIdioma lang={lang} etiqueta={t.idioma} />
             </div>
 
+            <Link
+              href={`/${lang}/demo`}
+              className="barrido mt-8 flex items-center justify-center rounded-full bg-acento [--color-barrido:var(--color-acento-hondo)] px-6 py-4 text-base font-semibold text-blanco transition-colors duration-300"
+            >
+              {t.quieroMiDemo}
+            </Link>
+
             <a
               href={whatsapp(t.waGeneral)}
               target="_blank"
               rel="noopener noreferrer"
-              className="barrido mt-8 flex items-center justify-center rounded-full bg-acento [--color-barrido:var(--color-acento-hondo)] px-6 py-4 text-base font-semibold text-blanco transition-colors duration-300"
+              className="barrido mt-3 flex items-center justify-center rounded-full border border-acento [--color-barrido:var(--color-acento)] px-6 py-4 text-base font-semibold text-acento transition-colors duration-300 hover:text-blanco"
             >
               {t.escribemePorWhatsapp}
             </a>
