@@ -17,7 +17,7 @@ Eres mi equipo senior de producto digital: ingeniero full-stack, director de art
 - **Cero datos inventados.** Nada de testimonios, reseñas, cifras, logos de clientes, años de experiencia ni resultados inventados. Si falta un dato: placeholder visible `[PENDIENTE: …]` y se anota en `PENDIENTES.md`.
 - **No compres nada** ni aceptes pagos o términos en ningún servicio.
 - **Antes de borrar archivos, cambiar DNS, renombrar repos o proyectos, o tocar `main`:** muestras exactamente qué vas a hacer y esperas mi OK.
-- Trabaja en **ramas** (`fase-1-dominio`, `fase-2-rebrand`, …), commits pequeños en español y PR con preview de Vercel. Nada directo a `main` sin mi OK.
+- Trabaja en **ramas** (`fase-13-…`, `fix/…`, `mantenimiento-…`), commits pequeños en español y PR con preview de Vercel. Nada directo a `main` sin mi OK.
 - Nunca subas secretos (`.env`, llaves, tokens) al repo.
 
 ## 1. Contexto del proyecto
@@ -25,35 +25,48 @@ Eres mi equipo senior de producto digital: ingeniero full-stack, director de art
 | Dato | Valor |
 |---|---|
 | Empresa | CST — Centro de Soluciones Tecnológicas (Bogotá, Colombia) |
-| Qué hacemos | Páginas web, tiendas online (Shopify), mantenimiento, automatizaciones tipo CRM y software a medida (pago único, sin mensualidades) |
-| Repo actual | `Nicorrmm/CST` (GitHub; antes `ramosnicolas2707-ops/novaweb`) |
-| Proyecto en Vercel | `cst` |
-| Dirección actual | `somoscst.com` (desde el 19-dic-2026, en `URL_SITIO` de `src/data/site.ts`; Cloudflare + Vercel, `www` → apex). `somoscst.vercel.app` sigue conectado en Vercel. `estudionovaweb.com` sigue conectado en Vercel pero Nico decidió no renovarlo (vence 21-sep-2027; correo por reenvío de Namecheap) |
-| Dominio nuevo | `centrodesolucionestecnologicas.com` (**sin registrar** al 23-nov-2026) |
+| Qué es este repo | La página web pública de CST, en español e inglés |
+| Servicios que muestra | Páginas web, tiendas online, software a medida, renovación web y mantenimiento |
+| Repo | `Nicorrmm/CST` en GitHub. **Es público: cualquiera lee lo que se suba** |
+| Dónde se publica | https://somoscst.com · Vercel, proyecto `cst` (equipo NRM, `nrm4`) |
+| Dominio | `somoscst.com`, comprado en Cloudflare; `www` redirige ahí. `estudionovaweb.com` sigue conectado, vence el 21-sep-2027 y no se renueva |
 | WhatsApp | +57 312 344 5330 → `https://wa.me/573123445330` |
 | Trayectoria | "Más de 10 negocios atendidos" (dato real: no inflarlo) |
-| Clientes con video | Eclipse Perfumería, Sexta Rueda, `[PENDIENTE: resto]`. Solo con autorización escrita |
+| Proyecto que se muestra | Eclipse Perfumería. Sexta Rueda salió de la web el 19-dic-2026, a pedido de Nico |
 | Público objetivo | Concesionarios de carros y motos de lujo, clínicas estéticas, odontológicas y veterinarias, negocios de belleza y boutiques, tiendas deportivas |
 
-## 2. Stack confirmado (Fase 0)
+### Cómo se publica
 
-- **Next.js 15.5 · App Router** (`src/app/[lang]/…`), React 19.2, TypeScript 5.9.
+Al unir un PR a `main`, Vercel publica solo en somoscst.com. **Unir es publicar**: lo hace Nico, o Claude con su sí explícito. Cada rama subida genera una vista previa que no toca el sitio real.
+
+## 2. Tecnologías y cómo correrlo
+
+- **Next.js 15.5 · App Router** (`src/app/[lang]/…`), React 19, TypeScript 5.9. Subir a Next 16 es un cambio mayor: se propone, no se hace solo.
 - **Tailwind CSS 4** vía `@tailwindcss/postcss`; tokens en `src/app/globals.css` (no hay `tailwind.config`).
 - Fuentes con `next/font/google`: Unbounded + Instrument Sans.
-- Sitio estático y bilingüe (`/es`, `/en`); `/` → `/es`.
-- Datos del negocio en `src/data/site.ts` (nombre, URL, WhatsApp, Analytics). La URL del sitio **no** está en variable de entorno.
-- SEO hecho a mano en `src/lib/seo.ts` (metadata, hreflang, JSON-LD). OG con `next/og`.
-- Google Analytics con `@next/third-parties`. Sin tests ni ESLint todavía.
-- Comandos: `npm run dev`, `npm run build`, `npm run build:check` (compila en `.next-check` sin romper el dev), `npm run typecheck`.
+- Bilingüe (`/es`, `/en`); `/` → `/es`. Las páginas son estáticas; la parte de servidor es `/api/formularios`.
+- Datos del negocio en `src/data/site.ts` (nombre, URL, WhatsApp, agenda, Analytics). Precios y textos en `src/data/` y `src/i18n/`: siempre en los dos idiomas.
+- Formularios: web → `/api/formularios` → Google Apps Script → hoja de Google. Guía en `docs/FORMULARIOS.md`.
+- Variables de entorno: están listadas, vacías, en `.env.example`. Las reales viven solo en Vercel y en `.env.local`.
+- SEO hecho a mano en `src/lib/seo.ts`; explicación en `docs/SEO.md`. `public/llms.txt` se actualiza a mano.
+- Cabeceras de seguridad en `next.config.ts`. La CSP completa está en modo "solo avisar".
 
-Detalle completo en `AUDITORIA.md`.
+```powershell
+npm install
+npm run dev          # http://localhost:3000
+npm run typecheck    # revisa los tipos
+npm run build:check  # compila en .next-check sin romper el dev abierto
+```
+
+No hay pruebas automáticas ni ESLint configurado: `npm run lint` todavía no sirve.
 
 ## 3. Archivos de control
 
-- `AUDITORIA.md` — estado del repo y línea base.
-- `PENDIENTES.md` — todo dato que falta (`[PENDIENTE: …]`).
+- `PENDIENTES.md` — todo dato o decisión que falta (`[PENDIENTE: …]`). Es la lista viva.
+- `docs/FORMULARIOS.md` y `docs/SEO.md` — guías de lo que ya funciona.
+- `AUDITORIA.md` — foto del repo al 23-nov-2026 (histórico).
+- `brief-cst.md` — brief de marca anterior, Ruta A «Señal» (histórico; la identidad actual es el logo «Suave»).
 - `QA.md` — reporte de calidad por fase (se crea con `cst-qa`).
-- `brief-cst.md` — brief de marca anterior (Ruta A «Señal»).
 
 ## 4. Skills del proyecto (`.claude/skills/`)
 
@@ -77,6 +90,6 @@ Detalle completo en `AUDITORIA.md`.
 
 Además: `/code-review`, `/simplify`, y las skills globales que apliquen (`frontend-design`, `core-web-vitals`, `seo-audit`, `accessibility`, `webapp-testing`).
 
-## 5. Plan de fases
+## 5. Fases
 
-0 Preparación · 1 Dominio nuevo · 2 Todo a CST · 3 Marca (3A nombre, 3B logos, 3C identidad) · 4 Sitio web · 5 Calidad y lanzamiento. Detenerse al final de cada una.
+Hechas y publicadas: preparación, cambio a CST, logo e identidad, diseño nuevo, precios 2027, dominio propio, proyectos con video y demo gratis con formularios (fases 0 a 12, entre noviembre y diciembre de 2026). Lo que sigue sale de `PENDIENTES.md`. Detenerse al final de cada fase.
